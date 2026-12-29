@@ -1,0 +1,77 @@
+{
+  "schema_version": "1.1",
+  "preset_id": "bagholder_retail",
+  "profile": {
+    "title_zh": "深套怕结算党 · 满屏腰斩仓",
+    "title_en": "Reluctant Bagholder · Sunk-Cost Trap",
+    "subtitle_zh": "总流动资产 ~$92K · 买了不设退出线，亏 50% 就自我催眠成“长线信仰”",
+    "subtitle_en": "~$92K Liquid · Turns failed short-term trades into 'long-term investments' to avoid closing losses",
+    "base_currency": "USD"
+  },
+  "last_modified_iso": "2026-12-28T16:00:00Z",
+  "fx_reference": { "USD_CNY": 7.18, "HKD_CNY": 0.922, "USD_HKD": 7.78, "EUR_USD": 1.05 },
+  "cash_accounts": [
+    { "id": "cash_rh", "platform": "Robinhood", "name": "Brokerage Cash", "name_zh": "券商可用现金", "liquidity_tier": "instant_ammo", "currency": "USD", "amount": 11200 },
+    { "id": "cash_bank", "platform": "Ally Bank", "name": "Emergency Savings", "name_zh": "应急生活备用金", "liquidity_tier": "living_reserve", "currency": "USD", "amount": 15000 }
+  ],
+  "positions": [
+    { "id": "pos_qqq", "platform": "Robinhood", "asset_class": "us_stock", "symbol": "QQQ", "quote_symbol": "QQQ", "name": "Invesco QQQ Trust", "desk": "safety", "qty": 65, "currency": "USD", "avg_cost": 430.0, "snapshot_price": 518.5, "snapshot_value": 33702.5, "snapshot_pnl": 5752.5, "stop_loss": "Core index anchor", "stop_loss_zh": "核心宽基压舱石，长期持有", "take_profit": "Hold long term", "review_due": "2027-06-30", "alert_status": "healthy" },
+    { "id": "pos_pypl", "platform": "Robinhood", "asset_class": "us_stock", "symbol": "PYPL", "quote_symbol": "PYPL", "name": "PayPal Holdings", "desk": "growth", "qty": 180, "currency": "USD", "avg_cost": 148.0, "snapshot_price": 86.2, "snapshot_value": 15516.0, "snapshot_pnl": -11124.0, "stop_loss": "Run Empty-Hand Test: would I buy today?", "stop_loss_zh": "执行空仓测试：今天手里全是现金还会买吗？", "take_profit": "Trim into $95+", "review_due": "2027-01-10", "alert_status": "red" },
+    { "id": "pos_nio", "platform": "Robinhood", "asset_class": "us_stock", "symbol": "NIO", "quote_symbol": "NIO", "name": "NIO Inc.", "desk": "growth", "qty": 2200, "currency": "USD", "avg_cost": 14.5, "snapshot_price": 4.6, "snapshot_value": 10120.0, "snapshot_pnl": -21780.0, "stop_loss": "Down -68% — stop hoping for breakeven", "stop_loss_zh": "深亏 -68%——停止幻想回本，强制结算", "take_profit": "Settle & redeploy", "review_due": "2027-01-05", "alert_status": "red" },
+    { "id": "pos_sol", "platform": "Coinbase", "asset_class": "crypto", "symbol": "SOL", "quote_symbol": "SOL", "name": "Solana", "desk": "growth", "qty": 34, "currency": "USD", "avg_cost": 225.0, "snapshot_price": 192.0, "snapshot_value": 6528.0, "snapshot_pnl": -1122.0, "stop_loss": "Cut if weekly closes below $155", "stop_loss_zh": "周线收破 $155 无条件止损", "take_profit": "Take 50% at $280", "review_due": "2027-02-01", "alert_status": "watch" }
+  ],
+  "cash_flows": [
+    { "id": "cf_bh_1", "date": "2026-01-01", "type": "deposit", "is_initial": true, "currency": "USD", "amount": 115000, "amount_usd": 115000, "note": "Starting capital", "note_zh": "期初投入本金" }
+  ],
+  "transactions": [],
+  "know_how": [
+    {
+      "id": "kh_bh_1",
+      "date": "2026-12-15",
+      "category": "Sunk Cost",
+      "stage": "seed",
+      "title": "The stock does not know or care what price I bought it at",
+      "title_zh": "股票根本不知道也不在乎你的成本价是多少",
+      "detail": "Waiting for breakeven on a -68% loser is pure ego protection, not investing. Reclaim the capital and mental clarity.",
+      "detail_zh": "在跌去 68% 的标的里死等回本，保护的只是自尊而非本金；果断结算才能拿回资金和清醒头脑。",
+      "examples": "NIO -68% review",
+      "examples_zh": "NIO 跌 -68% 空仓测试"
+    }
+  ],
+  "committee_sessions": [
+    {
+      "id": "ic_bh_001",
+      "date": "2026-12-27",
+      "time_iso": "2026-12-27T18:00:00Z",
+      "symbol": "NIO",
+      "entry_price_num": 4.6,
+      "entry_currency": "USD",
+      "price_at_decision": "$4.60",
+      "topic": "Down -68% on NIO — hold for breakeven or close and move on?",
+      "topic_zh": "NIO 已深亏 -68%，死拿等回本还是干脆清仓结算？",
+      "background": "Bought during EV hype at $14.50, refused to cut at -20%, now emotionally paralyzed.",
+      "desk": "bagholder",
+      "debate_mode": "isolated_2stage",
+      "decision_type": "sell",
+      "action": "SELL 100% · Clean Settlement",
+      "action_zh": "清仓结算 · 断尾求生",
+      "verdict": "SELL and close the chapter. You are avoiding the pain of making the loss 'official', not protecting real upside. That $10.1K works far harder in QQQ or cash.",
+      "verdict_zh": "结论：100% 清仓结算。你拖着不卖只是逃避把亏损变成“事实”的刺痛感；这 $1 万放回 QQQ 或活子弹效率高十倍。",
+      "commander_reason": "Empty-Hand Test failed 5-0. Seat #4 confirmed severe dilution overhang; Seat #3 confirmed broken multi-year downtrend.",
+      "commander_reason_zh": "空仓测试 5:0 惨败。4 号指出持续融资稀释压制弹性，3 号确认多年下行趋势未扭转。",
+      "review_target_date": "2026-12-28",
+      "opinions": [
+        { "seat_no": 1, "seat_id": "seat-01-deep-value", "role": "Seat #1 · Deep Value", "stance": "sell", "short": "Persistent negative FCF and ongoing dilution — no hard floor.", "short_zh": "自由现金流持续为负叠加增发稀释，无安全垫底线。" },
+        { "seat_no": 2, "seat_id": "seat-02-macro-cycle", "role": "Seat #2 · Macro & Cycle", "stance": "sell", "short": "Intense EV price war with no margin relief in sight.", "short_zh": "电车价格战惨烈，毛利拐点迟迟不见。" },
+        { "seat_no": 3, "seat_id": "seat-03-momentum-swing", "role": "Seat #3 · Momentum", "stance": "sell", "short": "Empty-hand test: zero chance I would buy this chart with fresh cash.", "short_zh": "空仓测试：手里拿现金绝对不会碰这张破位走势图。" },
+        { "seat_no": 4, "seat_id": "seat-04-asymmetric-odds", "role": "Seat #4 · Asymmetric Odds", "stance": "sell", "short": "Frequent equity issuance caps upside rallies.", "short_zh": "高频股权稀释封死反弹空间，赔率极差。" },
+        { "seat_no": 5, "seat_id": "seat-05-tech-compounder", "role": "Seat #5 · Tech Compounder", "stance": "sell", "short": "Capital-intensive business lacking durable pricing power.", "short_zh": "重资产苦生意，缺少长期定价权与护城河。" }
+      ],
+      "review": { "status": "pending", "reviewed_at": "", "price_after": "", "best_seats": [], "note": "" }
+    }
+  ],
+  "daily_nav_history": [
+    { "date": "2026-11-01", "is_baseline": true, "total_all_usd": 94800, "net_cash_flow_usd": 94800, "total_risk_usd": 68600, "total_cash_usd": 26200, "delta_total_usd": 0, "delta_invest_usd": 0, "delta_invest_pct": 0 },
+    { "date": "2026-12-28", "is_baseline": false, "total_all_usd": 92066.5, "net_cash_flow_usd": 0, "total_risk_usd": 65866.5, "total_cash_usd": 26200, "delta_total_usd": -2733.5, "delta_invest_usd": -2733.5, "delta_invest_pct": -2.88 }
+  ]
+}

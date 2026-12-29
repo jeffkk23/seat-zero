@@ -1,0 +1,21 @@
+# Private user overlay & personal financial data (NEVER commit)
+private/
+.env
+.env.local
+data/portfolio_state.json
+data/daily_nav.json
+data/backups/
+data/exports/
+data/radar_cache.json
+data/advisors/custom/
+
+# Runtime & OS
+node_modules/
+*.tmp
+*.tmp.xlsx
+*.log
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc
+modules/sec-radar/data/

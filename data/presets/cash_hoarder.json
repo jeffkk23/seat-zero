@@ -1,0 +1,76 @@
+{
+  "schema_version": "1.1",
+  "preset_id": "cash_hoarder",
+  "profile": {
+    "title_zh": "现金过剩保守派 · 踏空焦虑",
+    "title_en": "Cash Hoarder · Analysis Paralysis",
+    "subtitle_zh": "总流动资产 ~$420K · 73% 趴在现金账户里，永远在等“崩盘抄底”",
+    "subtitle_en": "~$420K Liquid · 73% stuck in cash waiting for a crash that never hits the exact limit order",
+    "base_currency": "USD"
+  },
+  "last_modified_iso": "2026-12-28T16:00:00Z",
+  "fx_reference": { "USD_CNY": 7.18, "HKD_CNY": 0.922, "USD_HKD": 7.78, "EUR_USD": 1.05 },
+  "cash_accounts": [
+    { "id": "cash_schwab", "platform": "Charles Schwab", "name": "Brokerage Cash", "name_zh": "嘉信证券活子弹", "liquidity_tier": "instant_ammo", "currency": "USD", "amount": 125000 },
+    { "id": "cash_tbill", "platform": "TreasuryDirect", "name": "3-Month T-Bills Ladder", "name_zh": "3个月美债阶梯储备", "liquidity_tier": "bank_ammo", "currency": "USD", "amount": 145000 },
+    { "id": "cash_living", "platform": "Bank of America", "name": "Living Reserve", "name_zh": "生活备用金", "liquidity_tier": "living_reserve", "currency": "USD", "amount": 36000 }
+  ],
+  "positions": [
+    { "id": "pos_voo_c", "platform": "Charles Schwab", "asset_class": "us_stock", "symbol": "VOO", "quote_symbol": "VOO", "name": "Vanguard S&P 500 ETF", "desk": "safety", "qty": 120, "currency": "USD", "avg_cost": 495.0, "snapshot_price": 546.2, "snapshot_value": 65544.0, "snapshot_pnl": 6144.0, "stop_loss": "Core holding", "stop_loss_zh": "核心压舱宽基，逢大跌加仓", "take_profit": "Hold", "review_due": "2027-06-30", "alert_status": "healthy" },
+    { "id": "pos_brk", "platform": "Charles Schwab", "asset_class": "us_stock", "symbol": "BRK.B", "quote_symbol": "BRK.B", "name": "Berkshire Hathaway B", "desk": "safety", "qty": 105, "currency": "USD", "avg_cost": 418.0, "snapshot_price": 462.5, "snapshot_value": 48562.5, "snapshot_pnl": 4672.5, "stop_loss": "Fortress balance sheet", "stop_loss_zh": "堡垒级资产负债表，长期复利", "take_profit": "Hold", "review_due": "2027-06-30", "alert_status": "healthy" }
+  ],
+  "cash_flows": [
+    { "id": "cf_ch_1", "date": "2026-01-01", "type": "deposit", "is_initial": true, "currency": "USD", "amount": 405000, "amount_usd": 405000, "note": "Starting capital", "note_zh": "期初投入本金" }
+  ],
+  "transactions": [],
+  "know_how": [
+    {
+      "id": "kh_ch_1",
+      "date": "2026-12-01",
+      "category": "Deployment",
+      "stage": "validated",
+      "title": "Treat 2%–3% starter positions as reversible two-way doors",
+      "title_zh": "把 2%–3% 的观察底仓当成可逆双向门，别花三周纠结完美买点",
+      "detail": "Spending 3 weeks debating a $10K entry on a $420K portfolio is defensive micro-optimization. Put skin in the game to build real market feel.",
+      "detail_zh": "$42 万盘子花三周纠结 $1 万底仓是典型防御性空转；先下小仓建立真实盘感。",
+      "examples": "2026 Q4 deployment plan",
+      "examples_zh": "2026 Q4 建仓复盘"
+    }
+  ],
+  "committee_sessions": [
+    {
+      "id": "ic_ch_001",
+      "date": "2026-12-22",
+      "time_iso": "2026-12-22T15:00:00Z",
+      "symbol": "GOOGL",
+      "entry_price_num": 192.4,
+      "entry_currency": "USD",
+      "price_at_decision": "$192.40",
+      "topic": "Deploy $15K (3.8% of investable cash) into GOOGL starter tranche?",
+      "topic_zh": "动用 $1.5 万（作战盘 3.8%）建仓 GOOGL 观察底仓吗？",
+      "background": "Hesitating for 2 months waiting for $165 while sitting on $270K investable cash.",
+      "desk": "safety",
+      "debate_mode": "isolated_2stage",
+      "decision_type": "buy",
+      "action": "BUY · $15,000 starter",
+      "action_zh": "买入 · $15,000 观察底仓",
+      "verdict": "BUY $15,000 today. At 21x earnings with $70B+ FCF, waiting for a fantasy 15% crash while 73% in cash is paralysis disguised as prudence.",
+      "verdict_zh": "结论：今天买 $1.5 万。21 倍市盈率叠加 $700 亿+ 自由现金流，握着 73% 现金苦等幻想中的大崩盘不是稳健，是决策瘫痪。",
+      "commander_reason": "Two-way door test passed: even a 25% drawdown is only -0.9% of total portfolio. Seat #1 and #5 both greenlit valuation and moat.",
+      "commander_reason_zh": "双向门测算通过：就算跌 25% 也只影响总资产 -0.9%；1 号价值与 5 号复利双双亮绿灯。",
+      "review_target_date": "2027-03-22",
+      "opinions": [
+        { "seat_no": 1, "seat_id": "seat-01-deep-value", "role": "Seat #1 · Deep Value", "stance": "buy", "short": "Reasonable 21x P/E with net cash fortress; solid downside cushion.", "short_zh": "21x 市盈率＋巨额净现金堡垒，下行安全垫充足。" },
+        { "seat_no": 2, "seat_id": "seat-02-macro-cycle", "role": "Seat #2 · Macro & Cycle", "stance": "buy", "short": "Too much uninvested cash carries real inflation and opportunity cost.", "short_zh": "73% 现金空转面临真实通胀与踏空机会成本。" },
+        { "seat_no": 3, "seat_id": "seat-03-momentum-swing", "role": "Seat #3 · Momentum", "stance": "buy", "short": "Clean breakout above 6-month consolidation base.", "short_zh": "突破半年整理箱体，量价结构干净。" },
+        { "seat_no": 4, "seat_id": "seat-04-asymmetric-odds", "role": "Seat #4 · Asymmetric Odds", "stance": "buy", "short": "Antitrust fear already heavily priced in; Cloud + AI upside underappreciated.", "short_zh": "反垄断利空已充分定价，云与 AI 期权被低估。" },
+        { "seat_no": 5, "seat_id": "seat-05-tech-compounder", "role": "Seat #5 · Tech Compounder", "stance": "buy", "short": "Top-tier AI infrastructure + distribution compounder at market multiple.", "short_zh": "顶级 AI 算力与分发复利机器，估值仅随大盘。" }
+      ],
+      "review": { "status": "pending", "reviewed_at": "", "price_after": "", "best_seats": [], "note": "" }
+    }
+  ],
+  "daily_nav_history": [
+    { "date": "2026-11-01", "is_baseline": true, "total_all_usd": 414200, "net_cash_flow_usd": 414200, "total_risk_usd": 108200, "total_cash_usd": 306000, "delta_total_usd": 0, "delta_invest_usd": 0, "delta_invest_pct": 0 },
+    { "date": "2026-12-28", "is_baseline": false, "total_all_usd": 420106.5, "net_cash_flow_usd": 0, "total_risk_usd": 114106.5, "total_cash_usd": 306000, "delta_total_usd": 5906.5, "delta_invest_usd": 5906.5, "delta_invest_pct": 1.43 }
+  ]
+}

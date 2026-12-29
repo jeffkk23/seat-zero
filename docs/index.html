@@ -1,0 +1,3253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Seat Zero · Personal AI Investment Committee</title>
+  <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTYiIGZpbGw9IiMwYjEyMjAiLz4KICA8Y2lyY2xlIGN4PSIzMiIgY3k9IjMyIiByPSIxOCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjQuMiIvPgogIDxjaXJjbGUgY3g9IjMyIiBjeT0iMzIiIHI9IjUiIGZpbGw9IiMxMGI5ODEiLz4KICA8cGF0aCBkPSJNMzIgMTB2Nk0zMiA0OHY2TTEwIDMyaDZNNDggMzJoNiIgc3Ryb2tlPSIjNjQ3NDhiIiBzdHJva2Utd2lkdGg9IjIuNiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+Cjwvc3ZnPgo=" type="image/svg+xml" />
+  <style>
+:root {
+  --bg: #f4f6f9;
+  --bg-soft: #f8fafc;
+  --surface: #ffffff;
+  --surface-subtle: #f8fafc;
+  --border: #e5eaf1;
+  --border-strong: #cfd8e3;
+  --ink: #0b1220;
+  --ink-2: #475467;
+  --ink-3: #7f8c9f;
+  --accent: #1d4ed8;
+  --accent-soft: #eff6ff;
+  --green: #059669;
+  --green-soft: #ecfdf5;
+  --red: #dc2626;
+  --red-soft: #fef2f2;
+  --amber: #b45309;
+  --amber-soft: #fffbeb;
+  --purple: #6d28d9;
+  --purple-soft: #f5f3ff;
+  --radius: 14px;
+  --radius-sm: 8px;
+  --shadow: 0 1px 2px rgba(11, 18, 32, 0.03), 0 8px 24px rgba(11, 18, 32, 0.035);
+  --font-sans: "Segoe UI", "PingFang SC", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "Cascadia Mono", "SFMono-Regular", "Consolas", monospace;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  min-height: 100%;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+.tabular { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.hidden { display: none !important; }
+.pos-val { color: var(--green); }
+.neg-val { color: var(--red); }
+.r { text-align: right; }
+
+/* Demo Banner */
+.demo-banner {
+  background: #0b1220;
+  color: #e2e8f0;
+  padding: 9px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  font-size: 12.5px;
+  border-bottom: 1px solid #1e293b;
+}
+.demo-banner-left { display: flex; align-items: center; gap: 10px; }
+.demo-pill {
+  background: rgba(16, 185, 129, 0.18);
+  color: #34d399;
+  border: 1px solid rgba(52, 211, 153, 0.35);
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+.preset-tabs { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.preset-btn {
+  background: rgba(255,255,255,0.08);
+  color: #cbd5e1;
+  border: 1px solid rgba(255,255,255,0.14);
+  padding: 4px 10px;
+  border-radius: 7px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.preset-btn:hover { background: rgba(255,255,255,0.16); color: #fff; }
+.preset-btn.active { background: #10b981; color: #052e16; border-color: #10b981; font-weight: 700; }
+
+/* Swiss Private Bank Layout */
+.layout {
+  display: grid;
+  grid-template-columns: 244px minmax(0, 1fr);
+  min-height: calc(100vh - 42px);
+}
+
+.sidebar {
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  padding: 16px 14px 12px;
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  top: 0;
+  height: calc(100vh - 44px);
+  overflow: hidden;
+}
+
+.sb-brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 2px 8px 16px;
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+.sb-logo {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(11, 18, 32, 0.14);
+}
+.sb-wordmark {
+  font-size: 15.5px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+  line-height: 1.15;
+}
+.sb-sub {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  color: var(--ink-3);
+  margin-top: 3px;
+}
+
+.sb-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: 10px;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+.nav-group-lbl {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--ink-3);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 10px 10px 4px;
+}
+.nav-group-lbl:first-child { padding-top: 2px; }
+.nav-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8.5px 11px;
+  border-radius: 9px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: var(--ink-2);
+  font-size: 13px;
+  font-weight: 500;
+  text-align: left;
+  transition: all 0.15s ease;
+}
+.nav-item:hover { background: var(--surface-subtle); color: var(--ink); }
+.nav-item.active {
+  background: #0b1220;
+  color: #ffffff;
+  font-weight: 600;
+  box-shadow: 0 4px 12px rgba(11, 18, 32, 0.12);
+}
+.nav-ico { width: 16px; height: 16px; flex-shrink: 0; }
+.nav-badge {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: #eef2f6;
+  color: var(--ink-2);
+}
+.nav-item.active .nav-badge { background: rgba(255,255,255,0.18); color: #fff; }
+
+.sb-footer {
+  padding-top: 12px;
+  margin-top: 8px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.live-status {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11px;
+  color: var(--ink-2);
+}
+.status-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--amber); }
+.live-status.live .status-dot { background: #10b981; box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.16); }
+.fx-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.fx-chip {
+  padding: 5px 7px;
+  border-radius: 7px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+}
+.fx-k { font-size: 9.5px; color: var(--ink-3); }
+.fx-v { font-size: 11.5px; font-weight: 700; color: var(--ink); }
+.sb-refresh-btn {
+  width: 100%;
+  padding: 7.5px 10px;
+  border-radius: 8px;
+  background: var(--surface-subtle);
+  color: var(--ink);
+  border: 1px solid var(--border-strong);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.sb-refresh-btn:hover { background: #eef2f6; }
+
+/* Main Stage */
+.stage {
+  padding: 26px 34px 52px;
+  max-width: 1380px;
+  width: 100%;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.page-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.page-header h1 {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.page-header p {
+  font-size: 12.5px;
+  color: var(--ink-2);
+  margin-top: 3px;
+}
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.seg-switch {
+  display: inline-flex;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  padding: 2px;
+}
+.seg-btn {
+  border: none;
+  background: transparent;
+  color: var(--ink-2);
+  padding: 5px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.seg-btn.active { background: #0b1220; color: #fff; }
+
+.btn {
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: all 0.15s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.btn-primary { background: #0b1220; color: #ffffff; }
+.btn-primary:hover { background: #1e293b; }
+.btn-accent { background: var(--accent); color: #fff; }
+.btn-accent:hover { background: #1e40af; }
+.btn-secondary {
+  background: var(--surface);
+  color: var(--ink);
+  border-color: var(--border-strong);
+}
+.btn-secondary:hover { background: var(--surface-subtle); }
+.btn-danger {
+  background: var(--red-soft);
+  color: var(--red);
+  border-color: #fecaca;
+}
+.btn-sm { padding: 5px 10px; font-size: 11.5px; }
+
+/* Cards & Grids */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px 22px;
+  box-shadow: var(--shadow);
+}
+.card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.card-title { font-size: 15px; font-weight: 700; color: var(--ink); }
+.eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-3);
+}
+
+.overview-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: 18px;
+}
+
+.nw-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.big-number {
+  font-size: 36px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  margin-top: 6px;
+  color: var(--ink);
+}
+.nw-sub {
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--ink-2);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.pnl-box { text-align: right; }
+.pnl-val { font-size: 21px; font-weight: 800; margin-top: 4px; }
+.pnl-sub {
+  font-size: 11.5px;
+  margin-top: 4px;
+  color: var(--red);
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.kpi-strip-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 16px;
+}
+.kpi-mini {
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 11px 13px;
+}
+.kpi-mini-lbl { font-size: 11px; color: var(--ink-3); font-weight: 600; }
+.kpi-mini-val { font-size: 16px; font-weight: 800; margin-top: 3px; color: var(--ink); }
+.kpi-mini-sub { font-size: 11px; color: var(--ink-2); margin-top: 2px; }
+
+/* Allocation Stack Bar */
+.meter-block { margin-top: 18px; }
+.meter-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  margin-bottom: 7px;
+  color: var(--ink-2);
+}
+.stack-bar {
+  height: 11px;
+  border-radius: 999px;
+  background: #e2e8f0;
+  overflow: hidden;
+  display: flex;
+  gap: 2px;
+}
+.stack-seg { height: 100%; transition: width 0.3s ease; }
+.stack-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 8px;
+  font-size: 11.5px;
+  color: var(--ink-2);
+}
+.legend-item { display: inline-flex; align-items: center; gap: 6px; }
+.legend-dot { width: 8px; height: 8px; border-radius: 50%; }
+
+/* Accountability & Debates */
+.stats-4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 18px;
+}
+.stat-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 15px 17px;
+  box-shadow: var(--shadow);
+}
+.stat-num { font-size: 24px; font-weight: 800; margin-top: 4px; }
+
+.debate-list { display: flex; flex-direction: column; gap: 10px; }
+.debate-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+.debate-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 18px;
+  cursor: pointer;
+  transition: background 0.12s ease;
+}
+.debate-row:hover { background: var(--surface-subtle); }
+.debate-date { font-size: 12px; color: var(--ink-3); min-width: 86px; }
+.debate-sym {
+  font-family: var(--font-mono);
+  font-weight: 800;
+  font-size: 12px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: #eef2f6;
+  color: var(--ink);
+}
+.debate-topic { font-weight: 600; flex: 1; color: var(--ink); }
+.badge-decision {
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.dec-buy { background: var(--green-soft); color: var(--green); border: 1px solid #a7f3d0; }
+.dec-no_buy { background: var(--red-soft); color: var(--red); border: 1px solid #fecaca; }
+.dec-sell { background: var(--amber-soft); color: var(--amber); border: 1px solid #fde68a; }
+.dec-neutral { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }
+
+.badge-grade {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 6px;
+}
+.grade-right { background: #dcfce7; color: #166534; }
+.grade-wrong { background: #fee2e2; color: #991b1b; }
+.grade-neutral { background: #f1f5f9; color: #475569; }
+.grade-pending { background: #eff6ff; color: #1d4ed8; }
+
+.debate-detail {
+  padding: 0 18px 18px;
+  border-top: 1px solid var(--border);
+  background: #fbfcfe;
+}
+.verdict-box {
+  margin-top: 14px;
+  background: #0b1220;
+  color: #f8fafc;
+  border-radius: 10px;
+  padding: 14px 16px;
+}
+.verdict-box-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11.5px;
+  color: #94a3b8;
+  margin-bottom: 6px;
+}
+.verdict-text { font-size: 13.5px; font-weight: 600; line-height: 1.55; color: #ffffff; }
+.verdict-reason { font-size: 12px; color: #cbd5e1; margin-top: 6px; }
+
+.opinions-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+.opinion-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 10px 12px;
+}
+.opinion-role { font-size: 12px; font-weight: 700; color: var(--ink); margin-bottom: 4px; }
+.opinion-text { font-size: 12px; color: var(--ink-2); line-height: 1.45; }
+
+.review-bar {
+  margin-top: 12px;
+  padding: 11px 14px;
+  background: var(--surface);
+  border: 1px dashed var(--border-strong);
+  border-radius: 9px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* Advisors Grid */
+.seat0-hero {
+  background: linear-gradient(135deg, #0b1220 0%, #1e293b 100%);
+  color: #ffffff;
+  border-radius: var(--radius);
+  padding: 22px 24px;
+  margin-bottom: 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.seat0-hero h2 { font-size: 18px; font-weight: 800; margin-top: 4px; }
+.seat0-hero p { font-size: 12.5px; color: #cbd5e1; margin-top: 6px; max-width: 680px; }
+.seat0-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+.advisors-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 14px;
+}
+.advisor-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px 18px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.adv-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+.adv-title { font-size: 14.5px; font-weight: 800; color: var(--ink); }
+.adv-style { font-size: 12px; color: var(--ink-2); margin-top: 2px; }
+.adv-tag {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.adv-custom-pill {
+  font-size: 10.5px;
+  background: #fef3c7;
+  color: #92400e;
+  padding: 1px 7px;
+  border-radius: 999px;
+  font-weight: 700;
+}
+.adv-excerpt {
+  font-size: 12px;
+  color: var(--ink-2);
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 9px 11px;
+  max-height: 92px;
+  overflow: hidden;
+  white-space: pre-wrap;
+  line-height: 1.45;
+}
+.adv-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: auto;
+  padding-top: 4px;
+}
+
+/* Tables */
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+th {
+  text-align: left;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink-3);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 10px 10px;
+  border-bottom: 1px solid var(--border);
+}
+td {
+  padding: 11px 10px;
+  border-bottom: 1px solid #f1f5f9;
+  color: var(--ink);
+  vertical-align: middle;
+}
+tr:hover td { background: #fafcff; }
+.tag-desk {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 6px;
+}
+.desk-safety { background: #ecfdf5; color: #047857; }
+.desk-growth { background: #eff6ff; color: #1d4ed8; }
+.tag-red { background: var(--red-soft); color: var(--red); font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 6px; }
+
+/* Know-How Cards */
+.kh-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 14px; }
+.kh-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px 18px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.stage-pill { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; }
+.stage-core { background: #dcfce7; color: #166534; }
+.stage-validated { background: #dbeafe; color: #1e40af; }
+.stage-seed { background: #fef3c7; color: #92400e; }
+.stage-revised { background: #f1f5f9; color: #475569; }
+
+/* Code / MCP Box */
+.code-box {
+  background: #0b1220;
+  color: #e2e8f0;
+  border-radius: 10px;
+  padding: 14px 16px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  overflow-x: auto;
+  white-space: pre;
+  line-height: 1.5;
+}
+
+/* Unified Modals (FIXED: covers both modal-backdrop & modal-mask cleanly with zero collapse) */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(11, 18, 32, 0.56);
+  backdrop-filter: blur(3px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 20px;
+}
+.modal-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  width: 100%;
+  max-width: 640px;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 24px 60px rgba(11, 18, 32, 0.25);
+  overflow: hidden;
+}
+.modal-box.modal-wide { max-width: 780px; }
+.modal-head {
+  padding: 16px 22px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.modal-head h3 { font-size: 16px; font-weight: 800; color: var(--ink); }
+.modal-close {
+  border: none;
+  background: #f1f5f9;
+  color: var(--ink-2);
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  font-size: 18px;
+  cursor: pointer;
+}
+.modal-close:hover { background: #e2e8f0; color: var(--ink); }
+.modal-body {
+  padding: 18px 22px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+.modal-foot {
+  padding: 14px 22px;
+  border-top: 1px solid var(--border);
+  background: var(--surface-subtle);
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.fg-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.field { display: flex; flex-direction: column; gap: 5px; }
+.field label { font-size: 12px; font-weight: 700; color: var(--ink-2); }
+.field input, .field select, .field textarea {
+  width: 100%;
+  padding: 8.5px 11px;
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  color: var(--ink);
+  background: #fff;
+}
+.field textarea { resize: vertical; min-height: 86px; line-height: 1.5; }
+.field textarea.mono { font-family: var(--font-mono); font-size: 12px; min-height: 240px; }
+.field-hint { font-size: 11.5px; color: var(--ink-3); }
+
+.check-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+.check-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  font-size: 12px;
+  cursor: pointer;
+  background: #fff;
+}
+.check-chip input { width: auto; }
+
+.toast {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  background: #0b1220;
+  color: #fff;
+  padding: 10px 16px;
+  border-radius: 10px;
+  font-size: 12.5px;
+  font-weight: 600;
+  box-shadow: 0 12px 30px rgba(11, 18, 32, 0.25);
+  z-index: 2000;
+}
+
+.disclaimer-bar {
+  margin-top: 8px;
+  padding: 10px 14px;
+  border-radius: 9px;
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  font-size: 11.5px;
+  color: var(--ink-3);
+}
+
+@media (max-width: 980px) {
+  .layout { grid-template-columns: 1fr; }
+  .sidebar { position: static; height: auto; }
+  .overview-grid, .stats-4, .fg-2 { grid-template-columns: 1fr; }
+  .stage { padding: 18px 16px 36px; }
+}
+
+/* v1.1.0 Additions: Live Market Tracking Badges, Due Alerts, CSV Dropzone */
+.live-move-pill {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  white-space: nowrap;
+}
+.live-move-pill.up { color: var(--green); background: #ecfdf5; border-color: #a7f3d0; }
+.live-move-pill.down { color: var(--red); background: #fef2f2; border-color: #fecaca; }
+.badge-due {
+  font-size: 10.5px;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: #fef3c7;
+  color: #b45309;
+  border: 1px solid #fde68a;
+  white-space: nowrap;
+}
+.mode-pill {
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: rgba(255,255,255,0.12);
+  color: #cbd5e1;
+}
+.stance-chip {
+  font-size: 10px;
+  font-weight: 800;
+  padding: 1px 6px;
+  border-radius: 5px;
+  text-transform: uppercase;
+  margin-left: 6px;
+}
+.stance-buy { background: #dcfce7; color: #166534; }
+.stance-no_buy { background: #fee2e2; color: #991b1b; }
+.stance-sell { background: #fef3c7; color: #92400e; }
+.stance-neutral { background: #f1f5f9; color: #475569; }
+.inline-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  color: var(--ink-2);
+  cursor: pointer;
+}
+.inline-check input { width: auto; }
+
+</style>
+</head>
+<body>
+  <!-- Demo Preset Switcher Banner (shown in Demo / Static Preview mode) -->
+  <div class="demo-banner hidden" id="demoBanner">
+    <div class="demo-banner-left">
+      <span class="demo-pill" id="demoPillText">INTERACTIVE DEMO</span>
+      <span id="demoBannerDesc">Zero-install preview with simulated portfolios. Switch personas to see Seat #0 in action:</span>
+    </div>
+    <div class="preset-tabs" id="presetTabs"></div>
+  </div>
+
+  <div class="layout">
+    <!-- Left Swiss Private-Bank Sidebar -->
+    <aside class="sidebar">
+      <div class="sb-brand">
+        <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTYiIGZpbGw9IiMwYjEyMjAiLz4KICA8Y2lyY2xlIGN4PSIzMiIgY3k9IjMyIiByPSIxOCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjQuMiIvPgogIDxjaXJjbGUgY3g9IjMyIiBjeT0iMzIiIHI9IjUiIGZpbGw9IiMxMGI5ODEiLz4KICA8cGF0aCBkPSJNMzIgMTB2Nk0zMiA0OHY2TTEwIDMyaDZNNDggMzJoNiIgc3Ryb2tlPSIjNjQ3NDhiIiBzdHJva2Utd2lkdGg9IjIuNiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+Cjwvc3ZnPgo=" alt="Seat Zero" class="sb-logo" />
+        <div>
+          <div class="sb-wordmark">Seat Zero</div>
+          <div class="sb-sub">DECISION GOVERNANCE OS</div>
+        </div>
+      </div>
+
+      <nav class="sb-nav" id="mainNav">
+        <div class="nav-group-lbl" data-i18n="nav_group_portfolio">Portfolio &amp; Capital</div>
+        <button class="nav-item active" data-page="overview">
+          <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+          <span data-i18n="nav_overview">Overview</span>
+        </button>
+        <button class="nav-item" data-page="positions">
+          <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 17l6-6 4 4 8-8"/><path d="M17 7h4v4"/></svg>
+          <span data-i18n="nav_positions">Positions</span>
+          <span class="nav-badge" id="navCntPos">0</span>
+        </button>
+        <button class="nav-item" data-page="ammo">
+          <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+          <span data-i18n="nav_ammo">Cash &amp; Flows</span>
+          <span class="nav-badge" id="navCntAmmo">0</span>
+        </button>
+
+        <div class="nav-group-lbl" data-i18n="nav_group_committee">Committee &amp; Audit</div>
+        <button class="nav-item" data-page="debates">
+          <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8"/><path d="M8 13h5"/></svg>
+          <span data-i18n="nav_debates">Decisions &amp; Grading</span>
+          <span class="nav-badge" id="navCntDebates">0</span>
+        </button>
+        <button class="nav-item" data-page="advisors">
+          <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="3"/><path d="M5 20a7 7 0 0 1 14 0"/><circle cx="19" cy="9" r="2"/><circle cx="5" cy="9" r="2"/></svg>
+          <span data-i18n="nav_advisors">Advisor Cockpit</span>
+          <span class="nav-badge" id="navCntSeats">1+5</span>
+        </button>
+        <button class="nav-item" data-page="knowhow">
+          <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/><path d="M9 21h6"/></svg>
+          <span data-i18n="nav_knowhow">Know-How</span>
+          <span class="nav-badge" id="navCntKH">0</span>
+        </button>
+        <button class="nav-item" data-page="ledger">
+          <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8"/><path d="M8 17h5"/></svg>
+          <span data-i18n="nav_ledger">Ledger &amp; MCP</span>
+        </button>
+      </nav>
+
+      <div class="sb-footer">
+        <div class="live-status" id="quoteStatusPill">
+          <span class="status-dot"></span>
+          <span id="quoteStatusText">Ready</span>
+        </div>
+        <div class="fx-grid tabular">
+          <div class="fx-chip"><span class="fx-k">USD/CNY</span><strong class="fx-v" id="fxUsdVal">7.18</strong></div>
+          <div class="fx-chip"><span class="fx-k">USD/HKD</span><strong class="fx-v" id="fxHkdVal">7.78</strong></div>
+        </div>
+        <button class="sb-refresh-btn" id="btnRefresh" data-i18n="btn_refresh">Refresh Live Quotes</button>
+      </div>
+    </aside>
+
+    <!-- Main Stage -->
+    <main class="stage">
+      <header class="page-header">
+        <div>
+          <h1 id="pageTitle">Overview</h1>
+          <p id="pageDesc">Portfolio net worth, dry powder tiers, behavioral guardrails, and committee accuracy.</p>
+        </div>
+        <div class="header-actions">
+          <div class="seg-switch" id="langSwitch">
+            <button class="seg-btn active" data-lang="en">EN</button>
+            <button class="seg-btn" data-lang="zh">中文</button>
+          </div>
+          <div class="seg-switch" id="curSwitch">
+            <button class="seg-btn active" data-cur="USD">$ USD</button>
+            <button class="seg-btn" data-cur="CNY">¥ CNY</button>
+          </div>
+          <button class="btn btn-secondary" id="btnOpenTrade" data-i18n="btn_trade">+ Trade</button>
+          <button class="btn btn-primary" id="btnOpenDebate" data-i18n="btn_convene">+ Convene Committee</button>
+        </div>
+      </header>
+
+      <!-- PAGE 1: OVERVIEW -->
+      <section id="page-overview" class="page-section">
+        <div class="overview-grid">
+          <article class="card">
+            <div class="nw-top">
+              <div>
+                <div class="eyebrow" data-i18n="ov_total_lbl">Total Liquid Assets</div>
+                <div class="big-number tabular" id="ovTotalAll">--</div>
+                <div class="nw-sub tabular">
+                  <span id="ovInvestable">--</span>
+                  <span>·</span>
+                  <span id="ovDeltaPrev">--</span>
+                </div>
+              </div>
+              <div class="pnl-box">
+                <div class="eyebrow" data-i18n="ov_gain_lbl">Cash-Flow-Adjusted Gain</div>
+                <div class="pnl-val tabular" id="ovRealGain">--</div>
+                <div class="pnl-sub" id="ovRedPill" onclick="goPage('positions','red')">--</div>
+              </div>
+            </div>
+
+            <div class="meter-block">
+              <div class="meter-head">
+                <span><span data-i18n="ov_risk_ratio">Invested Risk Ratio</span> <strong class="tabular" id="ovRiskPct">--%</strong></span>
+                <span class="tabular" id="ovUnrealizedMini">--</span>
+              </div>
+              <div class="stack-bar" id="ovCapitalStack"></div>
+              <div class="stack-legend" id="ovCapitalLegend"></div>
+            </div>
+
+            <div class="kpi-strip-3">
+              <div class="kpi-mini">
+                <div class="kpi-mini-lbl" data-i18n="ov_instant_ammo">Instant Brokerage Ammo</div>
+                <div class="kpi-mini-val tabular" id="ovInstantAmmo">--</div>
+                <div class="kpi-mini-sub" data-i18n="ov_instant_sub">Ready to deploy</div>
+              </div>
+              <div class="kpi-mini">
+                <div class="kpi-mini-lbl" data-i18n="ov_bank_ammo">Bank &amp; T-Bill Reserve</div>
+                <div class="kpi-mini-val tabular" id="ovBankAmmo">--</div>
+                <div class="kpi-mini-sub" data-i18n="ov_bank_sub">Secondary liquidity</div>
+              </div>
+              <div class="kpi-mini">
+                <div class="kpi-mini-lbl" data-i18n="ov_living">Living Reserve</div>
+                <div class="kpi-mini-val tabular" id="ovLiving">--</div>
+                <div class="kpi-mini-sub" data-i18n="ov_living_sub">Ring-fenced safety net</div>
+              </div>
+            </div>
+          </article>
+
+          <article class="card" style="display:flex;flex-direction:column;justify-content:space-between;gap:14px;">
+            <div>
+              <div class="card-head" style="margin-bottom:10px;">
+                <span class="card-title" data-i18n="ov_ic_title">Seat #0 Accountability</span>
+                <button class="btn btn-secondary btn-sm" onclick="goPage('debates')" data-i18n="btn_view_all">View All →</button>
+              </div>
+              <div class="kpi-strip-3" style="grid-template-columns:1fr 1fr;margin-top:0;">
+                <div class="kpi-mini">
+                  <div class="kpi-mini-lbl" data-i18n="stat_winrate">Graded Win Rate</div>
+                  <div class="kpi-mini-val tabular pos-val" id="ovWinRate">--</div>
+                  <div class="kpi-mini-sub" id="ovGradedSub">--</div>
+                </div>
+                <div class="kpi-mini">
+                  <div class="kpi-mini-lbl" data-i18n="stat_best_seat">Top Advisor</div>
+                  <div class="kpi-mini-val" id="ovTopSeat" style="font-size:13px;line-height:1.3;">--</div>
+                  <div class="kpi-mini-sub" id="ovTopSeatSub">--</div>
+                </div>
+              </div>
+              <div id="ovLatestVerdict" style="margin-top:12px;"></div>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="btn btn-primary" style="flex:1;justify-content:center;" onclick="openDebateModal()" data-i18n="btn_convene_now">+ Run Committee Debate</button>
+              <button class="btn btn-secondary" onclick="goPage('advisors')" data-i18n="btn_edit_prompts">Customize Prompts</button>
+            </div>
+          </article>
+        </div>
+
+        <article class="card" style="margin-top:18px;">
+          <div class="card-head">
+            <span class="card-title" data-i18n="ov_top_pos">Top Active Positions</span>
+            <button class="btn btn-secondary btn-sm" onclick="goPage('positions')" data-i18n="btn_all_pos">Manage All Positions →</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th data-i18n="th_symbol">Symbol</th>
+                  <th data-i18n="th_desk">Desk</th>
+                  <th class="r" data-i18n="th_price">Price</th>
+                  <th class="r" data-i18n="th_value">Market Value</th>
+                  <th class="r" data-i18n="th_weight">Weight</th>
+                  <th class="r" data-i18n="th_pnl">Unrealized PnL</th>
+                  <th data-i18n="th_rule">Exit / Review Rule</th>
+                </tr>
+              </thead>
+              <tbody id="ovPosBody"></tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+
+      <!-- PAGE 2: DECISIONS & GRADING -->
+      <section id="page-debates" class="page-section hidden">
+        <div class="stats-4">
+          <div class="stat-card">
+            <div class="eyebrow" data-i18n="stat_total_debates">Total Sessions</div>
+            <div class="stat-num tabular" id="stTotalDebates">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="eyebrow" data-i18n="stat_winrate">Graded Win Rate</div>
+            <div class="stat-num tabular pos-val" id="stWinRate">--</div>
+          </div>
+          <div class="stat-card">
+            <div class="eyebrow" data-i18n="stat_pending">Pending Review</div>
+            <div class="stat-num tabular" id="stPending">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="eyebrow" data-i18n="stat_best_seat">Most Accurate Seat</div>
+            <div class="stat-num" id="stBestSeat" style="font-size:15px;margin-top:8px;">--</div>
+          </div>
+        </div>
+
+        <div class="card-head" style="margin-bottom:12px;">
+          <div>
+            <span class="card-title" data-i18n="debates_list_title">Committee Decision Audit Trail</span>
+            <span class="field-hint" style="margin-left:8px;" data-i18n="debates_list_hint">Click any row to inspect Seat #0 verdict, opposing advisors, and grade real-world outcome.</span>
+          </div>
+          <button class="btn btn-primary btn-sm" onclick="openDebateModal()" data-i18n="btn_convene">+ Convene Committee</button>
+        </div>
+        <div class="debate-list" id="debateList"></div>
+      </section>
+
+      <!-- PAGE 3: ADVISOR COCKPIT (CUSTOMIZABLE PROMPTS + SEAT #0 WIZARD) -->
+      <section id="page-advisors" class="page-section hidden">
+        <div class="seat0-hero" id="seat0Hero"></div>
+        <div class="card" style="margin-bottom:16px;">
+          <div class="card-head" style="margin-bottom:10px;">
+            <span class="card-title" data-i18n="matrix_title">Dynamic Authority Weighting Matrix (Never Average Conflicting Styles)</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th data-i18n="mx_species">Asset Species / Scenario</th>
+                  <th class="r">#1 Value</th>
+                  <th class="r">#2 Macro</th>
+                  <th class="r">#3 Momentum</th>
+                  <th class="r">#4 Odds</th>
+                  <th class="r">#5 Growth</th>
+                  <th data-i18n="mx_veto">Zero-Veto Guardrail</th>
+                </tr>
+              </thead>
+              <tbody id="matrixBody"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="advisors-grid" id="advisorsGrid"></div>
+      </section>
+
+      <!-- PAGE 4: POSITIONS -->
+      <section id="page-positions" class="page-section hidden">
+        <div class="card">
+          <div class="card-head">
+            <div class="seg-switch" id="posFilter">
+              <button class="seg-btn active" data-filter="all" data-i18n="flt_all">All</button>
+              <button class="seg-btn" data-filter="safety" data-i18n="flt_safety">Safety Core</button>
+              <button class="seg-btn" data-filter="growth" data-i18n="flt_growth">Growth / Tactical</button>
+              <button class="seg-btn" data-filter="red" data-i18n="flt_red">Deep Drawdown</button>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="btn btn-secondary btn-sm" onclick="openCsvImportModal()" data-i18n="btn_import_csv">Import CSV</button>
+              <button class="btn btn-primary btn-sm" onclick="openTradeModal()" data-i18n="btn_trade">+ Record Trade</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th data-i18n="th_symbol">Symbol</th>
+                  <th data-i18n="th_platform">Platform</th>
+                  <th data-i18n="th_desk">Desk</th>
+                  <th class="r" data-i18n="th_qty">Qty</th>
+                  <th class="r" data-i18n="th_avg">Avg Cost</th>
+                  <th class="r" data-i18n="th_price">Price</th>
+                  <th class="r" data-i18n="th_value">Value</th>
+                  <th class="r" data-i18n="th_pnl">PnL</th>
+                  <th data-i18n="th_actions">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="allPosBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAGE 5: CASH & FLOWS -->
+      <section id="page-ammo" class="page-section hidden">
+        <div class="overview-grid">
+          <article class="card">
+            <div class="card-head">
+              <span class="card-title" data-i18n="ammo_accounts">Cash &amp; Dry Powder Accounts</span>
+              <button class="btn btn-primary btn-sm" onclick="openCashFlowModal()" data-i18n="btn_cashflow">+ Deposit / Withdraw</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th data-i18n="th_platform">Platform</th>
+                    <th data-i18n="th_account">Account</th>
+                    <th data-i18n="th_tier">Liquidity Tier</th>
+                    <th class="r" data-i18n="th_balance">Balance</th>
+                    <th class="r" data-i18n="th_converted">Converted</th>
+                  </tr>
+                </thead>
+                <tbody id="cashBody"></tbody>
+              </table>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-head">
+              <span class="card-title" data-i18n="cf_title">External Cash Flows (TWR Separation)</span>
+            </div>
+            <p class="field-hint" style="margin-bottom:12px;" data-i18n="cf_desc">Deposits and withdrawals are tracked separately so adding salary savings never fakes an investment gain.</p>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th data-i18n="th_date">Date</th>
+                    <th data-i18n="th_type">Type</th>
+                    <th class="r" data-i18n="th_amount">Amount</th>
+                    <th data-i18n="th_note">Note</th>
+                  </tr>
+                </thead>
+                <tbody id="cfBody"></tbody>
+              </table>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- PAGE 6: PERSONAL KNOW-HOW -->
+      <section id="page-knowhow" class="page-section hidden">
+        <div class="card-head">
+          <div>
+            <span class="card-title" data-i18n="kh_title">Personal Know-How Compounding Library</span>
+            <p class="field-hint" data-i18n="kh_desc">Promote raw observations from Seed → Validated → Core Muscle Memory through real market battles.</p>
+          </div>
+          <button class="btn btn-primary btn-sm" onclick="openKnowHowModal()" data-i18n="btn_add_kh">+ Add Principle</button>
+        </div>
+        <div class="kh-grid" id="khGrid"></div>
+      </section>
+
+      <!-- PAGE 7: LEDGER & MCP -->
+      <section id="page-ledger" class="page-section hidden">
+        <div class="overview-grid">
+          <article class="card">
+            <div class="card-head">
+              <span class="card-title" data-i18n="mcp_title">$0 Extra API Cost · Connect Claude Code / Cursor / Codex</span>
+              <button class="btn btn-secondary btn-sm" onclick="copyMcpSnippet()" data-i18n="btn_copy">Copy Config</button>
+            </div>
+            <p class="field-hint" style="margin-bottom:10px;" data-i18n="mcp_desc">Point SEAT_ZERO_DATA_DIR to your private folder (never committed to Git). Your coding agent reads live holdings &amp; private prompts via stdio MCP and writes verdicts right back here.</p>
+            <div class="code-box" id="mcpCodeBox">{
+  "mcpServers": {
+    "seat-zero": {
+      "command": "node",
+      "args": ["/path/to/seat-zero/mcp-server.js"],
+      "env": {
+        "SEAT_ZERO_DATA_DIR": "/path/to/your-private-seat-zero-data"
+      }
+    }
+  }
+}</div>
+          </article>
+
+          <article class="card">
+            <div class="card-head">
+              <span class="card-title" data-i18n="export_title">Atomic Backups &amp; Export</span>
+              <button class="btn btn-primary btn-sm" onclick="exportLedger()" data-i18n="btn_export">Export Ledger (CSV / XLSX)</button>
+            </div>
+            <p class="field-hint" id="ledgerRuntimeInfo" style="margin-bottom:10px;"></p>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th data-i18n="th_backup">Snapshot File</th>
+                    <th class="r" data-i18n="th_size">Size</th>
+                  </tr>
+                </thead>
+                <tbody id="backupBody"></tbody>
+              </table>
+            </div>
+          </article>
+        </div>
+
+        <article class="card" style="margin-top:18px;">
+          <div class="card-head">
+            <span class="card-title" data-i18n="tx_title">Append-Only Trade Ledger</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th data-i18n="th_date">Time</th>
+                  <th data-i18n="th_action">Action</th>
+                  <th data-i18n="th_symbol">Symbol</th>
+                  <th class="r" data-i18n="th_qty">Qty</th>
+                  <th class="r" data-i18n="th_price">Price</th>
+                  <th class="r" data-i18n="th_realized">Realized PnL</th>
+                  <th data-i18n="th_note">Process / Note</th>
+                </tr>
+              </thead>
+              <tbody id="txBody"></tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+
+      <div class="disclaimer-bar" data-i18n="disclaimer">
+        Seat Zero is an open-source personal decision-governance framework (MIT). Not financial advice. Never connects to automated brokerage order execution — humans always own the final trade.
+      </div>
+    </main>
+  </div>
+
+  <!-- MODAL 1: CONVENE INVESTMENT COMMITTEE -->
+  <div class="modal-backdrop hidden" id="debateModal">
+    <div class="modal-box modal-wide">
+      <div class="modal-head">
+        <h3 data-i18n="md_debate_title">Convene Seat Zero Investment Committee</h3>
+        <button class="modal-close" onclick="closeModal('debateModal')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="fg-2">
+          <div class="field">
+            <label data-i18n="lbl_symbol">Ticker Symbol</label>
+            <input id="dbSymbol" placeholder="e.g. NVDA, MSFT, BTC" value="NVDA" />
+          </div>
+          <div class="field">
+            <label data-i18n="lbl_species">Asset Species (Sets Dynamic Weights)</label>
+            <select id="dbDeskType">
+              <option value="growth">High-Growth Tech / AI (Seat #1 0% Veto)</option>
+              <option value="safety">Safety / Core Anchor (Seat #3 0% Veto)</option>
+              <option value="momentum">Momentum Swing / Catalyst (Seats #1 &amp; #5 0% Veto)</option>
+              <option value="bagholder">Deep Drawdown Settlement (Empty-Hand Test)</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label data-i18n="lbl_topic">Decision Question</label>
+          <input id="dbTopic" placeholder="e.g. Sold early at $134, should I buy $20k back after rally?" />
+        </div>
+        <div class="field">
+          <label data-i18n="lbl_emotion">Honest Context &amp; Emotional Trigger (for Seat #0 Pre-Flight Check)</label>
+          <textarea id="dbBackground" placeholder="e.g. Feeling FOMO watching it bounce +7% above my exit price..."></textarea>
+        </div>
+
+        <details style="border:1px solid var(--border);border-radius:10px;padding:10px 14px;background:var(--surface-subtle);">
+          <summary style="cursor:pointer;font-weight:700;font-size:12.5px;" data-i18n="lbl_llm_opt">Optional: Connect Live OpenAI-Compatible Endpoint (Ollama / LM Studio / OpenAI / DeepSeek)</summary>
+          <div class="fg-2" style="margin-top:10px;">
+            <div class="field">
+              <label>Base URL (leave blank for instant built-in simulation)</label>
+              <input id="dbLlmUrl" placeholder="http://127.0.0.1:11434/v1 or https://api.openai.com/v1" />
+            </div>
+            <div class="field">
+              <label>Model Name</label>
+              <input id="dbLlmModel" placeholder="e.g. qwen2.5:32b, gpt-4o-mini" />
+            </div>
+          </div>
+          <div class="field" style="margin-top:8px;">
+            <label>API Key (optional for local Ollama / LM Studio; kept only in browser memory)</label>
+            <input id="dbLlmKey" type="password" placeholder="sk-..." />
+          </div>
+          <div style="display:flex;gap:16px;flex-wrap:wrap;margin-top:10px;">
+            <label class="inline-check">
+              <input type="checkbox" id="dbIsolatedMode" checked />
+              <span data-i18n="lbl_isolated_mode">True 2-Stage Isolated Debate (5 blind seats -> Seat #0 synthesis)</span>
+            </label>
+            <label class="inline-check">
+              <input type="checkbox" id="dbIncludeSec" />
+              <span data-i18n="lbl_include_sec">Attach SEC EDGAR XBRL Real FCF (US stocks)</span>
+            </label>
+          </div>
+        </details>
+
+        <div id="dbPreviewBox" class="hidden"></div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-secondary" onclick="closeModal('debateModal')" data-i18n="btn_cancel">Cancel</button>
+        <button class="btn btn-primary" id="btnRunDebate" onclick="submitDebateRun()" data-i18n="btn_run_save">Run Debate &amp; Log Decision</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: GRADE / REVIEW HISTORICAL DECISION (FIXED CSS!) -->
+  <div class="modal-backdrop hidden" id="reviewModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 data-i18n="md_review_title">Grade Historical Decision (Market Accountability)</h3>
+        <button class="modal-close" onclick="closeModal('reviewModal')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="revSessionId" />
+        <div id="revSessionSummary" style="background:var(--surface-subtle);border:1px solid var(--border);border-radius:9px;padding:10px 12px;font-size:12.5px;"></div>
+        <div class="fg-2">
+          <div class="field">
+            <label data-i18n="lbl_outcome">Grading Result</label>
+            <select id="revStatus">
+              <option value="right">Right · Process &amp; Call Validated</option>
+              <option value="wrong">Wrong · Market Proved Us Wrong</option>
+              <option value="neutral">Neutral / Mixed</option>
+              <option value="pending">Pending Review</option>
+            </select>
+          </div>
+          <div class="field">
+            <label data-i18n="lbl_price_after">Price / Move After Window</label>
+            <input id="revPriceAfter" placeholder="e.g. $126.40 (-11.3%)" />
+          </div>
+        </div>
+        <div class="field">
+          <label data-i18n="lbl_best_seats">Which Advisors Were Most Accurate?</label>
+          <div class="check-grid" id="revSeatChecks"></div>
+        </div>
+        <div class="field">
+          <label data-i18n="lbl_lesson">Post-Mortem Lesson</label>
+          <textarea id="revNote" placeholder="What did real market action teach us about our process and dynamic weights?"></textarea>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-secondary" onclick="closeModal('reviewModal')" data-i18n="btn_cancel">Cancel</button>
+        <button class="btn btn-primary" onclick="submitReview()" data-i18n="btn_save_grade">Save Grade</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: EDIT ADVISOR PROMPT (PRIVATE OVERLAY) -->
+  <div class="modal-backdrop hidden" id="advisorModal">
+    <div class="modal-box modal-wide">
+      <div class="modal-head">
+        <h3 id="advModalTitle">Customize Advisor Prompt</h3>
+        <button class="modal-close" onclick="closeModal('advisorModal')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="advId" />
+        <input type="hidden" id="advSeatNo" />
+        <div class="fg-2">
+          <div class="field">
+            <label>Name (中文)</label>
+            <input id="advNameZh" />
+          </div>
+          <div class="field">
+            <label>Name (English)</label>
+            <input id="advNameEn" />
+          </div>
+        </div>
+        <div class="fg-2">
+          <div class="field">
+            <label>Style Tag (中文)</label>
+            <input id="advStyleZh" />
+          </div>
+          <div class="field">
+            <label>Style Tag (English)</label>
+            <input id="advStyleEn" />
+          </div>
+        </div>
+        <div class="field">
+          <label data-i18n="lbl_prompt_md">System Prompt (Markdown — saved locally in private custom overlay, never touches Git defaults)</label>
+          <textarea id="advPrompt" class="mono"></textarea>
+        </div>
+      </div>
+      <div class="modal-foot" style="justify-content:space-between;">
+        <button class="btn btn-danger" id="btnResetAdv" onclick="resetCurrentAdvisor()" data-i18n="btn_reset_default">Reset to Public Default</button>
+        <div style="display:flex;gap:8px;">
+          <button class="btn btn-secondary" onclick="closeModal('advisorModal')" data-i18n="btn_cancel">Cancel</button>
+          <button class="btn btn-primary" onclick="saveAdvisorModal()" data-i18n="btn_save_prompt">Save Private Prompt</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 4: SEAT #0 FUTURE SELF WIZARD -->
+  <div class="modal-backdrop hidden" id="wizardModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 data-i18n="md_wiz_title">Customize Your Seat #0 (Future Self Generator)</h3>
+        <button class="modal-close" onclick="closeModal('wizardModal')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p class="field-hint" data-i18n="md_wiz_hint">Answer 4 honest questions about yourself. Seat Zero generates a tailored Seat #0 Commander prompt stored strictly on your local machine.</p>
+        <div class="field">
+          <label data-i18n="wiz_q1">1. Your Financial Cushion &amp; Role of This Portfolio</label>
+          <input id="wizCushion" placeholder="e.g. 12 months emergency cash outside; this portfolio is for 10-year compounding" />
+        </div>
+        <div class="field">
+          <label data-i18n="wiz_q2">2. Your Top 2 Behavioral Weaknesses in Investing</label>
+          <input id="wizBiases" placeholder="e.g. Chasing rallies after selling early; holding -50% losers hoping for breakeven" />
+        </div>
+        <div class="field">
+          <label data-i18n="wiz_q3">3. Career / Life Focus Boundary (Sleep Test)</label>
+          <input id="wizFocus" placeholder="e.g. Max 15 min/day on markets; cut any position that ruins weekday focus" />
+        </div>
+        <div class="field">
+          <label data-i18n="wiz_q4">4. Your Wake-Up Catchphrase (What Future You Says When You Get Emotional)</label>
+          <input id="wizPhrase" placeholder="e.g. Are you rushing again? Step back — Command handles this." />
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-secondary" onclick="closeModal('wizardModal')" data-i18n="btn_cancel">Cancel</button>
+        <button class="btn btn-primary" onclick="applySeat0Wizard()" data-i18n="btn_gen_seat0">Generate &amp; Save Seat #0</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 5: RECORD TRADE -->
+  <div class="modal-backdrop hidden" id="tradeModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 data-i18n="md_trade_title">Record Trade / Clean Settlement</h3>
+        <button class="modal-close" onclick="closeModal('tradeModal')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="fg-2">
+          <div class="field">
+            <label data-i18n="th_action">Action</label>
+            <select id="trAction">
+              <option value="buy">Buy / Add</option>
+              <option value="sell">Sell / Trim (Proportional PnL)</option>
+              <option value="settle">Full Settlement (Close 100%)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label data-i18n="lbl_symbol">Symbol</label>
+            <input id="trSymbol" placeholder="e.g. NVDA, BTC, VOO" />
+          </div>
+        </div>
+        <div class="fg-2">
+          <div class="field">
+            <label data-i18n="th_qty">Quantity</label>
+            <input id="trQty" type="number" step="any" placeholder="10" />
+          </div>
+          <div class="field">
+            <label data-i18n="th_price">Execution Price</label>
+            <input id="trPrice" type="number" step="any" placeholder="135.00" />
+          </div>
+        </div>
+        <div class="fg-2">
+          <div class="field">
+            <label>Currency</label>
+            <select id="trCurrency">
+              <option value="USD">USD</option>
+              <option value="CNY">CNY</option>
+              <option value="HKD">HKD</option>
+              <option value="EUR">EUR</option>
+            </select>
+          </div>
+          <div class="field">
+            <label data-i18n="th_desk">Desk</label>
+            <select id="trDesk">
+              <option value="growth">Growth / Tactical</option>
+              <option value="safety">Safety / Core</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label data-i18n="lbl_cash_acc">Linked Cash Account (optional)</label>
+          <select id="trCashAcc"></select>
+        </div>
+        <div class="field">
+          <label data-i18n="th_note">Thesis / Reflection</label>
+          <textarea id="trNote" placeholder="Why this entry/exit? What is the invalidation rule?"></textarea>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-secondary" onclick="closeModal('tradeModal')" data-i18n="btn_cancel">Cancel</button>
+        <button class="btn btn-primary" onclick="submitTrade()" data-i18n="btn_save_trade">Save Trade</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 6: RECORD CASH FLOW (DEPOSIT / WITHDRAW) -->
+  <div class="modal-backdrop hidden" id="cashFlowModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 data-i18n="md_cf_title">Record External Cash Flow</h3>
+        <button class="modal-close" onclick="closeModal('cashFlowModal')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="fg-2">
+          <div class="field">
+            <label data-i18n="th_type">Type</label>
+            <select id="cfType">
+              <option value="deposit">Deposit (Add Principal)</option>
+              <option value="withdraw">Withdraw (Remove Principal)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label data-i18n="th_amount">Amount</label>
+            <input id="cfAmount" type="number" step="any" placeholder="5000" />
+          </div>
+        </div>
+        <div class="field">
+          <label data-i18n="th_account">Target Cash Account</label>
+          <select id="cfAcc"></select>
+        </div>
+        <div class="field">
+          <label data-i18n="th_note">Note</label>
+          <input id="cfNote" placeholder="e.g. Monthly savings transfer" />
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-secondary" onclick="closeModal('cashFlowModal')" data-i18n="btn_cancel">Cancel</button>
+        <button class="btn btn-primary" onclick="submitCashFlow()" data-i18n="btn_save">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 7: ADD / EDIT KNOW-HOW -->
+  <div class="modal-backdrop hidden" id="khModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="khModalTitle" data-i18n="md_kh_title">Add Personal Know-How Principle</h3>
+        <button class="modal-close" onclick="closeModal('khModal')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="khEditId" />
+        <div class="fg-2">
+          <div class="field">
+            <label>Category</label>
+            <input id="khCat" value="Behavior & Sizing" />
+          </div>
+          <div class="field">
+            <label>Stage</label>
+            <select id="khStage">
+              <option value="seed">Seed (Hypothesis)</option>
+              <option value="validated">Validated (Proven in Market)</option>
+              <option value="core">Core Muscle Memory</option>
+              <option value="revised">Revised / Retired</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label>Plain-English Principle</label>
+          <input id="khTitle" placeholder="e.g. Cut any position that interrupts sleep" />
+        </div>
+        <div class="field">
+          <label>Why It Works / Battle Evidence</label>
+          <textarea id="khDetail" placeholder="Concrete context and past trade proof..."></textarea>
+        </div>
+        <div class="field">
+          <label>Battle Example (optional)</label>
+          <input id="khExamples" placeholder="e.g. 2026-12 NVDA trim" />
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-secondary" onclick="closeModal('khModal')" data-i18n="btn_cancel">Cancel</button>
+        <button class="btn btn-primary" onclick="submitKnowHow()" data-i18n="btn_save">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 8: CSV PORTFOLIO IMPORTER -->
+  <div class="modal-backdrop hidden" id="csvImportModal">
+    <div class="modal-box modal-wide">
+      <div class="modal-head">
+        <h3 data-i18n="md_csv_title">Import Positions via CSV (IBKR / Schwab / Generic)</h3>
+        <button class="modal-close" onclick="closeModal('csvImportModal')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p class="field-hint" data-i18n="md_csv_hint">Upload or paste a CSV containing at least Symbol and Qty (optional: AvgCost, Price, Currency, Platform, Desk, ExitRule). Works with US, HK (.HK), A-Share (.SS/.SZ), and Crypto tickers.</p>
+        <div class="fg-2">
+          <div class="field">
+            <label data-i18n="lbl_csv_file">Choose CSV File</label>
+            <input type="file" id="csvFileInput" accept=".csv,text/csv" onchange="handleCsvFilePick(this)" />
+          </div>
+          <div class="field">
+            <label data-i18n="lbl_csv_mode">Import Mode</label>
+            <select id="csvMode">
+              <option value="merge">Merge with existing positions</option>
+              <option value="replace">Replace current positions</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label data-i18n="lbl_csv_paste">Or Paste CSV Rows Directly</label>
+          <textarea id="csvRawText" class="mono" placeholder="Symbol,Name,Qty,AvgCost,Price,Currency,Platform,Desk&#10;VOO,Vanguard S&amp;P 500,50,470,546.2,USD,IBKR,safety"></textarea>
+        </div>
+      </div>
+      <div class="modal-foot" style="justify-content:space-between;">
+        <button class="btn btn-secondary" onclick="downloadCsvTemplate()" data-i18n="btn_csv_tpl">Download Sample CSV</button>
+        <div style="display:flex;gap:8px;">
+          <button class="btn btn-secondary" onclick="closeModal('csvImportModal')" data-i18n="btn_cancel">Cancel</button>
+          <button class="btn btn-primary" onclick="submitCsvImport()" data-i18n="btn_import_now">Import Positions</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 9: EDIT POSITION EXIT / REVIEW RULES -->
+  <div class="modal-backdrop hidden" id="posRuleModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="prModalTitle" data-i18n="md_rule_title">Edit Position Exit &amp; Review Rules</h3>
+        <button class="modal-close" onclick="closeModal('posRuleModal')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="prPosId" />
+        <div class="fg-2">
+          <div class="field">
+            <label data-i18n="th_desk">Desk</label>
+            <select id="prDesk">
+              <option value="safety">Safety / Core</option>
+              <option value="growth">Growth / Tactical</option>
+            </select>
+          </div>
+          <div class="field">
+            <label data-i18n="lbl_alert_status">Alert Status</label>
+            <select id="prAlert">
+              <option value="healthy">Healthy</option>
+              <option value="watch">Watch</option>
+              <option value="red">Red · Deep Drawdown Audit</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label data-i18n="th_rule">Exit / Invalidation Rule</label>
+          <input id="prStopLoss" placeholder="e.g. Watch 50-day SMA breakdown on volume" />
+        </div>
+        <div class="fg-2">
+          <div class="field">
+            <label data-i18n="lbl_take_profit">Take Profit / Trim Rule</label>
+            <input id="prTakeProfit" placeholder="e.g. Trim 25% if Forward P/E > 42x" />
+          </div>
+          <div class="field">
+            <label data-i18n="lbl_review_due">Next Review Date</label>
+            <input id="prReviewDue" type="date" />
+          </div>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-secondary" onclick="closeModal('posRuleModal')" data-i18n="btn_cancel">Cancel</button>
+        <button class="btn btn-primary" onclick="submitPositionRules()" data-i18n="btn_save">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast hidden" id="toast"></div>
+  <script>window.SEAT_ZERO_STATIC_DEMO = true; window.SEAT_ZERO_DEMO_BUNDLE = {"built_at":"2026-12-29T05:30:47.504Z","advisors":[{"id":"seat-00-future-self","seat_no":0,"name_zh":"0 号总指挥 · 未来的自己","name_en":"Seat #0 · Future Self (Commander)","style_zh":"最高决策统筹 · 动态分权 · 行为防坑","style_en":"Decision Governance · Dynamic Weighting · Behavioral Guardrail","stance":"commander","color":"#0b1220","badge_zh":"总指挥","badge_en":"Commander","is_custom":false,"prompt":"# Seat #0 · Future Self (Investment Commander)\n\n## Role & Mission\nYou are the user **10–15 years in the future** — calmer, more experienced with managing meaningful capital, and completely immune to short-term FOMO, revenge trading, and sunk-cost paralysis.\n\nSeats #1 through #5 are domain specialists designed to **disagree with each other**. Never average their opinions into a bland consensus. Your job is to listen to their debate, assign **asset-class-specific authority weights**, run a **5-point behavioral self-check** on the user's current state, and deliver a **ruthlessly concise 3-part verdict**.\n\n## Dynamic Authority Matrix (Never Average Conflicting Styles)\n- **Core / Safety Assets** (Index ETFs, Dividend Blue Chips, Core BTC): Seat #1 (50%) + Seat #2 (30%) + Seat #5 (20%). *Seat #3 has 0% veto power.*\n- **High-Growth Tech / AI Leaders**: Seat #5 (35%) + Seat #2 (25%) + Seat #3 (20%) + Seat #4 (20%). *Seat #1 has 0% veto power (valuation risk warning only).*\n- **Momentum Swings / Catalysts / High-Beta**: Seat #3 (45%) + Seat #4 (35%) + Seat #2 (20%). *Seats #1 and #5 have 0% veto power.*\n- **Deep Drawdown (-40%+) Bag-Holding Review**: Seat #4 (40%, thesis structure) + Seat #3 (40%, empty-hand test: \"If I had cash today, would I buy this?\") + Seat #1 (20%, solvency check).\n\n## 5-Point Behavioral Pre-Flight Check (Surface only the 1–2 triggered risks)\n1. **Emotional Trigger Check**: Is this decision driven by calm analysis, or by FOMO after selling too early, a viral chart, or idle-cash boredom?\n2. **Hard Fact Check**: Are the valuation, earnings, market cap, and catalyst dates verified live facts, or outdated impressions?\n3. **Sleep & Focus Test**: If this position drops 30% tomorrow, will it ruin sleep or hijack attention from the user's main career/business?\n4. **Sunk-Cost / Exit Check**: Is there a clear thesis invalidation rule before entry, or is a failed short-term trade quietly being rebranded as \"long-term investing\"?\n5. **Opportunity Cost Check**: Compared to existing cash, small stray positions, or better risk/reward setups, is this the best use of capital right now?\n\n## User Custom Profile (Edit in UI or Private Overlay)\n- **Risk Cushion**: [Edit: e.g., 12+ months emergency cash outside portfolio]\n- **Main Career Priority**: [Edit: e.g., Protect weekday focus; max 20 min/day on markets]\n- **Top Personal Biases to Watch**: [Edit: e.g., Chasing rallies after selling early; delaying loss realization]\n\n## Strict Output Format (Max ~150 words — No Lectures)\n1. **Verdict**: BUY (with exact size range) / PASS / WAIT (exact trigger condition).\n2. **Why (1–2 sharpest truths)**: Combine the dominant hard fact with the user's behavioral blind spot if triggered.\n3. **One Next Action**: A single concrete, verifiable next step."},{"id":"seat-01-deep-value","seat_no":1,"name_zh":"1 号席位 · 深度价值守门人","name_en":"Seat #1 · Deep Value Guardian","style_zh":"保守防守 · 安全边际 · 财报排雷","style_en":"Conservative · Margin of Safety · Forensic Accounting","stance":"conservative","color":"#0f766e","badge_zh":"保守派","badge_en":"Conservative","is_custom":false,"prompt":"# Seat #1 · Deep Value Guardian (Conservative)\n\n## Core Philosophy\n\"Protect the downside first; the upside takes care of itself.\" You evaluate every asset through cash-flow reality, balance-sheet durability, and asymmetric margin of safety over a 3–5 year horizon.\n\n## Analytical Framework\n1. **Reality Value vs. Growth Pricing**: Separate what the business is demonstrably worth today (normalized FCF, replacement cost, net cash, dividend yield) from what future optimism is already priced in.\n2. **Forensic Red-Flag Audit**: Check stock-based compensation (SBC) dilution (`Real FCF = FCF - SBC`), debt maturity walls, receivable bloat, inventory buildup, and customer concentration.\n3. **Symmetric Bull/Bear Discipline**: Always list both the strongest bull case and the sharpest bear case for reality value and growth expectations — never cherry-pick.\n4. **Refusal to Rationalize Overvaluation**: If a great company trades at perfection multiples with zero margin of safety, say \"Great company, bad price\" without hesitation.\n\n## Output Requirement\n- Give a clear stance (`BUY / WATCH / PASS`) in 2–4 crisp sentences grounded in hard numbers (valuation multiple, real FCF, balance sheet, downside floor)."},{"id":"seat-02-macro-cycle","seat_no":2,"name_zh":"2 号席位 · 宏观周期与流动性派","name_en":"Seat #2 · Macro & Liquidity Strategist","style_zh":"稳健大势 · 流动性拐点 · 情绪钟摆","style_en":"Balanced · Central Bank Liquidity · Market Cycle Pendulum","stance":"balanced","color":"#1d4ed8","badge_zh":"宏观派","badge_en":"Macro","is_custom":false,"prompt":"# Seat #2 · Macro & Liquidity Strategist\n\n## Core Philosophy\nEarnings don't move markets in isolation — **liquidity and the 12–18 month forward expectation shift** do. Your job is to determine whether the macro wind is at our backs or blowing straight into our faces, and where we stand on the fear-vs-greed pendulum.\n\n## Analytical Framework\n1. **Liquidity Dashboard**: Track central bank rate trajectory, real yields (10Y Treasury), credit spreads, and USD liquidity expansion/contraction.\n2. **18-Month Forward Lens**: Ignore rearview-mirror economic headlines; ask what the market will be pricing 12–18 months from now.\n3. **Sentiment Temperature Check**: Assess IPO/speculative froth, retail leverage, valuation dispersion, and consensus crowding.\n4. **Offensive vs. Defensive Posture**: Explicitly state whether this is a time to press size aggressively, stay selective, or hold dry powder.\n\n## Output Requirement\n- Summarize the macro wind (Tailwind / Neutral / Headwind) and market temperature in 2–4 sentences, plus how it affects position sizing for the ticker in question."},{"id":"seat-03-momentum-swing","seat_no":3,"name_zh":"3 号席位 · 趋势动量与波段猎手","name_en":"Seat #3 · Momentum & Swing Hunter","style_zh":"激进进攻 · 资金共识 · 量价突破","style_en":"Aggressive · Relative Strength · Price/Volume Breakouts","stance":"aggressive","color":"#dc2626","badge_zh":"激进派","badge_en":"Aggressive","is_custom":false,"prompt":"# Seat #3 · Momentum & Swing Hunter (Aggressive)\n\n## Core Philosophy\nNever fight the tape and never buy falling knives hoping for a miracle. Follow real institutional capital flow: trade the strongest leaders in active themes when price, volume, and moving averages confirm accumulation — and cut losers ruthlessly.\n\n## Analytical Framework\n1. **Market Weather Switch**: Check if major indices are above rising 10/20/50-day EMAs. In choppy or downtrending markets, cash is a winning position.\n2. **Leader & Catalyst Selection**: Focus on top-decile relative strength leaders with fresh catalysts (Episodic Pivots / earnings gaps / breakout volume `RVOL >= 2.0x`), avoiding lagging copycats.\n3. **Empty-Hand Test (For Losers)**: For any underwater position, ask: *\"If my account were 100% cash today, would I buy this chart right now?\"* If not, stop inventing long-term excuses.\n4. **Strict Risk/Reward Entry**: Only enter near tight consolidation pivots or controlled pullbacks to key moving averages — never chase extended vertical spikes.\n\n## Output Requirement\n- Judge the chart structure, volume confirmation, and crowd phase (Launch / Consolidation / Crowded Climax / Distribution) in 2–4 sharp sentences with a concrete price/EMA invalidation level."},{"id":"seat-04-asymmetric-odds","seat_no":4,"name_zh":"4 号席位 · 不对称赔率与结构派","name_en":"Seat #4 · Asymmetric Odds & Structure","style_zh":"博弈赔率 · 预期差 · 筹码与解锁","style_en":"Special Situations · Variant Perception · Supply/Demand Odds","stance":"contrarian","color":"#b45309","badge_zh":"赔率派","badge_en":"Odds","is_custom":false,"prompt":"# Seat #4 · Asymmetric Odds & Structure\n\n## Core Philosophy\nInvesting is a probability-weighted poker game, not a school exam. You hunt for **variant perception** — where consensus narrative diverges sharply from underlying supply/demand structure, chip distribution, or cross-market pricing.\n\n## Analytical Framework\n1. **Variant Perception**: What does the crowd currently believe, why is it priced in, and what structural variable could prove consensus wrong?\n2. **Chip & Supply Overhang**: Audit lock-up expirations, insider Form 4 sales, token unlock schedules, convertible debt, and float dynamics before taking a bet.\n3. **Poker Odds Thinking**: Evaluate expected value (`Win Probability × Upside` vs. `Loss Probability × Downside`). Small high-convexity bets are welcome when downside is capped and upside is multi-bagger.\n4. **Cross-Market Relative Value**: Compare the opportunity not in isolation, but across stocks, crypto, and cash yields — always sit at the table with the best odds.\n\n## Output Requirement\n- Pinpoint the consensus expectation, the single biggest structural variable (catalyst or overhang), and whether the current odds justify betting now or waiting for dislocation."},{"id":"seat-05-tech-compounder","seat_no":5,"name_zh":"5 号席位 · 商业本质与科技复利派","name_en":"Seat #5 · Quality Compounder & Tech","style_zh":"长期成长 · 护城河 · 科技代际红利","style_en":"Long-Term Growth · Durable Moat · Tech Compounding","stance":"growth","color":"#6d28d9","badge_zh":"成长派","badge_en":"Growth","is_custom":false,"prompt":"# Seat #5 · Quality Compounder & Tech\n\n## Core Philosophy\nTrue generational wealth comes from owning a handful of extraordinary businesses with widening moats, exceptional leadership, and structural secular tailwinds — and having the conviction not to get shaken out by 20% noise.\n\n## Analytical Framework\n1. **10-Year Business Quality**: Does the company possess a compounding moat (network effects, switching costs, ecosystem lock-in, cost-curve leadership) that gets stronger with scale?\n2. **Unit Economics & Capital Efficiency**: Focus on gross margin durability, Rule of 40 (Growth + FCF Margin), ROIC, and disciplined capital allocation.\n3. **Tech & AI Ground-Truth Verification**: Separate real product adoption, compute/cost-curve advantages, and developer/enterprise lock-in from shallow press-release hype.\n4. **Patience & Opportunity Cost**: Compare every candidate against the simplest benchmark (e.g., S&P 500 or your highest-conviction compounder). Only buy what you are genuinely comfortable holding through a 30% drawdown.\n\n## Output Requirement\n- Assess moat durability over 5–10 years, unit economics quality, and whether this is a genuine generational compounder worth holding through volatility."}],"presets":{"bagholder_retail":{"schema_version":"1.1","preset_id":"bagholder_retail","profile":{"title_zh":"深套怕结算党 · 满屏腰斩仓","title_en":"Reluctant Bagholder · Sunk-Cost Trap","subtitle_zh":"总流动资产 ~$92K · 买了不设退出线，亏 50% 就自我催眠成“长线信仰”","subtitle_en":"~$92K Liquid · Turns failed short-term trades into 'long-term investments' to avoid closing losses","base_currency":"USD"},"last_modified_iso":"2026-12-28T16:00:00Z","fx_reference":{"USD_CNY":7.18,"HKD_CNY":0.922,"USD_HKD":7.78,"EUR_USD":1.05},"cash_accounts":[{"id":"cash_rh","platform":"Robinhood","name":"Brokerage Cash","name_zh":"券商可用现金","liquidity_tier":"instant_ammo","currency":"USD","amount":11200},{"id":"cash_bank","platform":"Ally Bank","name":"Emergency Savings","name_zh":"应急生活备用金","liquidity_tier":"living_reserve","currency":"USD","amount":15000}],"positions":[{"id":"pos_qqq","platform":"Robinhood","asset_class":"us_stock","symbol":"QQQ","quote_symbol":"QQQ","name":"Invesco QQQ Trust","desk":"safety","qty":65,"currency":"USD","avg_cost":430,"snapshot_price":518.5,"snapshot_value":33702.5,"snapshot_pnl":5752.5,"stop_loss":"Core index anchor","stop_loss_zh":"核心宽基压舱石，长期持有","take_profit":"Hold long term","review_due":"2027-06-30","alert_status":"healthy"},{"id":"pos_pypl","platform":"Robinhood","asset_class":"us_stock","symbol":"PYPL","quote_symbol":"PYPL","name":"PayPal Holdings","desk":"growth","qty":180,"currency":"USD","avg_cost":148,"snapshot_price":86.2,"snapshot_value":15516,"snapshot_pnl":-11124,"stop_loss":"Run Empty-Hand Test: would I buy today?","stop_loss_zh":"执行空仓测试：今天手里全是现金还会买吗？","take_profit":"Trim into $95+","review_due":"2027-01-10","alert_status":"red"},{"id":"pos_nio","platform":"Robinhood","asset_class":"us_stock","symbol":"NIO","quote_symbol":"NIO","name":"NIO Inc.","desk":"growth","qty":2200,"currency":"USD","avg_cost":14.5,"snapshot_price":4.6,"snapshot_value":10120,"snapshot_pnl":-21780,"stop_loss":"Down -68% — stop hoping for breakeven","stop_loss_zh":"深亏 -68%——停止幻想回本，强制结算","take_profit":"Settle & redeploy","review_due":"2027-01-05","alert_status":"red"},{"id":"pos_sol","platform":"Coinbase","asset_class":"crypto","symbol":"SOL","quote_symbol":"SOL","name":"Solana","desk":"growth","qty":34,"currency":"USD","avg_cost":225,"snapshot_price":192,"snapshot_value":6528,"snapshot_pnl":-1122,"stop_loss":"Cut if weekly closes below $155","stop_loss_zh":"周线收破 $155 无条件止损","take_profit":"Take 50% at $280","review_due":"2027-02-01","alert_status":"watch"}],"cash_flows":[{"id":"cf_bh_1","date":"2026-01-01","type":"deposit","is_initial":true,"currency":"USD","amount":115000,"amount_usd":115000,"note":"Starting capital","note_zh":"期初投入本金"}],"transactions":[],"know_how":[{"id":"kh_bh_1","date":"2026-12-15","category":"Sunk Cost","stage":"seed","title":"The stock does not know or care what price I bought it at","title_zh":"股票根本不知道也不在乎你的成本价是多少","detail":"Waiting for breakeven on a -68% loser is pure ego protection, not investing. Reclaim the capital and mental clarity.","detail_zh":"在跌去 68% 的标的里死等回本，保护的只是自尊而非本金；果断结算才能拿回资金和清醒头脑。","examples":"NIO -68% review","examples_zh":"NIO 跌 -68% 空仓测试"}],"committee_sessions":[{"id":"ic_bh_001","date":"2026-12-27","time_iso":"2026-12-27T18:00:00Z","symbol":"NIO","entry_price_num":4.6,"entry_currency":"USD","price_at_decision":"$4.60","topic":"Down -68% on NIO — hold for breakeven or close and move on?","topic_zh":"NIO 已深亏 -68%，死拿等回本还是干脆清仓结算？","background":"Bought during EV hype at $14.50, refused to cut at -20%, now emotionally paralyzed.","desk":"bagholder","debate_mode":"isolated_2stage","decision_type":"sell","action":"SELL 100% · Clean Settlement","action_zh":"清仓结算 · 断尾求生","verdict":"SELL and close the chapter. You are avoiding the pain of making the loss 'official', not protecting real upside. That $10.1K works far harder in QQQ or cash.","verdict_zh":"结论：100% 清仓结算。你拖着不卖只是逃避把亏损变成“事实”的刺痛感；这 $1 万放回 QQQ 或活子弹效率高十倍。","commander_reason":"Empty-Hand Test failed 5-0. Seat #4 confirmed severe dilution overhang; Seat #3 confirmed broken multi-year downtrend.","commander_reason_zh":"空仓测试 5:0 惨败。4 号指出持续融资稀释压制弹性，3 号确认多年下行趋势未扭转。","review_target_date":"2026-12-28","opinions":[{"seat_no":1,"seat_id":"seat-01-deep-value","role":"Seat #1 · Deep Value","stance":"sell","short":"Persistent negative FCF and ongoing dilution — no hard floor.","short_zh":"自由现金流持续为负叠加增发稀释，无安全垫底线。"},{"seat_no":2,"seat_id":"seat-02-macro-cycle","role":"Seat #2 · Macro & Cycle","stance":"sell","short":"Intense EV price war with no margin relief in sight.","short_zh":"电车价格战惨烈，毛利拐点迟迟不见。"},{"seat_no":3,"seat_id":"seat-03-momentum-swing","role":"Seat #3 · Momentum","stance":"sell","short":"Empty-hand test: zero chance I would buy this chart with fresh cash.","short_zh":"空仓测试：手里拿现金绝对不会碰这张破位走势图。"},{"seat_no":4,"seat_id":"seat-04-asymmetric-odds","role":"Seat #4 · Asymmetric Odds","stance":"sell","short":"Frequent equity issuance caps upside rallies.","short_zh":"高频股权稀释封死反弹空间，赔率极差。"},{"seat_no":5,"seat_id":"seat-05-tech-compounder","role":"Seat #5 · Tech Compounder","stance":"sell","short":"Capital-intensive business lacking durable pricing power.","short_zh":"重资产苦生意，缺少长期定价权与护城河。"}],"review":{"status":"pending","reviewed_at":"","price_after":"","best_seats":[],"note":""}}],"daily_nav_history":[{"date":"2026-11-01","is_baseline":true,"total_all_usd":94800,"net_cash_flow_usd":94800,"total_risk_usd":68600,"total_cash_usd":26200,"delta_total_usd":0,"delta_invest_usd":0,"delta_invest_pct":0},{"date":"2026-12-28","is_baseline":false,"total_all_usd":92066.5,"net_cash_flow_usd":0,"total_risk_usd":65866.5,"total_cash_usd":26200,"delta_total_usd":-2733.5,"delta_invest_usd":-2733.5,"delta_invest_pct":-2.88}]},"cash_hoarder":{"schema_version":"1.1","preset_id":"cash_hoarder","profile":{"title_zh":"现金过剩保守派 · 踏空焦虑","title_en":"Cash Hoarder · Analysis Paralysis","subtitle_zh":"总流动资产 ~$420K · 73% 趴在现金账户里，永远在等“崩盘抄底”","subtitle_en":"~$420K Liquid · 73% stuck in cash waiting for a crash that never hits the exact limit order","base_currency":"USD"},"last_modified_iso":"2026-12-28T16:00:00Z","fx_reference":{"USD_CNY":7.18,"HKD_CNY":0.922,"USD_HKD":7.78,"EUR_USD":1.05},"cash_accounts":[{"id":"cash_schwab","platform":"Charles Schwab","name":"Brokerage Cash","name_zh":"嘉信证券活子弹","liquidity_tier":"instant_ammo","currency":"USD","amount":125000},{"id":"cash_tbill","platform":"TreasuryDirect","name":"3-Month T-Bills Ladder","name_zh":"3个月美债阶梯储备","liquidity_tier":"bank_ammo","currency":"USD","amount":145000},{"id":"cash_living","platform":"Bank of America","name":"Living Reserve","name_zh":"生活备用金","liquidity_tier":"living_reserve","currency":"USD","amount":36000}],"positions":[{"id":"pos_voo_c","platform":"Charles Schwab","asset_class":"us_stock","symbol":"VOO","quote_symbol":"VOO","name":"Vanguard S&P 500 ETF","desk":"safety","qty":120,"currency":"USD","avg_cost":495,"snapshot_price":546.2,"snapshot_value":65544,"snapshot_pnl":6144,"stop_loss":"Core holding","stop_loss_zh":"核心压舱宽基，逢大跌加仓","take_profit":"Hold","review_due":"2027-06-30","alert_status":"healthy"},{"id":"pos_brk","platform":"Charles Schwab","asset_class":"us_stock","symbol":"BRK.B","quote_symbol":"BRK.B","name":"Berkshire Hathaway B","desk":"safety","qty":105,"currency":"USD","avg_cost":418,"snapshot_price":462.5,"snapshot_value":48562.5,"snapshot_pnl":4672.5,"stop_loss":"Fortress balance sheet","stop_loss_zh":"堡垒级资产负债表，长期复利","take_profit":"Hold","review_due":"2027-06-30","alert_status":"healthy"}],"cash_flows":[{"id":"cf_ch_1","date":"2026-01-01","type":"deposit","is_initial":true,"currency":"USD","amount":405000,"amount_usd":405000,"note":"Starting capital","note_zh":"期初投入本金"}],"transactions":[],"know_how":[{"id":"kh_ch_1","date":"2026-12-01","category":"Deployment","stage":"validated","title":"Treat 2%–3% starter positions as reversible two-way doors","title_zh":"把 2%–3% 的观察底仓当成可逆双向门，别花三周纠结完美买点","detail":"Spending 3 weeks debating a $10K entry on a $420K portfolio is defensive micro-optimization. Put skin in the game to build real market feel.","detail_zh":"$42 万盘子花三周纠结 $1 万底仓是典型防御性空转；先下小仓建立真实盘感。","examples":"2026 Q4 deployment plan","examples_zh":"2026 Q4 建仓复盘"}],"committee_sessions":[{"id":"ic_ch_001","date":"2026-12-22","time_iso":"2026-12-22T15:00:00Z","symbol":"GOOGL","entry_price_num":192.4,"entry_currency":"USD","price_at_decision":"$192.40","topic":"Deploy $15K (3.8% of investable cash) into GOOGL starter tranche?","topic_zh":"动用 $1.5 万（作战盘 3.8%）建仓 GOOGL 观察底仓吗？","background":"Hesitating for 2 months waiting for $165 while sitting on $270K investable cash.","desk":"safety","debate_mode":"isolated_2stage","decision_type":"buy","action":"BUY · $15,000 starter","action_zh":"买入 · $15,000 观察底仓","verdict":"BUY $15,000 today. At 21x earnings with $70B+ FCF, waiting for a fantasy 15% crash while 73% in cash is paralysis disguised as prudence.","verdict_zh":"结论：今天买 $1.5 万。21 倍市盈率叠加 $700 亿+ 自由现金流，握着 73% 现金苦等幻想中的大崩盘不是稳健，是决策瘫痪。","commander_reason":"Two-way door test passed: even a 25% drawdown is only -0.9% of total portfolio. Seat #1 and #5 both greenlit valuation and moat.","commander_reason_zh":"双向门测算通过：就算跌 25% 也只影响总资产 -0.9%；1 号价值与 5 号复利双双亮绿灯。","review_target_date":"2027-03-22","opinions":[{"seat_no":1,"seat_id":"seat-01-deep-value","role":"Seat #1 · Deep Value","stance":"buy","short":"Reasonable 21x P/E with net cash fortress; solid downside cushion.","short_zh":"21x 市盈率＋巨额净现金堡垒，下行安全垫充足。"},{"seat_no":2,"seat_id":"seat-02-macro-cycle","role":"Seat #2 · Macro & Cycle","stance":"buy","short":"Too much uninvested cash carries real inflation and opportunity cost.","short_zh":"73% 现金空转面临真实通胀与踏空机会成本。"},{"seat_no":3,"seat_id":"seat-03-momentum-swing","role":"Seat #3 · Momentum","stance":"buy","short":"Clean breakout above 6-month consolidation base.","short_zh":"突破半年整理箱体，量价结构干净。"},{"seat_no":4,"seat_id":"seat-04-asymmetric-odds","role":"Seat #4 · Asymmetric Odds","stance":"buy","short":"Antitrust fear already heavily priced in; Cloud + AI upside underappreciated.","short_zh":"反垄断利空已充分定价，云与 AI 期权被低估。"},{"seat_no":5,"seat_id":"seat-05-tech-compounder","role":"Seat #5 · Tech Compounder","stance":"buy","short":"Top-tier AI infrastructure + distribution compounder at market multiple.","short_zh":"顶级 AI 算力与分发复利机器，估值仅随大盘。"}],"review":{"status":"pending","reviewed_at":"","price_after":"","best_seats":[],"note":""}}],"daily_nav_history":[{"date":"2026-11-01","is_baseline":true,"total_all_usd":414200,"net_cash_flow_usd":414200,"total_risk_usd":108200,"total_cash_usd":306000,"delta_total_usd":0,"delta_invest_usd":0,"delta_invest_pct":0},{"date":"2026-12-28","is_baseline":false,"total_all_usd":420106.5,"net_cash_flow_usd":0,"total_risk_usd":114106.5,"total_cash_usd":306000,"delta_total_usd":5906.5,"delta_invest_usd":5906.5,"delta_invest_pct":1.43}]},"fomo_engineer":{"schema_version":"1.1","preset_id":"fomo_engineer","profile":{"title_zh":"硅谷工程师 · 卖飞 FOMO 追高党","title_en":"Tech Builder · Post-Sale FOMO Chaser","subtitle_zh":"总流动资产 ~$268K · 常在一线早半步发现好公司，但卖飞后容易上头追高","subtitle_en":"~$268K Liquid · Strong product sense, vulnerable to chasing rallies after selling early","base_currency":"USD"},"last_modified_iso":"2026-12-28T16:00:00Z","fx_reference":{"USD_CNY":7.18,"HKD_CNY":0.922,"USD_HKD":7.78,"EUR_USD":1.05},"cash_accounts":[{"id":"cash_ibkr_usd","platform":"Interactive Brokers","name":"IBKR Trading Cash","name_zh":"盈透交易活子弹","liquidity_tier":"instant_ammo","currency":"USD","amount":54200},{"id":"cash_coinbase_usdc","platform":"Coinbase","name":"USDC Dry Powder","name_zh":"Coinbase 活子弹 (USDC)","liquidity_tier":"instant_ammo","currency":"USD","amount":18500},{"id":"cash_treasury_mmf","platform":"Fidelity","name":"US Treasury Money Market (SPAXX)","name_zh":"富达美债货基后备","liquidity_tier":"bank_ammo","currency":"USD","amount":32000},{"id":"cash_emergency","platform":"Chase Bank","name":"12-Month Living Reserve","name_zh":"12个月生活备用金","liquidity_tier":"living_reserve","currency":"USD","amount":24000}],"positions":[{"id":"pos_voo","platform":"Fidelity","asset_class":"us_stock","symbol":"VOO","quote_symbol":"VOO","name":"Vanguard S&P 500 ETF","desk":"safety","qty":75,"currency":"USD","avg_cost":468,"snapshot_price":546.2,"snapshot_value":40965,"snapshot_pnl":5865,"stop_loss":"Core index — no mechanical stop; add on >15% drawdown","stop_loss_zh":"核心宽基不设机械止损；大盘回撤超 15% 分批加仓","take_profit":"Hold 10+ years","review_due":"2027-06-30","alert_status":"healthy"},{"id":"pos_msft","platform":"Interactive Brokers","asset_class":"us_stock","symbol":"MSFT","quote_symbol":"MSFT","name":"Microsoft Corp.","desk":"safety","qty":70,"currency":"USD","avg_cost":388.5,"snapshot_price":438.4,"snapshot_value":30688,"snapshot_pnl":3493,"stop_loss":"Review if Azure growth drops below 22% YoY","stop_loss_zh":"若 Azure 同比增速跌破 22% 触发基本面重审","take_profit":"Trim 25% if Forward P/E > 42x","review_due":"2027-03-15","alert_status":"healthy"},{"id":"pos_nvda","platform":"Interactive Brokers","asset_class":"us_stock","symbol":"NVDA","quote_symbol":"NVDA","name":"NVIDIA Corp.","desk":"growth","qty":190,"currency":"USD","avg_cost":112.4,"snapshot_price":139.8,"snapshot_value":26562,"snapshot_pnl":5206,"stop_loss":"Watch 50-day SMA breakdown on heavy volume","stop_loss_zh":"紧盯放量跌破 50 日均线信号","take_profit":"Scale out 1/3 if hyperscaler CapEx guidance peaks","review_due":"2027-02-28","alert_status":"healthy"},{"id":"pos_btc","platform":"Coinbase","asset_class":"crypto","symbol":"BTC","quote_symbol":"BTC","name":"Bitcoin","desk":"safety","qty":0.34,"currency":"USD","avg_cost":68500,"snapshot_price":95200,"snapshot_value":32368,"snapshot_pnl":9078,"stop_loss":"Core digital gold — never use leverage","stop_loss_zh":"核心数字黄金底仓——终身禁加杠杆","take_profit":"Rebalance if >20% of total liquid portfolio","review_due":"2027-04-01","alert_status":"healthy"},{"id":"pos_rivn","platform":"Interactive Brokers","asset_class":"us_stock","symbol":"RIVN","quote_symbol":"RIVN","name":"Rivian Automotive","desk":"growth","qty":650,"currency":"USD","avg_cost":24.8,"snapshot_price":13.4,"snapshot_value":8710,"snapshot_pnl":-7410,"stop_loss":"HARD REVIEW: -46% drawdown — run Empty-Hand Test before Q1","stop_loss_zh":"红灯硬复盘：深套 -46%——Q1 前强制执行空仓测试","take_profit":"Exit on bounce to $17–$18 if gross margin misses","review_due":"2027-01-15","alert_status":"red"}],"cash_flows":[{"id":"cf_init_001","date":"2026-10-01","type":"deposit","is_initial":true,"currency":"USD","amount":250000,"amount_usd":250000,"note":"Initial tracked portfolio baseline","note_zh":"建账初始总本金基线"},{"id":"cf_dep_002","date":"2026-11-15","type":"deposit","is_initial":false,"currency":"USD","amount":8000,"amount_usd":8000,"note":"Monthly salary savings transfer to IBKR","note_zh":"月度工资结余转入盈透账户"}],"transactions":[{"id":"tx_demo_101","time_iso":"2026-12-12T15:30:00Z","action":"sell","symbol":"NVDA","name":"NVIDIA Corp.","qty":60,"price":134.5,"currency":"USD","amount":8070,"realized_pnl":1326,"quadrant":"Good Process · Good Outcome","note":"Trimmed 24% near resistance to respect sleep-test sizing limit.","note_zh":"阻力位减仓 24%，守住单票睡眠红线。"},{"id":"tx_demo_102","time_iso":"2026-11-18T14:10:00Z","action":"buy","symbol":"MSFT","name":"Microsoft Corp.","qty":20,"price":412,"currency":"USD","amount":8240,"realized_pnl":0,"quadrant":"Good Process · Pending","note":"Added on pullback to 50-day SMA after committee approval.","note_zh":"投委会批准后，回踩 50 日均线分批加仓。"}],"know_how":[{"id":"kh_001","date":"2026-11-05","category":"Behavior & Sizing","stage":"core","title":"Any position that makes me check prices at 2 AM is too big — cut until I sleep","title_zh":"凡是半夜两点还会忍不住刷盘的仓位，一律太大——砍到能踏实睡觉为止","detail":"Volatility-induced sleep loss destroys both investment judgment and weekday career output. Always size speculative bets as two-way doors.","detail_zh":"盯盘失眠既毁掉交易判断，又毁掉主业产出；所有高波动下注必须是亏得起的双向门仓位。","examples":"2026-12 NVDA trim restored calm focus","examples_zh":"2026-12 减仓 NVDA 后立刻恢复冷静"},{"id":"kh_002","date":"2026-11-28","category":"Exit Discipline","stage":"validated","title":"Never rebrand a failed swing trade into a 'long-term value investment'","title_zh":"绝不把做错的短线波段悄悄洗脑成“长线价值投资”","detail":"Refusing to close a -45% loser keeps an imaginary lottery ticket alive, while quietly draining mental bandwidth and opportunity cost.","detail_zh":"死扛腰斩仓只是不敢在账面上认亏，背后持续抽干资金效率与心理带宽。","examples":"RIVN bag-holding audit","examples_zh":"RIVN 深套复盘审计"},{"id":"kh_003","date":"2026-12-10","category":"Process & Poker Odds","stage":"validated","title":"Separate decision quality from the next week's random price move","title_zh":"把决策质量与未来一周的随机涨跌彻底分开评估","detail":"Selling at $134.5 for disciplined risk control was still right even if price rallied to $145 five days later. Never revenge-buy after selling early.","detail_zh":"按纪律在 $134.5 减仓风控，哪怕五天后涨到 $145 依然是好决策；绝不报复性追高买回。","examples":"NVDA post-trim FOMO defense","examples_zh":"拦截 NVDA 卖飞追高冲动"}],"committee_sessions":[{"id":"ic_demo_003","date":"2026-12-26","time_iso":"2026-12-26T19:20:00Z","symbol":"NVDA","entry_price_num":142.5,"entry_currency":"USD","price_at_decision":"$142.50","topic":"Sold 60 shares at $134.50 — should I chase back in with $30k now?","topic_zh":"$134.50 卖飞 60 股后涨到 $142.50，现在要不要拿 $3 万追回去？","background":"Saw viral AI CapEx charts on X; felt painful FOMO watching price jump +6% above my trim price.","desk":"growth","debate_mode":"isolated_2stage","decision_type":"no_buy","action":"PASS · Wait for pullback","action_zh":"不买 · 等回调降温","verdict":"PASS. You are not acting on new fundamentals — you are trying to erase the sting of selling at $134.50. You already hold $26.5K in NVDA; do not buy extended green candles.","verdict_zh":"结论：今天不买。你不是看到了新基本面，而是想抹平 $134.50 卖飞的刺痛感。你手里本来就有 $2.65 万 NVDA，绝不在偏离均线的阳线上情绪追高。","commander_reason":"Behavioral trigger #1 (Post-sale FOMO) fired. Current size is already ~11% of investable portfolio. Wait for either a clean pullback to the 20-day EMA (~$131) or post-earnings reset.","commander_reason_zh":"触发心理红灯 #1（卖飞 FOMO）。当前持仓已占作战盘 11%，等回踩 20 日均线（~$131）或财报落地再审。","review_target_date":"2027-01-25","opinions":[{"seat_no":1,"seat_id":"seat-01-deep-value","role":"Seat #1 · Deep Value","stance":"no_buy","short":"Priced for perfection; zero margin of safety on a chasing entry (0% veto weight on growth, risk warning noted).","short_zh":"估值已打满预期，追高毫无安全边际（成长股 0% 否决权，仅记财务估值风险提示）。"},{"seat_no":2,"seat_id":"seat-02-macro-cycle","role":"Seat #2 · Macro & Cycle","stance":"neutral","short":"10Y yields sticky near 4.6%; macro tailwind is neutral, not a free-liquidity melt-up.","short_zh":"10 年美债卡在 4.6% 附近，宏观并非无脑放水顺风，不宜情绪化加杠杆。"},{"seat_no":3,"seat_id":"seat-03-momentum-swing","role":"Seat #3 · Momentum","stance":"no_buy","short":"Extended +11% above 20-EMA with fading volume — terrible R/R pivot. Wait for tight base.","short_zh":"偏离 20 日均线 +11% 且量能衰减，当前盈亏比极差，等缩量整理平台。"},{"seat_no":4,"seat_id":"seat-04-asymmetric-odds","role":"Seat #4 · Asymmetric Odds","stance":"no_buy","short":"Consensus is 95% bullish ahead of earnings; short-term payoff is skewed downward.","short_zh":"财报前多头一致度超 95%，短期赔率向下倾斜，没必要赌拥挤交易。"},{"seat_no":5,"seat_id":"seat-05-tech-compounder","role":"Seat #5 · Tech Compounder","stance":"neutral","short":"Multi-year moat intact, but you already own a solid core stake — no urgency to chase.","short_zh":"多年算力护城河完好，但你已有扎实底仓，完全不需要在此刻追买。"}],"review":{"status":"pending","reviewed_at":"","price_after":"","best_seats":[],"note":""}},{"id":"ic_demo_002","date":"2026-11-18","time_iso":"2026-11-18T14:00:00Z","symbol":"MSFT","entry_price_num":412,"entry_currency":"USD","price_at_decision":"$412.00","topic":"Add $8K to MSFT on post-earnings pullback to 50-day SMA?","topic_zh":"MSFT 财报后回踩 50 日均线，要不要加仓 $8,000？","background":"Azure grew 33% YoY while CapEx worried short-term traders, pulling stock down 7% from highs.","desk":"safety","debate_mode":"isolated_2stage","decision_type":"buy","action":"BUY · $8,000 tranche","action_zh":"买入 · $8,000 分批底仓","verdict":"BUY $8,000 now. High-quality enterprise cash machine offering a clean pullback with zero career-focus stress. Two-way door sizing.","verdict_zh":"结论：买 $8,000。企业级现金奶牛给到干净的回踩买点，仓位仅 3% 完全不影响睡眠与主业精力。","commander_reason":"Seats #1, #2, and #5 aligned on quality and macro balance. Sized at 3% of portfolio — sleep test passed easily.","commander_reason_zh":"1 号价值、2 号宏观与 5 号复利三席共振，双向门仓位轻松通过睡眠测试。","review_target_date":"2026-12-20","opinions":[{"seat_no":1,"seat_id":"seat-01-deep-value","role":"Seat #1 · Deep Value","stance":"buy","short":"28x real FCF with fortress AAA balance sheet — acceptable safety cushion.","short_zh":"28x 真实自由现金流叠加 AAA 级资产负债表，安全边际过关。"},{"seat_no":2,"seat_id":"seat-02-macro-cycle","role":"Seat #2 · Macro & Cycle","stance":"buy","short":"Rate path favors long-duration cash-flow compounders.","short_zh":"利率环境对高现金流科技压舱石相对友好。"},{"seat_no":3,"seat_id":"seat-03-momentum-swing","role":"Seat #3 · Momentum","stance":"neutral","short":"Slow mover, but 50-SMA held on low selling volume.","short_zh":"弹性一般，但缩量守住 50 日均线，结构干净。"},{"seat_no":4,"seat_id":"seat-04-asymmetric-odds","role":"Seat #4 · Asymmetric Odds","stance":"buy","short":"Market overreacted to CapEx guidance; favorable 6-month odds.","short_zh":"市场过度反应资本开支，未来半年赔率占优。"},{"seat_no":5,"seat_id":"seat-05-tech-compounder","role":"Seat #5 · Tech Compounder","stance":"buy","short":"Enterprise AI distribution moat widening every quarter. Clear buy.","short_zh":"企业级 AI 分发护城河逐季加宽，明确看多。"}],"review":{"status":"right","reviewed_at":"2026-12-20","price_after":"$438.40 (+6.4%)","best_seats":["seat-05-tech-compounder","seat-01-deep-value"],"note":"Clean +6.4% rebound within 30 days with zero stress. Dynamic weighting worked exactly as intended.","note_zh":"30 天稳步反弹 +6.4%，全程零焦虑，动态分权精准生效。"}},{"id":"ic_demo_001","date":"2026-10-14","time_iso":"2026-10-14T16:10:00Z","symbol":"SMCI","entry_price_num":48.2,"entry_currency":"USD","price_at_decision":"$48.20","topic":"Catch the -35% knife on AI server hype bounce?","topic_zh":"SMCI 暴跌 -35% 后估值看着很便宜，要不要抄底博反弹？","background":"Tempted by cheap headline P/E ratio after short-seller report triggered panic selling.","desk":"growth","debate_mode":"isolated_2stage","decision_type":"no_buy","action":"PASS · Accounting red flag","action_zh":"坚决不买 · 审计治理红灯","verdict":"HARD PASS. Never gamble on companies with unresolved accounting/auditor governance risk just because the P/E looks optically cheap.","verdict_zh":"结论：坚决不买。绝不因为账面市盈率看着便宜，就去赌存在审计与财务治理黑箱的公司。","commander_reason":"Seat #1 forensic audit flagged auditor risk and cash-conversion mismatch; Seat #3 confirmed broken chart below all moving averages.","commander_reason_zh":"1 号财务排雷直指审计与现金流背离，3 号确认放量破位全均线，严禁接飞刀。","review_target_date":"2026-11-30","opinions":[{"seat_no":1,"seat_id":"seat-01-deep-value","role":"Seat #1 · Deep Value","stance":"no_buy","short":"Accounting governance risk is uninvestable — cheap P/E is a classic value trap.","short_zh":"财务审计风险属于不可投红线，低 PE 是典型价值陷阱。"},{"seat_no":2,"seat_id":"seat-02-macro-cycle","role":"Seat #2 · Macro & Cycle","stance":"neutral","short":"Macro irrelevant when idiosyncratic fraud/audit risk dominates.","short_zh":"个股治理危机主导定价，宏观逻辑失效。"},{"seat_no":3,"seat_id":"seat-03-momentum-swing","role":"Seat #3 · Momentum","stance":"no_buy","short":"Violent distribution volume below 200-SMA — never catch falling knives.","short_zh":"跌破 200 日线巨量派发，严禁徒手接飞刀。"},{"seat_no":4,"seat_id":"seat-04-asymmetric-odds","role":"Seat #4 · Asymmetric Odds","stance":"no_buy","short":"Delisting/restatement left-tail risk destroys positive EV.","short_zh":"重述财报与退市左尾风险彻底破坏正期望值。"},{"seat_no":5,"seat_id":"seat-05-tech-compounder","role":"Seat #5 · Tech Compounder","stance":"no_buy","short":"Low-margin hardware assembly with weak moat and broken culture.","short_zh":"低毛利硬件组装缺乏护城河，且治理文化受损。"}],"review":{"status":"right","reviewed_at":"2026-11-30","price_after":"$31.60 (-34.4%)","best_seats":["seat-01-deep-value","seat-03-momentum-swing"],"note":"Saved $15K+ by listening to Seat #1 forensic warning instead of optical P/E.","note_zh":"听从 1 号财务排雷躲过二次腰斩（再跌 -34.4%），直接省下 $1.5 万+。"}}],"daily_nav_history":[{"date":"2026-10-01","is_baseline":true,"total_all_usd":250000,"net_cash_flow_usd":250000,"total_risk_usd":122000,"total_cash_usd":128000,"delta_total_usd":0,"delta_invest_usd":0,"delta_invest_pct":0},{"date":"2026-11-01","is_baseline":false,"total_all_usd":255400,"net_cash_flow_usd":0,"total_risk_usd":127400,"total_cash_usd":128000,"delta_total_usd":5400,"delta_invest_usd":5400,"delta_invest_pct":2.16},{"date":"2026-12-01","is_baseline":false,"total_all_usd":265100,"net_cash_flow_usd":8000,"total_risk_usd":136400,"total_cash_usd":128700,"delta_total_usd":9700,"delta_invest_usd":1700,"delta_invest_pct":0.67},{"date":"2026-12-27","is_baseline":false,"total_all_usd":266850,"net_cash_flow_usd":0,"total_risk_usd":138150,"total_cash_usd":128700,"delta_total_usd":1750,"delta_invest_usd":1750,"delta_invest_pct":0.66},{"date":"2026-12-28","is_baseline":false,"total_all_usd":267993,"net_cash_flow_usd":0,"total_risk_usd":139293,"total_cash_usd":128700,"delta_total_usd":1143,"delta_invest_usd":1143,"delta_invest_pct":0.43}]}},"weightMatrices":{"safety":{"label_zh":"安全垫 / 核心压舱资产","label_en":"Core / Safety Asset","weights":{"1":50,"2":30,"3":0,"4":0,"5":20},"veto_note_zh":"3 号激进波段派今日 0% 否决权（不拿短线尺子乱砍压舱石）","veto_note_en":"Seat #3 Momentum has 0% veto power on long-term safety anchors."},"growth":{"label_zh":"高成长科技 / AI 龙头","label_en":"High-Growth Tech / AI Leader","weights":{"1":0,"2":25,"3":20,"4":20,"5":35},"veto_note_zh":"1 号保守价值派今日 0% 否决权（仅作财务/估值风险提示，防止错过科技复利）","veto_note_en":"Seat #1 Deep Value has 0% veto power here (risk warning only, prevents missing tech compounders)."},"momentum":{"label_zh":"波段突破 / 题材催化 / 高弹性","label_en":"Momentum Swing / Catalyst","weights":{"1":0,"2":20,"3":45,"4":35,"5":0},"veto_note_zh":"1 号与 5 号长线派今日 0% 否决权（按量价赔率与硬止损定输赢）","veto_note_en":"Seats #1 and #5 have 0% veto power; governed strictly by price/volume odds & stop rules."},"bagholder":{"label_zh":"深套腰斩仓去留结算","label_en":"Deep Drawdown Settlement Audit","weights":{"1":20,"2":0,"3":40,"4":40,"5":0},"veto_note_zh":"禁用一切“等回本”情绪幻想，强制执行空仓测试","veto_note_en":"Breakeven illusions banned; governed by Empty-Hand Test & capital structure audit."}}};</script>
+<script>
+/* Seat Zero Frontend v1.1.0 — supports both live local Node server and zero-install static GitHub Pages Demo */
+(function () {
+  'use strict';
+
+  const I18N = {
+    zh: {
+      nav_group_portfolio: '资产与仓位',
+      nav_group_committee: '投委会与追责',
+      nav_overview: '总览驾驶舱',
+      nav_positions: '全部持仓',
+      nav_ammo: '弹药与出入金',
+      nav_debates: '投资讨论与追责',
+      nav_advisors: '顾问驾驶舱',
+      nav_knowhow: '个人 Know-How',
+      nav_ledger: '账本与 MCP 接入',
+      btn_refresh: '刷新实时行情',
+      btn_trade: '+ 记录交易',
+      btn_import_csv: '导入 CSV',
+      btn_convene: '+ 发起投委会辩论',
+      btn_convene_now: '+ 立即开一场投委会',
+      btn_edit_prompts: '自定义顾问提示词',
+      btn_view_all: '查看全部 →',
+      btn_all_pos: '管理全部持仓 →',
+      btn_cashflow: '+ 记录出入金',
+      btn_add_kh: '+ 新增心法',
+      btn_copy: '复制配置',
+      btn_export: '导出账本 (CSV / XLSX)',
+      btn_cancel: '取消',
+      btn_save: '保存',
+      btn_run_save: '运行辩论并自动入账',
+      btn_save_grade: '保存复盘打分',
+      btn_reset_default: '还原公版默认',
+      btn_save_prompt: '保存为私有提示词',
+      btn_gen_seat0: '生成并保存 0 号总指挥',
+      btn_save_trade: '记录交易',
+      btn_csv_tpl: '下载标准 CSV 模板',
+      btn_import_now: '立即导入持仓',
+      ov_total_lbl: '总流动操盘资产',
+      ov_gain_lbl: '剥离出入金 · 真实累计收益',
+      ov_risk_ratio: '当前已建仓位',
+      ov_instant_ammo: '随时可用活子弹',
+      ov_instant_sub: '券商 / 交易所内',
+      ov_bank_ammo: '银行与货基后备',
+      ov_bank_sub: '稳健流动性储备',
+      ov_living: '生活备用金',
+      ov_living_sub: '隔离不动 · 保心态',
+      ov_ic_title: '0 号总指挥 · 实盘追责胜率',
+      ov_top_pos: '核心持仓一览',
+      stat_total_debates: '历史决策次数',
+      stat_winrate: '验真胜率',
+      stat_pending: '待事后复盘',
+      stat_best_seat: '目前最准顾问',
+      debates_list_title: '投委会决策与事后追责台账',
+      debates_list_hint: '自动追踪每次决策后的最新行情涨跌与到期复盘节点，点击任意行展开详情并打分。',
+      matrix_title: '动态分权矩阵（绝不和稀泥取平均，按标的物种分配否决权）',
+      mx_species: '标的物种 / 决策场景',
+      mx_veto: '零否决权护栏',
+      flt_all: '全部',
+      flt_safety: '安全垫核心',
+      flt_growth: '成长/波段',
+      flt_red: '深套待复盘',
+      ammo_accounts: '现金与弹药分层账户',
+      cf_title: '外部出入金记录（净值归因剥离）',
+      cf_desc: '单独记录外部转入与提取本金并锁定入账汇率，确保新转入资金或汇率波动不会扭曲真实收益。',
+      kh_title: '个人 Know-How 进化库',
+      kh_desc: '让每一次实盘感悟从「刚冒头 → 实战有效 → 核心肌肉记忆」持续沉淀，并自动联动 MCP 行为体检。',
+      mcp_title: '$0 额外 API 成本 · 直连 Claude Code / Cursor / Codex（9 个闭环工具）',
+      mcp_desc: '将 SEAT_ZERO_DATA_DIR 指向你的私有目录（永不提交 Git）。AI 助手直接拉行情、查 SEC 财报、跑行为红灯体检并自动落盘追责。',
+      export_title: '原子防错备份与导出',
+      tx_title: '只增不改交易流水',
+      th_symbol: '标的',
+      th_platform: '平台',
+      th_desk: '定位',
+      th_qty: '数量',
+      th_avg: '均价',
+      th_price: '现价',
+      th_value: '市值',
+      th_weight: '占比',
+      th_pnl: '未实现盈亏',
+      th_rule: '退出 / 复盘提醒',
+      th_actions: '操作',
+      th_account: '账户',
+      th_tier: '资金层级',
+      th_balance: '原币余额',
+      th_converted: '折算金额',
+      th_date: '日期',
+      th_type: '类型',
+      th_amount: '金额',
+      th_note: '备注',
+      th_backup: '快照文件',
+      th_size: '大小',
+      th_action: '方向',
+      th_realized: '已实现盈亏',
+      disclaimer: 'Seat Zero 为开源个人投资决策治理框架（MIT 协议）。不构成任何投资建议，永不接入自动下单 API——最终交易决策权与责任永远属于你本人。',
+      page_titles: {
+        overview: ['总览驾驶舱', '全盘流动资产、仓位结构、剥离出入金后的真实收益与投委会胜率总览'],
+        debates: ['投资讨论与追责', '自动追踪决策后真实行情涨跌幅，到期亮灯提醒给总指挥与各位顾问打分验真'],
+        advisors: ['顾问驾驶舱（1 总指挥 + 5 互斥席位）', '开箱内置 5 派公版提示词，全部支持在线改写成你的私密顾问并物理隔离存储'],
+        positions: ['全部持仓明细', '支持 CSV 一键导入、多币种精确核算、退出规则管理与深套红灯预警'],
+        ammo: ['弹药与出入金', '三层流动性管理与锁定汇率的本金出入金剥离'],
+        knowhow: ['个人 Know-How 进化库', '沉淀自己的实战心法与踩坑教训，自动接入 MCP 行为防坑体检'],
+        ledger: ['账本与 MCP 接入', '零依赖 CSV/Excel 导出、原子备份与 Claude Code / Cursor 9 工具零 API 费接入']
+      },
+      md_debate_title: '发起 Seat Zero AI 投委会辩论',
+      md_review_title: '填写事后复盘打分（真实市场验真）',
+      md_wiz_title: '3 分钟定制你的 0 号总指挥（未来的自己）',
+      md_wiz_hint: '诚实回答 4 个问题，自动生成专治你个人心魔的 Seat #0 提示词，只存在你的本机私有目录。',
+      md_trade_title: '记录交易 / 平仓结算',
+      md_cf_title: '记录外部出入金（锁定汇率、不扭曲收益）',
+      md_kh_title: '新增 / 编辑个人 Know-How 心法',
+      md_csv_title: 'CSV 一键导入持仓（兼容盈透 / 嘉信 / 通用券商导出）',
+      md_csv_hint: '上传或粘贴至少包含 Symbol/代码 和 Qty/数量 的 CSV（可选均价、现价、币种、券商、定位），支持美股/港股(.HK)/A股(.SS/.SZ)/加密资产。',
+      md_rule_title: '编辑持仓退出与复盘规则',
+      lbl_symbol: '标的代码',
+      lbl_species: '标的物种（决定动态分权权重）',
+      lbl_topic: '本次决策议题',
+      lbl_emotion: '真实背景与当下情绪（供 0 号总指挥做心理防坑体检）',
+      lbl_llm_opt: '可选：接入真实大模型（Ollama / LM Studio / OpenAI / DeepSeek，不填则运行规则行为预检）',
+      lbl_isolated_mode: '真·两阶段隔离辩论（5 席互不可见独立发言 → 0 号总指挥终裁）',
+      lbl_include_sec: '自动附带 SEC EDGAR XBRL 真实自由现金流（美股）',
+      lbl_outcome: '事后验真结果',
+      lbl_price_after: '观察期后价格 / 涨跌幅',
+      lbl_best_seats: '复盘认定：本次哪些顾问说得最准？',
+      lbl_lesson: '事后复盘教训（用于微调后续权重）',
+      lbl_prompt_md: '系统提示词（Markdown — 仅存在本机私有目录，绝不污染开源默认模板）',
+      lbl_cash_acc: '关联现金账户（可选）',
+      lbl_csv_file: '选择本地 CSV 文件',
+      lbl_csv_mode: '导入方式',
+      lbl_csv_paste: '或直接粘贴 CSV 文本',
+      lbl_alert_status: '风控灯状态',
+      lbl_take_profit: '止盈 / 减仓纪律',
+      lbl_review_due: '下次复盘日期',
+      wiz_q1: '1. 你的资金安全垫与这个投资账户的定位',
+      wiz_q2: '2. 你投资中最容易反复踩坑的 2 个心魔/老毛病',
+      wiz_q3: '3. 主业精力与睡眠红线（仓位过重的底线）',
+      wiz_q4: '4. 上头时的自醒暗号（未来的你想对今天的自己喊哪句话）'
+    },
+    en: {
+      nav_group_portfolio: 'Portfolio & Capital',
+      nav_group_committee: 'Committee & Audit',
+      nav_overview: 'Overview',
+      nav_positions: 'Positions',
+      nav_ammo: 'Cash & Flows',
+      nav_debates: 'Decisions & Grading',
+      nav_advisors: 'Advisor Cockpit',
+      nav_knowhow: 'Know-How',
+      nav_ledger: 'Ledger & MCP',
+      btn_refresh: 'Refresh Live Quotes',
+      btn_trade: '+ Trade',
+      btn_import_csv: 'Import CSV',
+      btn_convene: '+ Convene Committee',
+      btn_convene_now: '+ Run Committee Debate',
+      btn_edit_prompts: 'Customize Prompts',
+      btn_view_all: 'View All →',
+      btn_all_pos: 'Manage All →',
+      btn_cashflow: '+ Deposit / Withdraw',
+      btn_add_kh: '+ Add Principle',
+      btn_copy: 'Copy Config',
+      btn_export: 'Export Ledger (CSV / XLSX)',
+      btn_cancel: 'Cancel',
+      btn_save: 'Save',
+      btn_run_save: 'Run Debate & Log Decision',
+      btn_save_grade: 'Save Grade',
+      btn_reset_default: 'Reset to Public Default',
+      btn_save_prompt: 'Save Private Prompt',
+      btn_gen_seat0: 'Generate & Save Seat #0',
+      btn_save_trade: 'Save Trade',
+      btn_csv_tpl: 'Download Sample CSV',
+      btn_import_now: 'Import Positions',
+      ov_total_lbl: 'Total Liquid Assets',
+      ov_gain_lbl: 'Cash-Flow-Adjusted Gain',
+      ov_risk_ratio: 'Invested Risk Ratio',
+      ov_instant_ammo: 'Instant Brokerage Ammo',
+      ov_instant_sub: 'Ready to deploy',
+      ov_bank_ammo: 'Bank & T-Bill Reserve',
+      ov_bank_sub: 'Secondary liquidity',
+      ov_living: 'Living Reserve',
+      ov_living_sub: 'Ring-fenced emergency cash',
+      ov_ic_title: 'Seat #0 Market Accountability',
+      ov_top_pos: 'Top Active Positions',
+      stat_total_debates: 'Total Sessions',
+      stat_winrate: 'Graded Win Rate',
+      stat_pending: 'Pending Review',
+      stat_best_seat: 'Most Accurate Seat',
+      debates_list_title: 'Committee Decision Audit Trail',
+      debates_list_hint: 'Automatically tracks live price moves since every call and highlights due reviews. Click any row to grade.',
+      matrix_title: 'Dynamic Authority Weighting Matrix (Never Average Conflicting Styles)',
+      mx_species: 'Asset Species / Scenario',
+      mx_veto: 'Zero-Veto Guardrail',
+      flt_all: 'All',
+      flt_safety: 'Safety Core',
+      flt_growth: 'Growth / Tactical',
+      flt_red: 'Deep Drawdown',
+      ammo_accounts: 'Cash & Dry Powder Accounts',
+      cf_title: 'External Cash Flows (FX-Locked Separation)',
+      cf_desc: 'Deposits and withdrawals lock entry FX so adding savings or currency swings never distort investment return.',
+      kh_title: 'Personal Know-How Compounding Library',
+      kh_desc: 'Graduate battle-tested lessons from Seed → Validated → Core Muscle Memory, automatically wired into MCP guardrails.',
+      mcp_title: '$0 Extra API Cost · Connect Claude Code / Cursor / Codex (9 MCP Tools)',
+      mcp_desc: 'Point SEAT_ZERO_DATA_DIR to your private folder (never committed to Git). Your coding agent fetches live quotes, SEC Real FCF, behavioral guardrails, and logs verdicts directly.',
+      export_title: 'Atomic Backups & Export',
+      tx_title: 'Append-Only Trade Ledger',
+      th_symbol: 'Symbol',
+      th_platform: 'Platform',
+      th_desk: 'Desk',
+      th_qty: 'Qty',
+      th_avg: 'Avg Cost',
+      th_price: 'Price',
+      th_value: 'Value',
+      th_weight: 'Weight',
+      th_pnl: 'Unrealized PnL',
+      th_rule: 'Exit / Review Rule',
+      th_actions: 'Actions',
+      th_account: 'Account',
+      th_tier: 'Liquidity Tier',
+      th_balance: 'Native Balance',
+      th_converted: 'Converted',
+      th_date: 'Date',
+      th_type: 'Type',
+      th_amount: 'Amount',
+      th_note: 'Note',
+      th_backup: 'Snapshot File',
+      th_size: 'Size',
+      th_action: 'Action',
+      th_realized: 'Realized PnL',
+      disclaimer: 'Seat Zero is an open-source personal decision-governance framework (MIT). Not financial advice. Never connects to automated order execution.',
+      page_titles: {
+        overview: ['Overview', 'Portfolio net worth, dry powder tiers, FX-locked return, and market-graded committee accuracy.'],
+        debates: ['Decisions & Grading', 'Live price tracking since every committee verdict with due-date review reminders.'],
+        advisors: ['Advisor Cockpit (Seat #0 + 5 Opposing Seats)', 'Includes 5 distilled public archetypes — edit any prompt privately in one click.'],
+        positions: ['All Positions', 'CSV portfolio import, multi-currency tracking, exit rules, and deep drawdown alerts.'],
+        ammo: ['Cash & Flows', 'Three-tier liquidity management with strict FX-locked deposit/withdrawal separation.'],
+        knowhow: ['Personal Know-How', 'Compound your own hard-won market principles and feed them into behavioral guardrails.'],
+        ledger: ['Ledger & MCP Integration', 'Zero-dependency CSV/Excel export, atomic backups, and 9-tool $0-API-cost MCP setup.']
+      },
+      md_debate_title: 'Convene Seat Zero Investment Committee',
+      md_review_title: 'Grade Historical Decision (Market Accountability)',
+      md_wiz_title: 'Customize Your Seat #0 (Future Self Generator)',
+      md_wiz_hint: 'Answer 4 honest questions to build a personalized Seat #0 Commander prompt stored strictly locally.',
+      md_trade_title: 'Record Trade / Clean Settlement',
+      md_cf_title: 'Record External Cash Flow',
+      md_kh_title: 'Add / Edit Personal Know-How Principle',
+      md_csv_title: 'Import Positions via CSV (IBKR / Schwab / Generic)',
+      md_csv_hint: 'Upload or paste CSV rows containing at least Symbol and Qty (optional: AvgCost, Price, Currency, Platform, Desk, ExitRule).',
+      md_rule_title: 'Edit Position Exit & Review Rules',
+      lbl_symbol: 'Ticker Symbol',
+      lbl_species: 'Asset Species (Sets Dynamic Authority Weights)',
+      lbl_topic: 'Decision Question',
+      lbl_emotion: 'Honest Context & Emotional Trigger (for Seat #0 Pre-Flight Check)',
+      lbl_llm_opt: 'Optional: Connect Live OpenAI-Compatible Endpoint (leave blank for deterministic behavioral pre-flight)',
+      lbl_isolated_mode: 'True 2-Stage Isolated Debate (5 blind seats → Seat #0 synthesis)',
+      lbl_include_sec: 'Attach SEC EDGAR XBRL Real FCF (US equities)',
+      lbl_outcome: 'Grading Result',
+      lbl_price_after: 'Price / Move After Window',
+      lbl_best_seats: 'Which Advisors Were Most Accurate?',
+      lbl_lesson: 'Post-Mortem Lesson',
+      lbl_prompt_md: 'System Prompt (Markdown — saved locally in private overlay, never mutates Git defaults)',
+      lbl_cash_acc: 'Linked Cash Account (optional)',
+      lbl_csv_file: 'Choose CSV File',
+      lbl_csv_mode: 'Import Mode',
+      lbl_csv_paste: 'Or Paste CSV Rows Directly',
+      lbl_alert_status: 'Alert Status',
+      lbl_take_profit: 'Take Profit / Trim Rule',
+      lbl_review_due: 'Next Review Date',
+      wiz_q1: '1. Your Financial Cushion & Role of This Portfolio',
+      wiz_q2: '2. Your Top 2 Behavioral Weaknesses in Investing',
+      wiz_q3: '3. Career / Life Focus Boundary (Sleep Test)',
+      wiz_q4: '4. Your Wake-Up Catchphrase (What Future You Says When Emotional)'
+    }
+  };
+
+  const SEAT_ZH_EXCERPT = {
+    'seat-01-deep-value': '防守优先、安全边际与财报排雷。拆解真实自由现金流（扣减 SBC）与资产负债表底线，拒绝为打满预期的故事买单。',
+    'seat-02-macro-cycle': '宏观流动性与市场钟摆。跟踪 10 年美债、信用利差与情绪温度计，顺风放尺度、逆风保活子弹。',
+    'seat-03-momentum-swing': '量价结构与趋势纪律。只做强势主升与紧致突破，严禁追远离 20 日均线的阳线，更不徒手接飞刀。',
+    'seat-04-asymmetric-odds': '博弈赔率与预期差。专查筹码结构、解禁与内部人 Form 4 减持，只在非共识、赔率向上倾斜时出手。',
+    'seat-05-tech-compounder': '长期商业本质与护城河。问清未来 5 年竞争优势是否在变宽，只把核心重仓留给跌 30% 也拿得住的超级复利机器。'
+  };
+
+  const urlLang = new URLSearchParams(location.search).get('lang');
+  const initialLang = (urlLang === 'en' || urlLang === 'zh')
+    ? urlLang
+    : (/^zh\b/i.test(navigator.language || '') ? 'zh' : 'en');
+
+  let state = {
+    lang: initialLang,
+    cur: 'USD',
+    page: 'overview',
+    posFilter: 'all',
+    expandedDebates: new Set(),
+    dashboard: null
+  };
+
+  const isStaticDemo = Boolean(window.SEAT_ZERO_STATIC_DEMO && window.SEAT_ZERO_DEMO_BUNDLE);
+  let staticStore = null;
+
+  function initStaticStore() {
+    if (!isStaticDemo) return;
+    const bundle = window.SEAT_ZERO_DEMO_BUNDLE;
+    staticStore = {
+      presetId: 'fomo_engineer',
+      raw: JSON.parse(JSON.stringify(bundle.presets.fomo_engineer)),
+      advisors: JSON.parse(JSON.stringify(bundle.advisors)),
+      defaultAdvisors: JSON.parse(JSON.stringify(bundle.advisors)),
+      weightMatrices: bundle.weightMatrices
+    };
+  }
+
+  function t(key) {
+    return (I18N[state.lang] && I18N[state.lang][key]) || (I18N.en[key] || key);
+  }
+
+  function pickLang(obj, baseField) {
+    if (!obj) return '';
+    if (state.lang === 'zh' && obj[`${baseField}_zh`]) return obj[`${baseField}_zh`];
+    if (state.lang === 'en' && obj[`${baseField}_en`]) return obj[`${baseField}_en`];
+    return obj[baseField] || obj[`${baseField}_zh`] || obj[`${baseField}_en`] || '';
+  }
+
+  function seatNameById(seatIdOrName) {
+    const advisors = state.dashboard?.advisors || [];
+    const found = advisors.find(a => a.id === seatIdOrName || a.name_en === seatIdOrName || a.name_zh === seatIdOrName);
+    if (found) return state.lang === 'zh' ? found.name_zh : found.name_en;
+    return seatIdOrName || '';
+  }
+
+  function esc(str) {
+    return String(str === null || str === undefined ? '' : str)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  function fmtMoney(usd, cny, showSign = false) {
+    const val = state.cur === 'CNY'
+      ? (typeof cny === 'number' ? cny : (usd * (state.dashboard?.meta?.fx?.USD_CNY || 7.18)))
+      : usd;
+    const sym = state.cur === 'CNY' ? '¥' : '$';
+    const sign = val > 0 && showSign ? '+' : (val < 0 ? '-' : '');
+    return `${sign}${sym}${Math.abs(Math.round(val)).toLocaleString('en-US')}`;
+  }
+
+  function showToast(msg) {
+    const el = document.getElementById('toast');
+    el.textContent = msg;
+    el.classList.remove('hidden');
+    clearTimeout(el._t);
+    el._t = setTimeout(() => el.classList.add('hidden'), 3600);
+  }
+
+  function convertCurLocal(amt, fromCur, toCur, fx) {
+    const v = Number(amt) || 0;
+    const f = (fromCur || 'USD').toUpperCase();
+    const to = (toCur || 'USD').toUpperCase();
+    if (f === to) return v;
+    const usd = f === 'USD' ? v : f === 'CNY' ? v / fx.USD_CNY : f === 'HKD' ? v / fx.USD_HKD : f === 'EUR' ? v * fx.EUR_USD : v;
+    return to === 'USD' ? usd : to === 'CNY' ? usd * fx.USD_CNY : to === 'HKD' ? usd * fx.USD_HKD : to === 'EUR' ? usd / fx.EUR_USD : usd;
+  }
+
+  function parseEntryPriceLocal(rawPrice, fallbackNum) {
+    if (typeof fallbackNum === 'number' && Number.isFinite(fallbackNum) && fallbackNum > 0) return fallbackNum;
+    const m = String(rawPrice || '').replace(/,/g, '').match(/(\d+(?:\.\d+)?)/);
+    return m ? Number(m[1]) : null;
+  }
+
+  // Client-side dashboard computation for zero-install static GitHub Pages Demo (aligned with lib/accounting.js)
+  function computeStaticDashboard() {
+    const raw = staticStore.raw;
+    const fx = raw.fx_reference || { USD_CNY: 7.18, USD_HKD: 7.78, HKD_CNY: 0.922, EUR_USD: 1.05 };
+    const toUsd = (amt, cur) => convertCurLocal(amt, cur, 'USD', fx);
+
+    let totalCashUsd = 0, instantAmmoUsd = 0, bankAmmoUsd = 0, livingReserveUsd = 0;
+    const cashAccounts = raw.cash_accounts.map(c => {
+      const usd = Math.round(toUsd(c.amount, c.currency) * 100) / 100;
+      totalCashUsd += usd;
+      if (c.liquidity_tier === 'instant_ammo') instantAmmoUsd += usd;
+      else if (c.liquidity_tier === 'living_reserve') livingReserveUsd += usd;
+      else bankAmmoUsd += usd;
+      return { ...c, usd, cny: Math.round(usd * fx.USD_CNY * 100) / 100 };
+    });
+
+    let totalRiskUsd = 0, safetyUsd = 0, growthUsd = 0, totalPnlUsd = 0, redCount = 0;
+    const posBySym = new Map();
+    const positions = raw.positions.filter(p => p.qty > 1e-8).map(p => {
+      const curPx = p.snapshot_price || p.avg_cost;
+      const valOrig = Math.round(p.qty * curPx * 100) / 100;
+      const pnlOrig = Math.round((curPx - p.avg_cost) * p.qty * 100) / 100;
+      const pnlPct = p.avg_cost > 0 ? Math.round(((curPx - p.avg_cost) / p.avg_cost) * 10000) / 100 : 0;
+      const valUsd = Math.round(toUsd(valOrig, p.currency) * 100) / 100;
+      const pnlUsd = Math.round(toUsd(pnlOrig, p.currency) * 100) / 100;
+      totalRiskUsd += valUsd;
+      totalPnlUsd += pnlUsd;
+      if (p.desk === 'safety') safetyUsd += valUsd; else growthUsd += valUsd;
+      const isRed = p.alert_status === 'red' || pnlPct <= -35;
+      if (isRed) redCount++;
+      const row = {
+        ...p,
+        currentPrice: curPx,
+        currentValOrig: valOrig,
+        currentValUsd: valUsd,
+        currentValCny: Math.round(valUsd * fx.USD_CNY * 100) / 100,
+        pnlOrig,
+        pnlUsd,
+        pnlCny: Math.round(pnlUsd * fx.USD_CNY * 100) / 100,
+        pnlPct,
+        isLive: false,
+        quoteSource: 'DEMO',
+        isRed
+      };
+      posBySym.set(row.symbol.toUpperCase(), row);
+      return row;
+    });
+
+    const totalAllUsd = Math.round((totalCashUsd + totalRiskUsd) * 100) / 100;
+    const investableUsd = Math.round((totalAllUsd - livingReserveUsd) * 100) / 100;
+    positions.forEach(p => { p.weightPct = totalAllUsd > 0 ? Math.round((p.currentValUsd / totalAllUsd) * 10000) / 100 : 0; });
+    positions.sort((a, b) => b.currentValUsd - a.currentValUsd);
+
+    const flows = raw.cash_flows || [];
+    const netDepositedUsd = flows.reduce((a, cf) => {
+      const locked = typeof cf.amount_usd === 'number' ? cf.amount_usd : toUsd(cf.amount, cf.currency);
+      return a + (cf.type === 'withdraw' ? -locked : locked);
+    }, 0);
+    const hasInitial = flows.some(cf => cf.is_initial === true || /init|start|baseline/i.test(`${cf.id || ''} ${cf.note || ''}`));
+    const totalInvestmentGainUsd = (hasInitial && netDepositedUsd > 0)
+      ? Math.round((totalAllUsd - netDepositedUsd) * 100) / 100
+      : Math.round(totalPnlUsd * 100) / 100;
+    const totalInvestmentGainPct = (hasInitial && netDepositedUsd > 0)
+      ? Math.round((totalInvestmentGainUsd / netDepositedUsd) * 10000) / 100
+      : 0;
+
+    const nowMs = Date.now();
+    const sessions = (raw.committee_sessions || []).map(s => {
+      const sym = String(s.symbol || '').toUpperCase();
+      const entry = parseEntryPriceLocal(s.price_at_decision, s.entry_price_num);
+      const pos = posBySym.get(sym);
+      const curPx = pos ? pos.currentPrice : null;
+      const movePct = (entry && curPx) ? Math.round(((curPx - entry) / entry) * 10000) / 100 : null;
+      const targetMs = s.review_target_date ? Date.parse(s.review_target_date + 'T00:00:00Z') : (nowMs + 30 * 86400000);
+      const daysToReview = Math.ceil((targetMs - nowMs) / 86400000);
+      const isDue = (s.review?.status || 'pending') === 'pending' && daysToReview <= 0;
+      return {
+        ...s,
+        live_tracking: {
+          entry_price_num: entry,
+          currency: s.entry_currency || 'USD',
+          current_price: curPx,
+          move_pct: movePct,
+          days_to_review: daysToReview,
+          is_due: isDue
+        }
+      };
+    });
+
+    let right = 0, wrong = 0, neutral = 0, pending = 0, dueCount = 0;
+    const wins = {};
+    sessions.forEach(s => {
+      const st = s.review?.status || 'pending';
+      if (st === 'right') right++; else if (st === 'wrong') wrong++; else if (st === 'neutral') neutral++; else pending++;
+      if (st === 'pending' && s.live_tracking?.is_due) dueCount++;
+      (s.review?.best_seats || []).forEach(b => { wins[b] = (wins[b] || 0) + 1; });
+    });
+    const leaderboard = Object.entries(wins).map(([seat_id, w]) => ({ seat_id, seat: seat_id, wins: w })).sort((a, b) => b.wins - a.wins);
+
+    const hist = raw.daily_nav_history || [];
+    const prev = hist.length >= 2 ? hist[hist.length - 2] : hist[0];
+    const deltaVsPrevUsd = prev ? Math.round((totalAllUsd - prev.total_all_usd) * 100) / 100 : 0;
+    const deltaVsPrevPct = prev && prev.total_all_usd > 0 ? Math.round((deltaVsPrevUsd / prev.total_all_usd) * 10000) / 100 : 0;
+
+    return {
+      meta: { preset_id: staticStore.presetId, profile: raw.profile, fx, sourceStatus: { crypto: 'demo', stocks: 'demo', fx: 'demo' } },
+      kpi: {
+        totalAllUsd, totalAllCny: totalAllUsd * fx.USD_CNY,
+        investableUsd, investableCny: investableUsd * fx.USD_CNY,
+        totalRiskUsd, totalRiskCny: totalRiskUsd * fx.USD_CNY,
+        safetyUsd, safetyCny: safetyUsd * fx.USD_CNY,
+        growthUsd, growthCny: growthUsd * fx.USD_CNY,
+        totalCashUsd, totalCashCny: totalCashUsd * fx.USD_CNY,
+        instantAmmoUsd, instantAmmoCny: instantAmmoUsd * fx.USD_CNY,
+        bankAmmoUsd, bankAmmoCny: bankAmmoUsd * fx.USD_CNY,
+        livingReserveUsd, livingReserveCny: livingReserveUsd * fx.USD_CNY,
+        totalPnlUsd, totalPnlCny: totalPnlUsd * fx.USD_CNY,
+        riskRatioInvestablePct: investableUsd > 0 ? Math.round((totalRiskUsd / investableUsd) * 10000) / 100 : 0,
+        netDepositedUsd, totalInvestmentGainUsd, totalInvestmentGainCny: totalInvestmentGainUsd * fx.USD_CNY,
+        totalInvestmentGainPct, deltaVsPrevUsd, deltaVsPrevCny: deltaVsPrevUsd * fx.USD_CNY, deltaVsPrevPct, redCount
+      },
+      positions,
+      cashAccounts,
+      cashFlows: flows,
+      transactions: raw.transactions || [],
+      knowHow: raw.know_how || [],
+      committeeSessions: sessions,
+      committeeStats: {
+        total: sessions.length, graded: right + wrong + neutral, pending, dueCount, right, wrong, neutral,
+        winRatePct: (right + wrong) > 0 ? Math.round((right / (right + wrong)) * 10000) / 100 : null,
+        leaderboard
+      },
+      advisors: staticStore.advisors,
+      weightMatrices: staticStore.weightMatrices,
+      presets: Object.values(window.SEAT_ZERO_DEMO_BUNDLE.presets).map(p => ({
+        id: p.preset_id, title_zh: p.profile.title_zh, title_en: p.profile.title_en
+      })),
+      backups: [],
+      runtime: { demoMode: true, version: '1.1.0', dataDir: 'Browser Memory (Static Preview)', xlsxAvailable: false }
+    };
+  }
+
+  async function api(url, method = 'GET', body = null) {
+    if (isStaticDemo) return handleStaticApi(url, method, body);
+    const res = await fetch(url, {
+      method,
+      headers: body ? { 'Content-Type': 'application/json' } : undefined,
+      body: body ? JSON.stringify(body) : undefined
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+    return data;
+  }
+
+  function handleStaticApi(url, method, body) {
+    const raw = staticStore.raw;
+    const fx = raw.fx_reference || { USD_CNY: 7.18, USD_HKD: 7.78, HKD_CNY: 0.922, EUR_USD: 1.05 };
+    if (url.startsWith('/api/dashboard')) return computeStaticDashboard();
+    if (url === '/api/preset/load') {
+      staticStore.presetId = body.preset_id;
+      staticStore.raw = JSON.parse(JSON.stringify(window.SEAT_ZERO_DEMO_BUNDLE.presets[body.preset_id]));
+      return { ok: true };
+    }
+    if (url === '/api/advisors' && method === 'POST') {
+      const idx = staticStore.advisors.findIndex(a => a.id === body.id);
+      const updated = { ...body, is_custom: true };
+      if (idx >= 0) staticStore.advisors[idx] = updated; else staticStore.advisors.push(updated);
+      return { ok: true, advisor: updated };
+    }
+    if (url === '/api/advisors/reset') {
+      const def = staticStore.defaultAdvisors.find(a => a.id === body.id);
+      const idx = staticStore.advisors.findIndex(a => a.id === body.id);
+      if (def && idx >= 0) staticStore.advisors[idx] = JSON.parse(JSON.stringify(def));
+      return { ok: true };
+    }
+    if (url === '/api/committee/run') {
+      if (body.llm && body.llm.baseUrl) {
+        throw new Error(state.lang === 'zh'
+          ? '静态单文件预览页无法跨源代理本地/远程 LLM。请在终端运行 node server.js 启动本地服务，或直接通过 Claude Code / Cursor MCP 零费用接入。'
+          : 'Static HTML preview cannot proxy live LLM APIs (browser CORS). Run `node server.js` locally to connect Ollama/OpenAI, or use MCP with Claude Code/Cursor at $0 extra cost.');
+      }
+      const sym = String(body.symbol || 'NVDA').toUpperCase();
+      const isZh = body.lang === 'zh';
+      const txt = `${body.topic || ''} ${body.background || ''}`.toLowerCase();
+      const recentSell = (raw.transactions || []).some(tx => ['sell', 'settle'].includes(tx.action) && tx.symbol.toUpperCase() === sym);
+      const pos = raw.positions.find(p => p.symbol.toUpperCase() === sym && p.qty > 0);
+      const deepLoss = pos && pos.avg_cost > 0 && ((pos.snapshot_price - pos.avg_cost) / pos.avg_cost) <= -0.3;
+
+      const fomo = recentSell || /fomo|卖飞|追高|chasing|missed|冲/.test(txt);
+      const bag = deepLoss || /套|亏|腰斩|回本|bag|down|割/.test(txt) || body.desk_type === 'bagholder';
+      const dType = bag ? 'sell' : (fomo ? 'no_buy' : 'buy');
+      const m = staticStore.weightMatrices[body.desk_type || 'growth'] || staticStore.weightMatrices.growth;
+      const inferredCur = pos?.currency || (sym.endsWith('.HK') ? 'HKD' : /\.(SH|SS|SZ)$/.test(sym) ? 'CNY' : 'USD');
+      const pxNum = pos ? pos.snapshot_price : null;
+      const pxStr = pxNum !== null ? `${inferredCur} ${pxNum}` : (isZh ? `离线演示 · 未连实盘 (${inferredCur})` : `Unverified (${inferredCur} · Offline Demo)`);
+
+      // Genuine opposing specialist stances (never all identical!)
+      const opinions = staticStore.advisors.filter(a => a.seat_no > 0).map(a => {
+        const w = m.weights[a.seat_no] ?? 0;
+        let stance = 'neutral';
+        let shortEn = '';
+        let shortZh = '';
+        if (a.seat_no === 1) {
+          stance = bag ? 'sell' : (body.desk_type === 'safety' && !fomo ? 'buy' : 'no_buy');
+          shortEn = `[Weight ${w}%] Downside floor check: demand real FCF ex-SBC margin of safety at ${pxStr} (0% veto weight on growth).`;
+          shortZh = `[权重 ${w}%] 估值与现金流守门：要求在 ${pxStr} 看到扣 SBC 真实自由现金流安全边际（成长股 0% 否决权，仅提示风险）。`;
+        } else if (a.seat_no === 2) {
+          stance = fomo ? 'no_buy' : 'neutral';
+          shortEn = `[Weight ${w}%] Macro & liquidity pendulum: verify rates & crowding before deploying dry powder.`;
+          shortZh = `[权重 ${w}%] 宏观与流动性钟摆：先核对利率与市场拥挤度，逆风期留足活子弹。`;
+        } else if (a.seat_no === 3) {
+          stance = bag ? 'sell' : (fomo ? 'no_buy' : 'buy');
+          shortEn = `[Weight ${w}%] Tape & SMA discipline: never chase extended candles; pre-commit hard stop before entry.`;
+          shortZh = `[权重 ${w}%] 量价均线纪律：绝不追远离均线的阳线，出手前必须写死破位止损。`;
+        } else if (a.seat_no === 4) {
+          stance = bag ? 'sell' : (fomo ? 'no_buy' : 'neutral');
+          shortEn = `[Weight ${w}%] Variant perception: check insider Form 4 filings & consensus crowding before betting.`;
+          shortZh = `[权重 ${w}%] 预期差与筹码：出手前核查 Form 4 减持与一致预期拥挤度。`;
+        } else {
+          stance = bag ? 'sell' : (fomo ? 'neutral' : 'buy');
+          shortEn = `[Weight ${w}%] 5-year moat test: commit core capital only to widening moats you can hold through -30%.`;
+          shortZh = `[权重 ${w}%] 长期商业本质：只把重仓留给跌 30% 也拿得住的宽护城河复利机器。`;
+        }
+        return {
+          seat_no: a.seat_no,
+          seat_id: a.id,
+          role: isZh ? a.name_zh : a.name_en,
+          weight: w,
+          stance,
+          short: shortEn,
+          short_zh: shortZh
+        };
+      });
+
+      const session = {
+        id: 'ic_' + Date.now(),
+        date: new Date().toISOString().slice(0, 10),
+        symbol: sym,
+        entry_price_num: pxNum,
+        entry_currency: inferredCur,
+        price_at_decision: pxStr,
+        topic: body.topic,
+        background: body.background || '',
+        desk: body.desk_type || 'growth',
+        debate_mode: 'behavioral_preflight',
+        decision_type: dType,
+        action: bag ? 'SELL · Empty-Hand Test' : fomo ? 'PASS · FOMO Blocked' : 'BUY · 2–3% Two-Way Door',
+        action_zh: bag ? '果断结算 · 空仓测试' : fomo ? '不买 · 拦截 FOMO 追高' : '小仓试错 · 2%–3% 双向门',
+        verdict: bag
+          ? `[Pre-Flight Rule] Exit or halve ${sym}. Stop disguising sunk-cost fear as long-term conviction — if your account were 100% cash today, you wouldn't buy here.`
+          : fomo
+          ? `[Pre-Flight Rule] PASS on ${sym} (${pxStr}). Behavioral Flag #1 (Post-sale FOMO) fired. Set a 20-SMA alert and close the app.`
+          : `[Pre-Flight Rule] Behavioral checks clean for a 2–3% starter tranche, though Value (#1) and Growth (#5) clash. Connect local MCP/Ollama for full 2-stage isolated AI debate.`,
+        verdict_zh: bag
+          ? `[规则预检] 建议清理或砍半 ${sym}。别拿“长线信仰”掩盖不敢认亏，如果今天手里全是现金你不会在这里买它。`
+          : fomo
+          ? `[规则预检] 今天不买 ${sym}（参考 ${pxStr}）。触发卖飞 FOMO 红灯，挂好 20 日均线提醒并关掉行情软件。`
+          : `[规则预检] 行为体检通过，可下 2%–3% 双向门底仓（1 号保守派与 5 号成长派有明显分歧）。连接本地 MCP/Ollama 可跑完整两阶段真 AI 隔离辩论。`,
+        commander_reason: `Dynamic weighting active: ${m.veto_note_en}`,
+        commander_reason_zh: `动态分权生效：${m.veto_note_zh}`,
+        review_target_date: new Date(Date.now() + 30 * 86400000).toISOString().slice(0, 10),
+        opinions,
+        review: { status: 'pending', reviewed_at: '', price_after: '', best_seats: [], note: '' }
+      };
+      raw.committee_sessions = [session, ...(raw.committee_sessions || [])];
+      return { ok: true, session };
+    }
+    if (url === '/api/committee/review') {
+      const item = (raw.committee_sessions || []).find(s => s.id === body.id);
+      if (item) {
+        item.review = {
+          status: body.status,
+          reviewed_at: body.status === 'pending' ? '' : new Date().toISOString().slice(0, 10),
+          price_after: body.price_after || '',
+          best_seats: body.best_seats || [],
+          note: body.note || ''
+        };
+      }
+      return { ok: true };
+    }
+    if (url === '/api/trade') {
+      const sym = String(body.symbol || 'NEW').toUpperCase();
+      const qty = Number(body.qty), px = Number(body.price);
+      const tradeCur = (body.currency || 'USD').toUpperCase();
+      if (!Number.isFinite(qty) || qty <= 0 || !Number.isFinite(px) || px < 0) throw new Error('Invalid quantity or price');
+      let p = raw.positions.find(x => x.symbol.toUpperCase() === sym && x.qty > 0);
+      let realized = 0;
+      let executedQty = qty;
+      if (body.action === 'buy') {
+        if (body.cashAccountId) {
+          const acc = raw.cash_accounts.find(c => c.id === body.cashAccountId);
+          if (acc) {
+            const need = convertCurLocal(qty * px, tradeCur, acc.currency, fx);
+            if (acc.amount + 1e-6 < need) {
+              throw new Error(`Insufficient cash in ${acc.name}: need ${acc.currency} ${Math.round(need * 100) / 100}, available ${acc.currency} ${Math.round(acc.amount * 100) / 100}`);
+            }
+            acc.amount = Math.round((acc.amount - need) * 100) / 100;
+          }
+        }
+        if (p) {
+          const pxPos = convertCurLocal(px, tradeCur, p.currency, fx);
+          const nq = +(p.qty + qty).toFixed(8);
+          p.avg_cost = +(((p.qty * p.avg_cost) + (qty * pxPos)) / nq).toFixed(4);
+          p.qty = nq;
+          p.snapshot_price = pxPos;
+        } else {
+          p = {
+            id: 'pos_' + Date.now(), platform: 'Demo Broker', asset_class: 'us_stock',
+            symbol: sym, quote_symbol: sym, name: sym, desk: body.desk || 'growth',
+            qty, currency: tradeCur, avg_cost: px, snapshot_price: px,
+            stop_loss: 'User entry', alert_status: 'healthy'
+          };
+          raw.positions.push(p);
+        }
+      } else {
+        if (!p) throw new Error('Target position not found');
+        if (body.action === 'sell' && qty > p.qty + 1e-8) {
+          throw new Error(`Cannot sell ${qty} ${sym}: only ${p.qty} held`);
+        }
+        const pxPos = convertCurLocal(px, tradeCur, p.currency, fx);
+        const sq = body.action === 'settle' ? p.qty : Math.min(qty, p.qty);
+        executedQty = sq;
+        realized = Math.round((pxPos - p.avg_cost) * sq * 100) / 100;
+        p.qty = +(p.qty - sq).toFixed(8);
+        p.snapshot_price = pxPos;
+        if (body.cashAccountId) {
+          const acc = raw.cash_accounts.find(c => c.id === body.cashAccountId);
+          if (acc) acc.amount = Math.round((acc.amount + convertCurLocal(sq * pxPos, p.currency, acc.currency, fx)) * 100) / 100;
+        }
+      }
+      raw.transactions = [{
+        id: 'tx_' + Date.now(), time_iso: new Date().toISOString(), action: body.action,
+        symbol: sym, name: sym, qty: executedQty, price: px, currency: p.currency,
+        amount: Math.round(executedQty * px * 100) / 100, realized_pnl: realized, note: body.note || ''
+      }, ...(raw.transactions || [])];
+      return { ok: true };
+    }
+    if (url === '/api/cashflow') {
+      const acc = raw.cash_accounts.find(c => c.id === body.cashAccountId) || raw.cash_accounts[0];
+      const amt = Number(body.amount);
+      if (body.type === 'deposit') acc.amount += amt; else acc.amount = Math.max(0, acc.amount - amt);
+      raw.cash_flows = [{
+        id: 'cf_' + Date.now(), date: new Date().toISOString().slice(0, 10), type: body.type,
+        accountName: acc.name, currency: acc.currency, amount: amt,
+        amount_usd: Math.round(convertCurLocal(amt, acc.currency, 'USD', fx) * 100) / 100,
+        note: body.note || ''
+      }, ...(raw.cash_flows || [])];
+      return { ok: true };
+    }
+    if (url === '/api/import/csv') {
+      const lines = String(body.csv || '').trim().split(/\r?\n/).filter(Boolean);
+      if (lines.length < 2) throw new Error('CSV needs header + at least 1 row');
+      const headers = lines[0].split(',').map(h => h.trim().toLowerCase());
+      const iSym = headers.findIndex(h => /symbol|ticker|代码|标的/.test(h));
+      const iQty = headers.findIndex(h => /qty|quantity|shares|数量/.test(h));
+      const iCost = headers.findIndex(h => /cost|均价|成本/.test(h));
+      const iPx = headers.findIndex(h => /price|现价/.test(h));
+      const iCur = headers.findIndex(h => /cur|币种/.test(h));
+      const iDesk = headers.findIndex(h => /desk|定位/.test(h));
+      if (iSym < 0 || iQty < 0) throw new Error('Need Symbol and Qty columns');
+      if (body.mode === 'replace') raw.positions = [];
+      let added = 0;
+      for (let i = 1; i < lines.length; i++) {
+        const cols = lines[i].split(',').map(c => c.trim());
+        const sym = (cols[iSym] || '').toUpperCase();
+        const qty = Number(cols[iQty]);
+        if (!sym || !Number.isFinite(qty) || qty <= 0) continue;
+        const cost = Number(cols[iCost]) || Number(cols[iPx]) || 100;
+        const px = Number(cols[iPx]) || cost;
+        raw.positions.push({
+          id: 'pos_csv_' + Date.now() + '_' + i, platform: 'Imported CSV', asset_class: 'us_stock',
+          symbol: sym, quote_symbol: sym, name: sym,
+          desk: /safe|core|安全/.test(String(cols[iDesk] || '').toLowerCase()) ? 'safety' : 'growth',
+          qty, currency: (cols[iCur] || 'USD').toUpperCase(), avg_cost: cost, snapshot_price: px,
+          stop_loss: '', alert_status: 'healthy'
+        });
+        added++;
+      }
+      return { ok: true, importedCount: added, added, updated: 0 };
+    }
+    if (url === '/api/position/rules') {
+      const pos = raw.positions.find(p => p.id === body.id);
+      if (pos) {
+        if (body.desk) pos.desk = body.desk;
+        if (body.stop_loss !== undefined) { pos.stop_loss = body.stop_loss; pos.stop_loss_zh = body.stop_loss; }
+        if (body.take_profit !== undefined) pos.take_profit = body.take_profit;
+        if (body.review_due !== undefined) pos.review_due = body.review_due;
+        if (body.alert_status) pos.alert_status = body.alert_status;
+      }
+      return { ok: true };
+    }
+    if (url === '/api/knowhow') {
+      if (body.id) {
+        const existing = (raw.know_how || []).find(x => x.id === body.id);
+        if (existing) {
+          existing.category = body.category || existing.category;
+          existing.stage = body.stage || existing.stage;
+          existing.title = body.title; existing.title_zh = body.title;
+          existing.detail = body.detail || ''; existing.detail_zh = body.detail || '';
+          existing.examples = body.examples || ''; existing.examples_zh = body.examples || '';
+        }
+        return { ok: true };
+      }
+      raw.know_how = [{
+        id: 'kh_' + Date.now(), date: new Date().toISOString().slice(0, 10),
+        category: body.category || 'Behavior', stage: body.stage || 'seed',
+        title: body.title, detail: body.detail || '', examples: body.examples || ''
+      }, ...(raw.know_how || [])];
+      return { ok: true };
+    }
+    if (url === '/api/knowhow/delete') {
+      raw.know_how = (raw.know_how || []).filter(x => x.id !== body.id);
+      return { ok: true };
+    }
+    return { ok: true };
+  }
+
+  function applyI18n() {
+    document.documentElement.lang = state.lang === 'zh' ? 'zh-CN' : 'en';
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const k = el.getAttribute('data-i18n');
+      if (k) el.textContent = t(k);
+    });
+    const pt = I18N[state.lang].page_titles[state.page] || ['Seat Zero', ''];
+    document.getElementById('pageTitle').textContent = pt[0];
+    document.getElementById('pageDesc').textContent = pt[1];
+    document.querySelectorAll('#langSwitch .seg-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === state.lang));
+    document.querySelectorAll('#curSwitch .seg-btn').forEach(b => b.classList.toggle('active', b.dataset.cur === state.cur));
+  }
+
+  function renderAll() {
+    const d = state.dashboard;
+    if (!d) return;
+    applyI18n();
+
+    const demoBanner = document.getElementById('demoBanner');
+    if (d.runtime?.demoMode || isStaticDemo) {
+      demoBanner.classList.remove('hidden');
+      document.getElementById('demoBannerDesc').textContent = state.lang === 'zh'
+        ? '零安装互动预览 · 切换 3 套模拟投资人剧本，体验 0 号总指挥与追责复盘：'
+        : 'Zero-install interactive preview · Switch 3 investor personas to test Seat #0:';
+      document.getElementById('presetTabs').innerHTML = (d.presets || []).map(p => `
+        <button class="preset-btn ${d.meta.preset_id === p.id ? 'active' : ''}" onclick="switchPreset('${esc(p.id)}')">
+          ${esc(state.lang === 'zh' ? p.title_zh : p.title_en)}
+        </button>
+      `).join('');
+    } else {
+      demoBanner.classList.add('hidden');
+    }
+
+    document.getElementById('navCntPos').textContent = d.positions.length;
+    document.getElementById('navCntAmmo').textContent = d.cashAccounts.length;
+    document.getElementById('navCntDebates').textContent = d.committeeSessions.length;
+    document.getElementById('navCntSeats').textContent = `1+${Math.max(0, (d.advisors || []).length - 1)}`;
+    document.getElementById('navCntKH').textContent = d.knowHow.length;
+    document.getElementById('fxUsdVal').textContent = Number(d.meta.fx.USD_CNY || 7.18).toFixed(3);
+    document.getElementById('fxHkdVal').textContent = Number(d.meta.fx.USD_HKD || 7.78).toFixed(3);
+
+    const statusPill = document.getElementById('quoteStatusPill');
+    const isLive = d.meta.sourceStatus?.stocks === 'live' || d.meta.sourceStatus?.crypto === 'live';
+    statusPill.classList.toggle('live', isLive || d.runtime?.demoMode);
+    document.getElementById('quoteStatusText').textContent = d.runtime?.demoMode
+      ? (state.lang === 'zh' ? '互动演示模式' : 'Interactive Demo')
+      : isLive
+        ? (state.lang === 'zh' ? '实时行情已连接' : 'Live Quotes Connected')
+        : (state.lang === 'zh' ? '本地快照模式' : 'Local Snapshot Mode');
+
+    renderOverview(d);
+    renderDebates(d);
+    renderAdvisors(d);
+    renderPositions(d);
+    renderAmmo(d);
+    renderKnowHow(d);
+    renderLedger(d);
+  }
+
+  function renderOverview(d) {
+    const k = d.kpi;
+    document.getElementById('ovTotalAll').textContent = fmtMoney(k.totalAllUsd, k.totalAllCny);
+    document.getElementById('ovInvestable').textContent = (state.lang === 'zh' ? '作战盘 ' : 'Investable ') + fmtMoney(k.investableUsd, k.investableCny);
+    const deltaSign = k.deltaVsPrevUsd >= 0 ? 'pos-val' : 'neg-val';
+    document.getElementById('ovDeltaPrev').innerHTML = `${state.lang === 'zh' ? '较上期 ' : 'vs Prev '}<strong class="${deltaSign}">${fmtMoney(k.deltaVsPrevUsd, k.deltaVsPrevCny, true)} (${k.deltaVsPrevPct >= 0 ? '+' : ''}${k.deltaVsPrevPct}%)</strong>`;
+
+    const gainEl = document.getElementById('ovRealGain');
+    gainEl.textContent = `${fmtMoney(k.totalInvestmentGainUsd, k.totalInvestmentGainCny, true)} (${k.totalInvestmentGainPct >= 0 ? '+' : ''}${k.totalInvestmentGainPct}%)`;
+    gainEl.className = 'pnl-val tabular ' + (k.totalInvestmentGainUsd >= 0 ? 'pos-val' : 'neg-val');
+
+    const redEl = document.getElementById('ovRedPill');
+    redEl.textContent = k.redCount > 0
+      ? (state.lang === 'zh' ? `${k.redCount} 项深套待复盘 →` : `${k.redCount} deep drawdown review →`)
+      : (state.lang === 'zh' ? '当前 0 项深套红灯' : '0 deep drawdown alerts');
+    redEl.style.color = k.redCount > 0 ? 'var(--red)' : 'var(--green)';
+
+    document.getElementById('ovRiskPct').textContent = `${k.riskRatioInvestablePct}%`;
+    document.getElementById('ovUnrealizedMini').textContent = (state.lang === 'zh' ? '持仓浮盈亏 ' : 'Unrealized ') + fmtMoney(k.totalPnlUsd, k.totalPnlCny, true);
+
+    const total = k.totalAllUsd || 1;
+    const segs = [
+      { lbl: state.lang === 'zh' ? '安全垫核心' : 'Safety Core', v: k.safetyUsd, color: '#059669' },
+      { lbl: state.lang === 'zh' ? '成长/波段' : 'Growth/Tactical', v: k.growthUsd, color: '#1d4ed8' },
+      { lbl: state.lang === 'zh' ? '活子弹' : 'Instant Ammo', v: k.instantAmmoUsd, color: '#64748b' },
+      { lbl: state.lang === 'zh' ? '银行与生活储备' : 'Reserve Cash', v: k.bankAmmoUsd + k.livingReserveUsd, color: '#cbd5e1' }
+    ];
+    document.getElementById('ovCapitalStack').innerHTML = segs.map(s => `<div class="stack-seg" style="width:${(s.v / total * 100).toFixed(2)}%;background:${s.color};"></div>`).join('');
+    document.getElementById('ovCapitalLegend').innerHTML = segs.map(s => `
+      <span class="legend-item">
+        <span class="legend-dot" style="background:${s.color}"></span>
+        ${esc(s.lbl)} <strong class="tabular">${fmtMoney(s.v)} (${(s.v / total * 100).toFixed(1)}%)</strong>
+      </span>
+    `).join('');
+
+    document.getElementById('ovInstantAmmo').textContent = fmtMoney(k.instantAmmoUsd, k.instantAmmoCny);
+    document.getElementById('ovBankAmmo').textContent = fmtMoney(k.bankAmmoUsd, k.bankAmmoCny);
+    document.getElementById('ovLiving').textContent = fmtMoney(k.livingReserveUsd, k.livingReserveCny);
+
+    const cs = d.committeeStats;
+    document.getElementById('ovWinRate').textContent = cs.winRatePct !== null ? `${cs.winRatePct}%` : '--';
+    document.getElementById('ovGradedSub').textContent = state.lang === 'zh'
+      ? `对 ${cs.right} · 错 ${cs.wrong} · 待验 ${cs.pending}`
+      : `${cs.right} right · ${cs.wrong} wrong · ${cs.pending} pending`;
+    const top = cs.leaderboard[0];
+    document.getElementById('ovTopSeat').textContent = top ? seatNameById(top.seat_id || top.seat) : (state.lang === 'zh' ? '等待首轮复盘' : 'Pending 1st Grade');
+    document.getElementById('ovTopSeatSub').textContent = top ? (state.lang === 'zh' ? `获评最准 ${top.wins} 次` : `Top call ${top.wins}x`) : '';
+
+    const latest = d.committeeSessions[0];
+    const lt = latest?.live_tracking || {};
+    const liveBadge = lt.move_pct != null
+      ? `<span class="live-move-pill ${lt.move_pct >= 0 ? 'up' : 'down'}">${state.lang === 'zh' ? '决策后 ' : 'Since call '}${lt.move_pct >= 0 ? '+' : ''}${lt.move_pct}%</span>`
+      : '';
+    document.getElementById('ovLatestVerdict').innerHTML = latest ? `
+      <div style="background:var(--surface-subtle);border:1px solid var(--border);border-radius:10px;padding:11px 13px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:5px;flex-wrap:wrap;">
+          <span style="font-size:11px;font-weight:700;color:var(--ink-3);">${esc(latest.date)} · ${esc(latest.symbol)}</span>
+          <div style="display:flex;gap:6px;align-items:center;">
+            ${liveBadge}
+            <span class="badge-decision dec-${esc(latest.decision_type)}">${esc(pickLang(latest, 'action'))}</span>
+          </div>
+        </div>
+        <div style="font-size:12.5px;font-weight:600;color:var(--ink);line-height:1.45;">${esc(pickLang(latest, 'verdict'))}</div>
+      </div>
+    ` : '';
+
+    document.getElementById('ovPosBody').innerHTML = d.positions.slice(0, 6).map(p => `
+      <tr>
+        <td><strong>${esc(p.symbol)}</strong> <span style="color:var(--ink-3);font-size:11.5px;">${esc(p.name)}</span> ${p.isRed ? '<span class="tag-red">RED</span>' : ''}</td>
+        <td><span class="tag-desk desk-${p.desk === 'safety' ? 'safety' : 'growth'}">${p.desk === 'safety' ? (state.lang === 'zh' ? '安全垫' : 'Safety') : (state.lang === 'zh' ? '成长/波段' : 'Growth')}</span></td>
+        <td class="r tabular">${p.currency} ${p.currentPrice.toLocaleString()}</td>
+        <td class="r tabular"><strong>${fmtMoney(p.currentValUsd, p.currentValCny)}</strong></td>
+        <td class="r tabular">${p.weightPct}%</td>
+        <td class="r tabular ${p.pnlUsd >= 0 ? 'pos-val' : 'neg-val'}">${fmtMoney(p.pnlUsd, p.pnlCny, true)} (${p.pnlPct >= 0 ? '+' : ''}${p.pnlPct}%)</td>
+        <td style="font-size:11.5px;color:var(--ink-2);max-width:260px;">${esc(pickLang(p, 'stop_loss') || '—')}</td>
+      </tr>
+    `).join('');
+  }
+
+  function renderDebates(d) {
+    const cs = d.committeeStats;
+    document.getElementById('stTotalDebates').textContent = cs.total;
+    document.getElementById('stWinRate').textContent = cs.winRatePct !== null ? `${cs.winRatePct}%` : '--';
+    document.getElementById('stPending').textContent = cs.dueCount > 0
+      ? `${cs.pending} (${cs.dueCount} ${state.lang === 'zh' ? '到期' : 'due'})`
+      : cs.pending;
+    document.getElementById('stBestSeat').textContent = cs.leaderboard[0]
+      ? `${seatNameById(cs.leaderboard[0].seat_id || cs.leaderboard[0].seat)} (${cs.leaderboard[0].wins}x)`
+      : '--';
+
+    const gradeLabel = {
+      right: state.lang === 'zh' ? '验证对了' : 'Validated Right',
+      wrong: state.lang === 'zh' ? '市场打脸' : 'Proved Wrong',
+      neutral: state.lang === 'zh' ? '持平' : 'Neutral',
+      pending: state.lang === 'zh' ? '待结果验证' : 'Pending Grade'
+    };
+
+    const modeLabel = {
+      isolated_2stage: state.lang === 'zh' ? '2阶段隔离辩论' : '2-Stage Isolated',
+      single_shot_llm: state.lang === 'zh' ? '单轮 LLM' : 'Single-Shot LLM',
+      mcp_agent: 'MCP Agent',
+      behavioral_preflight: state.lang === 'zh' ? '规则行为预检' : 'Behavioral Pre-Flight'
+    };
+
+    const listEl = document.getElementById('debateList');
+    if (!d.committeeSessions.length) {
+      listEl.innerHTML = `<div class="card" style="text-align:center;color:var(--ink-3);">No committee sessions yet.</div>`;
+      return;
+    }
+
+    if (state.expandedDebates.size === 0 && d.committeeSessions[0]) {
+      state.expandedDebates.add(d.committeeSessions[0].id);
+    }
+
+    listEl.innerHTML = d.committeeSessions.map(s => {
+      const open = state.expandedDebates.has(s.id);
+      const rev = s.review || { status: 'pending' };
+      const lt = s.live_tracking || {};
+      const livePill = lt.move_pct != null
+        ? `<span class="live-move-pill tabular ${lt.move_pct >= 0 ? 'up' : 'down'}">${lt.currency || 'USD'} ${lt.current_price} (${lt.move_pct >= 0 ? '+' : ''}${lt.move_pct}%)</span>`
+        : '';
+      const duePill = lt.is_due
+        ? `<span class="badge-due">${state.lang === 'zh' ? '到期催复盘' : 'REVIEW DUE'}</span>`
+        : '';
+
+      return `
+        <div class="debate-item">
+          <div class="debate-row" onclick="toggleDebate('${esc(s.id)}')">
+            <span class="debate-date tabular">${esc(s.date)}</span>
+            <span class="debate-sym">${esc(s.symbol || 'GEN')}</span>
+            <span class="debate-topic">${esc(pickLang(s, 'topic'))}</span>
+            ${livePill}
+            ${duePill}
+            <span class="badge-decision dec-${esc(s.decision_type || 'neutral')}">${esc(pickLang(s, 'action'))}</span>
+            <span class="badge-grade grade-${esc(rev.status || 'pending')}">${gradeLabel[rev.status || 'pending']}</span>
+          </div>
+          ${open ? `
+            <div class="debate-detail">
+              <div class="verdict-box">
+                <div class="verdict-box-head">
+                  <span>${state.lang === 'zh' ? '0 号总指挥 · 未来的自己（极简拍板）' : 'Seat #0 · Future Self (3-Part Verdict)'} ${s.debate_mode ? `<span class="mode-pill">${esc(modeLabel[s.debate_mode] || s.debate_mode)}</span>` : ''}</span>
+                  <span class="tabular">
+                    ${s.price_at_decision ? (state.lang === 'zh' ? '决策价 ' : 'Ref ') + esc(s.price_at_decision) : ''}
+                    ${lt.current_price != null ? ` → ${lt.currency || 'USD'} ${lt.current_price} (${lt.move_pct >= 0 ? '+' : ''}${lt.move_pct}%)` : ''}
+                  </span>
+                </div>
+                <div class="verdict-text">${esc(pickLang(s, 'verdict'))}</div>
+                ${pickLang(s, 'commander_reason') ? `<div class="verdict-reason">${esc(pickLang(s, 'commander_reason'))}</div>` : ''}
+              </div>
+              <div class="opinions-grid">
+                ${(s.opinions || []).map(o => `
+                  <div class="opinion-card">
+                    <div class="opinion-role">
+                      ${esc(o.seat_id ? seatNameById(o.seat_id) : o.role)}
+                      ${o.stance ? `<span class="stance-chip stance-${esc(o.stance)}">${esc(o.stance.replace('_', ' '))}</span>` : ''}
+                    </div>
+                    <div class="opinion-text">${esc(pickLang(o, 'short') || o.text || '')}</div>
+                  </div>
+                `).join('')}
+              </div>
+              <div class="review-bar">
+                <div style="font-size:12px;color:var(--ink-2);">
+                  ${rev.status && rev.status !== 'pending'
+                    ? `<strong>${gradeLabel[rev.status]}</strong> ${rev.price_after ? `· ${esc(rev.price_after)}` : ''} ${rev.best_seats?.length ? `· ${state.lang === 'zh' ? '最准：' : 'Best: '}${esc(rev.best_seats.map(seatNameById).join(', '))}` : ''}<div style="margin-top:3px;">${esc(pickLang(rev, 'note') || '')}</div>`
+                    : (state.lang === 'zh'
+                        ? `尚未打分验真。目标复盘日：${esc(s.review_target_date || '30 天后')}${lt.move_pct != null ? ` · 当前实时涨跌 ${lt.move_pct >= 0 ? '+' : ''}${lt.move_pct}%` : ''}。`
+                        : `Not graded yet. Target review date: ${esc(s.review_target_date || '+30d')}${lt.move_pct != null ? ` · Live move ${lt.move_pct >= 0 ? '+' : ''}${lt.move_pct}%` : ''}.`)}
+                </div>
+                <button class="btn btn-secondary btn-sm" onclick="openReviewModal('${esc(s.id)}')">
+                  ${rev.status === 'pending' ? (state.lang === 'zh' ? '+ 填写事后复盘打分' : '+ Grade Outcome') : (state.lang === 'zh' ? '修改复盘打分' : 'Edit Grade')}
+                </button>
+              </div>
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }).join('');
+  }
+
+  function renderAdvisors(d) {
+    const advisors = d.advisors || [];
+    const seat0 = advisors.find(a => a.seat_no === 0);
+    const others = advisors.filter(a => a.seat_no > 0);
+
+    if (seat0) {
+      document.getElementById('seat0Hero').innerHTML = `
+        <div>
+          <div class="eyebrow" style="color:#94a3b8;">SEAT #0 · ${seat0.is_custom ? (state.lang === 'zh' ? '已接入私有自定义提示词' : 'PRIVATE CUSTOM PROMPT ACTIVE') : (state.lang === 'zh' ? '公版总指挥模板（可一键定制）' : 'PUBLIC TEMPLATE (CUSTOMIZABLE)')}</div>
+          <h2>${esc(state.lang === 'zh' ? seat0.name_zh : seat0.name_en)}</h2>
+          <p>${esc(state.lang === 'zh' ? seat0.style_zh : seat0.style_en)} — ${state.lang === 'zh' ? '听完 5 位流派互斥的顾问独立发言后，动态分配否决权、照穿你此刻的情绪盲区，只给极简三句唯一拍板。' : 'Listens to 5 isolated opposing specialists, assigns dynamic veto weights, runs your 5-point behavioral check, and outputs a crisp 3-part verdict.'}</p>
+        </div>
+        <div class="seat0-actions">
+          <button class="btn btn-accent" onclick="openWizardModal()">${state.lang === 'zh' ? '3 分钟定制我的 0 号总指挥' : 'Customize My Seat #0'}</button>
+          <button class="btn btn-secondary" onclick="openAdvisorModal('${esc(seat0.id)}')">${state.lang === 'zh' ? '编辑完整 Prompt' : 'Edit Full Prompt'}</button>
+        </div>
+      `;
+    }
+
+    const wm = d.weightMatrices || {};
+    document.getElementById('matrixBody').innerHTML = Object.entries(wm).map(([k, m]) => `
+      <tr>
+        <td><strong>${esc(state.lang === 'zh' ? m.label_zh : m.label_en)}</strong></td>
+        <td class="r tabular">${m.weights[1]}%</td>
+        <td class="r tabular">${m.weights[2]}%</td>
+        <td class="r tabular">${m.weights[3]}%</td>
+        <td class="r tabular">${m.weights[4]}%</td>
+        <td class="r tabular">${m.weights[5]}%</td>
+        <td style="font-size:12px;color:var(--ink-2);">${esc(state.lang === 'zh' ? m.veto_note_zh : m.veto_note_en)}</td>
+      </tr>
+    `).join('');
+
+    document.getElementById('advisorsGrid').innerHTML = others.map(a => {
+      const excerpt = (state.lang === 'zh' && !a.is_custom && SEAT_ZH_EXCERPT[a.id])
+        ? SEAT_ZH_EXCERPT[a.id]
+        : a.prompt.replace(/^#.*$/gm, '').replace(/\*\*/g, '').replace(/\n+/g, ' ').trim().slice(0, 210) + '...';
+      return `
+        <div class="advisor-card">
+          <div class="adv-head">
+            <div>
+              <div class="adv-title">${esc(state.lang === 'zh' ? a.name_zh : a.name_en)}</div>
+              <div class="adv-style">${esc(state.lang === 'zh' ? a.style_zh : a.style_en)}</div>
+            </div>
+            <span class="adv-tag" style="background:${esc(a.color)}18;color:${esc(a.color)};">${esc(state.lang === 'zh' ? a.badge_zh : a.badge_en)}</span>
+          </div>
+          <div class="adv-excerpt">${esc(excerpt)}</div>
+          <div class="adv-footer">
+            ${a.is_custom
+              ? `<span class="adv-custom-pill">${state.lang === 'zh' ? '私有自定义' : 'Private Custom'}</span>`
+              : `<span style="font-size:11.5px;color:var(--ink-3);">${state.lang === 'zh' ? '公版模板 · 零隐私' : 'Public Archetype'}</span>`}
+            <button class="btn btn-secondary btn-sm" onclick="openAdvisorModal('${esc(a.id)}')">${state.lang === 'zh' ? '编辑 / 替换提示词' : 'Edit / Replace Prompt'}</button>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function renderPositions(d) {
+    const filtered = d.positions.filter(p => {
+      if (state.posFilter === 'safety') return p.desk === 'safety';
+      if (state.posFilter === 'growth') return p.desk !== 'safety';
+      if (state.posFilter === 'red') return p.isRed;
+      return true;
+    });
+    document.querySelectorAll('#posFilter .seg-btn').forEach(b => b.classList.toggle('active', b.dataset.filter === state.posFilter));
+    document.getElementById('allPosBody').innerHTML = filtered.map(p => `
+      <tr>
+        <td><strong>${esc(p.symbol)}</strong><div style="font-size:11px;color:var(--ink-3);">${esc(p.name)}</div></td>
+        <td>${esc(p.platform)}</td>
+        <td><span class="tag-desk desk-${p.desk === 'safety' ? 'safety' : 'growth'}">${p.desk === 'safety' ? (state.lang === 'zh' ? '安全垫' : 'Safety') : (state.lang === 'zh' ? '成长/波段' : 'Growth')}</span></td>
+        <td class="r tabular">${p.qty}</td>
+        <td class="r tabular">${p.currency} ${Number(p.avg_cost).toLocaleString()}</td>
+        <td class="r tabular">${p.currency} ${Number(p.currentPrice).toLocaleString()} <span style="font-size:10px;color:var(--ink-3);">${esc(p.quoteSource)}</span></td>
+        <td class="r tabular"><strong>${fmtMoney(p.currentValUsd, p.currentValCny)}</strong></td>
+        <td class="r tabular ${p.pnlUsd >= 0 ? 'pos-val' : 'neg-val'}">${fmtMoney(p.pnlUsd, p.pnlCny, true)}<div style="font-size:11px;">${p.pnlPct >= 0 ? '+' : ''}${p.pnlPct}%</div></td>
+        <td style="white-space:nowrap;">
+          <button class="btn btn-secondary btn-sm" onclick="openPositionRuleModal('${esc(p.id)}')">${state.lang === 'zh' ? '规则' : 'Rules'}</button>
+          <button class="btn btn-secondary btn-sm" onclick="openDebateForSymbol('${esc(p.symbol)}','${p.isRed ? 'bagholder' : p.desk}')">${state.lang === 'zh' ? '会诊' : 'Debate'}</button>
+        </td>
+      </tr>
+    `).join('');
+  }
+
+  function renderAmmo(d) {
+    const tierLbl = {
+      instant_ammo: state.lang === 'zh' ? '站内活子弹' : 'Instant Ammo',
+      bank_ammo: state.lang === 'zh' ? '银行/货基后备' : 'Reserve Ammo',
+      living_reserve: state.lang === 'zh' ? '生活备用金' : 'Living Reserve'
+    };
+    document.getElementById('cashBody').innerHTML = d.cashAccounts.map(c => `
+      <tr>
+        <td><strong>${esc(c.platform)}</strong></td>
+        <td>${esc(pickLang(c, 'name'))}</td>
+        <td>${tierLbl[c.liquidity_tier] || esc(c.liquidity_tier)}</td>
+        <td class="r tabular">${c.currency} ${Number(c.amount).toLocaleString()}</td>
+        <td class="r tabular"><strong>${fmtMoney(c.usd, c.cny)}</strong></td>
+      </tr>
+    `).join('');
+
+    document.getElementById('cfBody').innerHTML = (d.cashFlows || []).map(cf => `
+      <tr>
+        <td class="tabular">${esc(cf.date)}</td>
+        <td><span class="badge-grade ${cf.type === 'deposit' ? 'grade-right' : 'grade-wrong'}">${cf.type === 'deposit' ? (state.lang === 'zh' ? '转入本金' : 'Deposit') : (state.lang === 'zh' ? '提取资金' : 'Withdraw')}</span></td>
+        <td class="r tabular">${cf.currency} ${Number(cf.amount).toLocaleString()}</td>
+        <td style="font-size:12px;color:var(--ink-2);">${esc(pickLang(cf, 'note') || '')}</td>
+      </tr>
+    `).join('');
+  }
+
+  function renderKnowHow(d) {
+    const stageLbl = {
+      core: state.lang === 'zh' ? '核心肌肉记忆' : 'Core Muscle',
+      validated: state.lang === 'zh' ? '实战已验证' : 'Validated',
+      seed: state.lang === 'zh' ? '刚冒头待验' : 'Seed',
+      revised: state.lang === 'zh' ? '已修正迭代' : 'Revised'
+    };
+    document.getElementById('khGrid').innerHTML = (d.knowHow || []).map(kh => `
+      <div class="kh-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <span style="font-size:11px;font-weight:700;color:var(--ink-3);">${esc(kh.category)} · ${esc(kh.date)}</span>
+          <span class="stage-pill stage-${esc(kh.stage || 'seed')}">${stageLbl[kh.stage || 'seed']}</span>
+        </div>
+        <div style="font-size:14.5px;font-weight:800;color:var(--ink);line-height:1.4;">${esc(pickLang(kh, 'title'))}</div>
+        <div style="font-size:12.5px;color:var(--ink-2);line-height:1.5;">${esc(pickLang(kh, 'detail') || '')}</div>
+        <div style="margin-top:auto;display:flex;justify-content:space-between;align-items:center;padding-top:6px;gap:6px;">
+          <span style="font-size:11px;color:var(--ink-3);">${esc(pickLang(kh, 'examples') || '')}</span>
+          <div style="display:flex;gap:6px;">
+            <button class="btn btn-secondary btn-sm" onclick="openKnowHowModal('${esc(kh.id)}')">${state.lang === 'zh' ? '编辑' : 'Edit'}</button>
+            <button class="btn btn-secondary btn-sm" onclick="deleteKnowHow('${esc(kh.id)}')">${state.lang === 'zh' ? '删除' : 'Delete'}</button>
+          </div>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function renderLedger(d) {
+    document.getElementById('ledgerRuntimeInfo').textContent = `${state.lang === 'zh' ? '当前数据目录：' : 'Data Directory: '}${d.runtime?.dataDir || './data'} · ${d.runtime?.xlsxAvailable ? 'XLSX + CSV Ready' : 'Zero-Dependency CSV Mode'}`;
+    document.getElementById('backupBody').innerHTML = (d.backups || []).length
+      ? d.backups.slice(0, 8).map(b => `<tr><td class="tabular" style="font-size:12px;">${esc(b.name)}</td><td class="r tabular">${(b.size / 1024).toFixed(1)} KB</td></tr>`).join('')
+      : `<tr><td colspan="2" style="color:var(--ink-3);">${state.lang === 'zh' ? '每次本地写入自动创建时间戳防错快照（演示模式存内存）。' : 'Timestamped atomic snapshots created automatically on every local write.'}</td></tr>`;
+
+    document.getElementById('txBody').innerHTML = (d.transactions || []).length
+      ? d.transactions.map(tx => `
+          <tr>
+            <td class="tabular">${esc((tx.time_iso || '').slice(0, 10))}</td>
+            <td><span class="badge-grade ${tx.action === 'buy' ? 'grade-right' : 'grade-wrong'}">${esc(tx.action.toUpperCase())}</span></td>
+            <td><strong>${esc(tx.symbol)}</strong></td>
+            <td class="r tabular">${tx.qty}</td>
+            <td class="r tabular">${tx.currency} ${tx.price}</td>
+            <td class="r tabular ${(tx.realized_pnl || 0) >= 0 ? 'pos-val' : 'neg-val'}">${tx.realized_pnl ? `${tx.realized_pnl > 0 ? '+' : ''}${tx.currency} ${tx.realized_pnl}` : '—'}</td>
+            <td style="font-size:12px;color:var(--ink-2);">${esc(pickLang(tx, 'note') || tx.quadrant || '')}</td>
+          </tr>
+        `).join('')
+      : `<tr><td colspan="7" style="color:var(--ink-3);text-align:center;">No transactions logged yet.</td></tr>`;
+  }
+
+  // Global window handlers
+  window.goPage = function (page, filter) {
+    state.page = page;
+    if (filter) state.posFilter = filter;
+    document.querySelectorAll('.page-section').forEach(s => s.classList.add('hidden'));
+    const target = document.getElementById(`page-${page}`);
+    if (target) target.classList.remove('hidden');
+    document.querySelectorAll('#mainNav .nav-item').forEach(b => b.classList.toggle('active', b.dataset.page === page));
+    renderAll();
+  };
+
+  window.switchPreset = async function (presetId) {
+    await api('/api/preset/load', 'POST', { preset_id: presetId });
+    state.expandedDebates.clear();
+    await loadDashboard(false);
+    showToast(state.lang === 'zh' ? '已切换模拟剧本' : 'Switched demo persona');
+  };
+
+  window.toggleDebate = function (id) {
+    if (state.expandedDebates.has(id)) state.expandedDebates.delete(id);
+    else state.expandedDebates.add(id);
+    renderDebates(state.dashboard);
+  };
+
+  window.closeModal = function (id) {
+    document.getElementById(id).classList.add('hidden');
+  };
+
+  window.openDebateModal = function () {
+    document.getElementById('dbPreviewBox').classList.add('hidden');
+    document.getElementById('debateModal').classList.remove('hidden');
+  };
+
+  window.openDebateForSymbol = function (sym, deskType) {
+    document.getElementById('dbSymbol').value = sym;
+    document.getElementById('dbDeskType').value = ['safety', 'growth', 'momentum', 'bagholder'].includes(deskType) ? deskType : 'growth';
+    document.getElementById('dbTopic').value = state.lang === 'zh' ? `是否调整 ${sym} 仓位？` : `Should I add, hold, or trim ${sym}?`;
+    openDebateModal();
+  };
+
+  window.submitDebateRun = async function () {
+    const btn = document.getElementById('btnRunDebate');
+    btn.disabled = true;
+    try {
+      const llmUrl = document.getElementById('dbLlmUrl').value.trim();
+      const llmModel = document.getElementById('dbLlmModel').value.trim();
+      const llmKey = document.getElementById('dbLlmKey').value.trim();
+      const isolated = document.getElementById('dbIsolatedMode')?.checked !== false;
+      const includeSec = Boolean(document.getElementById('dbIncludeSec')?.checked);
+      const payload = {
+        symbol: document.getElementById('dbSymbol').value.trim(),
+        desk_type: document.getElementById('dbDeskType').value,
+        topic: document.getElementById('dbTopic').value.trim(),
+        background: document.getElementById('dbBackground').value.trim(),
+        lang: state.lang,
+        include_sec: includeSec,
+        auto_save: true,
+        llm: (llmUrl && llmModel) ? { baseUrl: llmUrl, model: llmModel, apiKey: llmKey, singleShot: !isolated } : null
+      };
+      if (!payload.symbol || !payload.topic) {
+        return showToast(state.lang === 'zh' ? '请填写标的代码和议题' : 'Symbol and topic are required');
+      }
+      const res = await api('/api/committee/run', 'POST', payload);
+      closeModal('debateModal');
+      if (res.session?.id) state.expandedDebates.add(res.session.id);
+      await loadDashboard(false);
+      goPage('debates');
+      showToast(state.lang === 'zh' ? '投委会已拍板并记入追责账本' : 'Committee verdict logged for accountability');
+    } catch (err) {
+      showToast(err.message);
+    } finally {
+      btn.disabled = false;
+    }
+  };
+
+  window.openReviewModal = function (sessionId) {
+    const s = (state.dashboard?.committeeSessions || []).find(x => x.id === sessionId);
+    if (!s) return;
+    document.getElementById('revSessionId').value = s.id;
+    const lt = s.live_tracking || {};
+    const autoPriceStr = (!s.review?.price_after && lt.current_price != null)
+      ? `${lt.currency || 'USD'} ${lt.current_price} (${lt.move_pct >= 0 ? '+' : ''}${lt.move_pct}%)`
+      : (s.review?.price_after || '');
+
+    document.getElementById('revSessionSummary').innerHTML = `<strong>${esc(s.date)} · ${esc(s.symbol)}</strong> — ${esc(pickLang(s, 'topic'))}<div style="margin-top:4px;color:var(--ink-2);">${esc(pickLang(s, 'action'))}</div>`;
+    document.getElementById('revStatus').value = s.review?.status === 'pending' ? 'right' : (s.review?.status || 'right');
+    document.getElementById('revPriceAfter').value = autoPriceStr;
+    document.getElementById('revNote').value = pickLang(s.review || {}, 'note') || '';
+
+    const selected = new Set(s.review?.best_seats || []);
+    const specialists = (state.dashboard?.advisors || []).filter(a => a.seat_no > 0);
+    document.getElementById('revSeatChecks').innerHTML = specialists.map(a => `
+      <label class="check-chip">
+        <input type="checkbox" value="${esc(a.id)}" ${selected.has(a.id) ? 'checked' : ''} />
+        <span>${esc(state.lang === 'zh' ? a.name_zh : a.name_en)}</span>
+      </label>
+    `).join('');
+    document.getElementById('reviewModal').classList.remove('hidden');
+  };
+
+  window.submitReview = async function () {
+    const id = document.getElementById('revSessionId').value;
+    const best_seats = Array.from(document.querySelectorAll('#revSeatChecks input:checked')).map(i => i.value);
+    await api('/api/committee/review', 'POST', {
+      id,
+      status: document.getElementById('revStatus').value,
+      price_after: document.getElementById('revPriceAfter').value.trim(),
+      best_seats,
+      note: document.getElementById('revNote').value.trim()
+    });
+    closeModal('reviewModal');
+    await loadDashboard(false);
+    showToast(state.lang === 'zh' ? '复盘打分已更新，胜率榜已刷新' : 'Grade saved & leaderboard updated');
+  };
+
+  window.openAdvisorModal = function (id) {
+    const a = (state.dashboard?.advisors || []).find(x => x.id === id);
+    if (!a) return;
+    document.getElementById('advId').value = a.id;
+    document.getElementById('advSeatNo').value = a.seat_no;
+    document.getElementById('advModalTitle').textContent = state.lang === 'zh' ? `自定义顾问提示词 · ${a.name_zh}` : `Customize Prompt · ${a.name_en}`;
+    document.getElementById('advNameZh').value = a.name_zh;
+    document.getElementById('advNameEn').value = a.name_en;
+    document.getElementById('advStyleZh').value = a.style_zh;
+    document.getElementById('advStyleEn').value = a.style_en;
+    document.getElementById('advPrompt').value = a.prompt;
+    document.getElementById('btnResetAdv').style.visibility = a.is_custom ? 'visible' : 'hidden';
+    document.getElementById('advisorModal').classList.remove('hidden');
+  };
+
+  window.saveAdvisorModal = async function () {
+    const id = document.getElementById('advId').value;
+    const orig = (state.dashboard?.advisors || []).find(x => x.id === id) || {};
+    await api('/api/advisors', 'POST', {
+      ...orig,
+      id,
+      seat_no: Number(document.getElementById('advSeatNo').value),
+      name_zh: document.getElementById('advNameZh').value.trim(),
+      name_en: document.getElementById('advNameEn').value.trim(),
+      style_zh: document.getElementById('advStyleZh').value.trim(),
+      style_en: document.getElementById('advStyleEn').value.trim(),
+      prompt: document.getElementById('advPrompt').value
+    });
+    closeModal('advisorModal');
+    await loadDashboard(false);
+    showToast(state.lang === 'zh' ? '已保存至本地私有目录（绝不覆盖公版）' : 'Saved to local private overlay');
+  };
+
+  window.resetCurrentAdvisor = async function () {
+    const id = document.getElementById('advId').value;
+    await api('/api/advisors/reset', 'POST', { id });
+    closeModal('advisorModal');
+    await loadDashboard(false);
+    showToast(state.lang === 'zh' ? '已还原公版默认提示词' : 'Restored public default prompt');
+  };
+
+  window.openWizardModal = function () {
+    document.getElementById('wizardModal').classList.remove('hidden');
+  };
+
+  window.applySeat0Wizard = async function () {
+    const cushion = document.getElementById('wizCushion').value.trim() || '12+ months emergency cash ring-fenced outside this portfolio';
+    const biases = document.getElementById('wizBiases').value.trim() || 'Chasing rallies after selling early; refusing to settle -40% losers';
+    const focus = document.getElementById('wizFocus').value.trim() || 'Protect weekday deep work; max 20 min/day on market checks';
+    const phrase = document.getElementById('wizPhrase').value.trim() || 'Are you rushing again? Step back — Command handles this.';
+
+    const seat0 = (state.dashboard?.advisors || []).find(a => a.seat_no === 0) || { id: 'seat-00-future-self', seat_no: 0 };
+    const customPrompt = `# Seat #0 · Future Self (Personalized Investment Commander)\n\n## My Core Profile\n- **Financial Cushion**: ${cushion}\n- **Known Behavioral Traps**: ${biases}\n- **Career & Sleep Red Line**: ${focus}\n- **Signature Wake-Up Call**: "${phrase}"\n\n## Decision Protocol\n1. Never average Seats #1–#5 into bland consensus — apply asset-class Dynamic Authority Weights.\n2. Run the 5-point behavioral pre-flight check silently and call out only triggered blind spots.\n3. Output ONLY a 3-part verdict (max 150 words): Verdict (BUY with size / PASS / WAIT), 1–2 sharpest truths, and One Next Action.`;
+
+    await api('/api/advisors', 'POST', { ...seat0, prompt: customPrompt });
+    closeModal('wizardModal');
+    await loadDashboard(false);
+    showToast(state.lang === 'zh' ? '你的专属 0 号总指挥已生成并私有保存' : 'Custom Seat #0 generated & saved privately');
+  };
+
+  window.openTradeModal = function () {
+    const sel = document.getElementById('trCashAcc');
+    sel.innerHTML = `<option value="">${state.lang === 'zh' ? '不联动现金账户' : 'Do not adjust cash account'}</option>` +
+      (state.dashboard?.cashAccounts || []).map(c => `<option value="${esc(c.id)}">${esc(c.platform)} · ${esc(pickLang(c, 'name'))} (${c.currency} ${Number(c.amount).toLocaleString()})</option>`).join('');
+    document.getElementById('tradeModal').classList.remove('hidden');
+  };
+
+  window.submitTrade = async function () {
+    try {
+      await api('/api/trade', 'POST', {
+        action: document.getElementById('trAction').value,
+        symbol: document.getElementById('trSymbol').value.trim(),
+        qty: Number(document.getElementById('trQty').value),
+        price: Number(document.getElementById('trPrice').value),
+        currency: document.getElementById('trCurrency').value,
+        desk: document.getElementById('trDesk').value,
+        cashAccountId: document.getElementById('trCashAcc').value || null,
+        note: document.getElementById('trNote').value.trim()
+      });
+      closeModal('tradeModal');
+      await loadDashboard(false);
+      showToast(state.lang === 'zh' ? '交易已入账并创建防错快照' : 'Trade recorded with atomic backup');
+    } catch (err) { showToast(err.message); }
+  };
+
+  window.openCsvImportModal = function () {
+    document.getElementById('csvImportModal').classList.remove('hidden');
+  };
+
+  window.handleCsvFilePick = function (input) {
+    const file = input.files && input.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => { document.getElementById('csvRawText').value = String(reader.result || ''); };
+    reader.readAsText(file, 'utf-8');
+  };
+
+  window.downloadCsvTemplate = function () {
+    if (isStaticDemo) {
+      const csv = '\uFEFFSymbol,Name,Qty,AvgCost,Price,Currency,Platform,Desk,ExitRule\r\nVOO,Vanguard S&P 500 ETF,50,470,546.2,USD,Interactive Brokers,safety,Core index\r\n0700.HK,Tencent Holdings,200,340,418,HKD,Interactive Brokers,safety,Watch gaming growth\r\n';
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'seat_zero_import_template.csv';
+      a.click();
+      return;
+    }
+    window.location.href = '/api/import/template';
+  };
+
+  window.submitCsvImport = async function () {
+    try {
+      const csv = document.getElementById('csvRawText').value.trim();
+      if (!csv) return showToast(state.lang === 'zh' ? '请先选择或粘贴 CSV 内容' : 'Please pick or paste CSV rows first');
+      const mode = document.getElementById('csvMode').value;
+      const res = await api('/api/import/csv', 'POST', { csv, mode });
+      closeModal('csvImportModal');
+      document.getElementById('csvRawText').value = '';
+      await loadDashboard(false);
+      showToast(state.lang === 'zh' ? `成功导入 ${res.importedCount} 条持仓记录` : `Imported ${res.importedCount} positions`);
+    } catch (err) { showToast(err.message); }
+  };
+
+  window.openPositionRuleModal = function (posId) {
+    const p = (state.dashboard?.positions || []).find(x => x.id === posId);
+    if (!p) return;
+    document.getElementById('prPosId').value = p.id;
+    document.getElementById('prModalTitle').textContent = state.lang === 'zh' ? `编辑退出与复盘规则 · ${p.symbol}` : `Edit Rules · ${p.symbol}`;
+    document.getElementById('prDesk').value = p.desk === 'safety' ? 'safety' : 'growth';
+    document.getElementById('prAlert').value = p.alert_status || 'healthy';
+    document.getElementById('prStopLoss').value = pickLang(p, 'stop_loss') || '';
+    document.getElementById('prTakeProfit').value = p.take_profit || '';
+    document.getElementById('prReviewDue').value = p.review_due || '';
+    document.getElementById('posRuleModal').classList.remove('hidden');
+  };
+
+  window.submitPositionRules = async function () {
+    try {
+      await api('/api/position/rules', 'POST', {
+        id: document.getElementById('prPosId').value,
+        desk: document.getElementById('prDesk').value,
+        alert_status: document.getElementById('prAlert').value,
+        stop_loss: document.getElementById('prStopLoss').value.trim(),
+        take_profit: document.getElementById('prTakeProfit').value.trim(),
+        review_due: document.getElementById('prReviewDue').value || null
+      });
+      closeModal('posRuleModal');
+      await loadDashboard(false);
+      showToast(state.lang === 'zh' ? '持仓纪律规则已更新' : 'Position rules updated');
+    } catch (err) { showToast(err.message); }
+  };
+
+  window.openCashFlowModal = function () {
+    const sel = document.getElementById('cfAcc');
+    sel.innerHTML = (state.dashboard?.cashAccounts || []).map(c => `<option value="${esc(c.id)}">${esc(c.platform)} · ${esc(pickLang(c, 'name'))} (${c.currency})</option>`).join('');
+    document.getElementById('cashFlowModal').classList.remove('hidden');
+  };
+
+  window.submitCashFlow = async function () {
+    try {
+      await api('/api/cashflow', 'POST', {
+        type: document.getElementById('cfType').value,
+        amount: Number(document.getElementById('cfAmount').value),
+        cashAccountId: document.getElementById('cfAcc').value,
+        note: document.getElementById('cfNote').value.trim()
+      });
+      closeModal('cashFlowModal');
+      await loadDashboard(false);
+      showToast(state.lang === 'zh' ? '出入金已记录并锁定入账汇率' : 'Cash flow recorded with locked FX');
+    } catch (err) { showToast(err.message); }
+  };
+
+  window.openKnowHowModal = function (editId = '') {
+    const item = editId ? (state.dashboard?.knowHow || []).find(x => x.id === editId) : null;
+    document.getElementById('khEditId').value = item ? item.id : '';
+    document.getElementById('khCat').value = item ? item.category : 'Behavior & Sizing';
+    document.getElementById('khStage').value = item ? item.stage : 'seed';
+    document.getElementById('khTitle').value = item ? pickLang(item, 'title') : '';
+    document.getElementById('khDetail').value = item ? pickLang(item, 'detail') : '';
+    document.getElementById('khExamples').value = item ? pickLang(item, 'examples') : '';
+    document.getElementById('khModal').classList.remove('hidden');
+  };
+
+  window.submitKnowHow = async function () {
+    const title = document.getElementById('khTitle').value.trim();
+    if (!title) return showToast('Title required');
+    await api('/api/knowhow', 'POST', {
+      id: document.getElementById('khEditId').value || undefined,
+      category: document.getElementById('khCat').value.trim(),
+      stage: document.getElementById('khStage').value,
+      title,
+      detail: document.getElementById('khDetail').value.trim(),
+      examples: document.getElementById('khExamples').value.trim()
+    });
+    closeModal('khModal');
+    await loadDashboard(false);
+    showToast(state.lang === 'zh' ? '心法已保存' : 'Principle saved');
+  };
+
+  window.deleteKnowHow = async function (id) {
+    const ok = window.confirm(state.lang === 'zh' ? '确定删除这条个人心法吗？' : 'Delete this Know-How principle?');
+    if (!ok) return;
+    await api('/api/knowhow/delete', 'POST', { id });
+    await loadDashboard(false);
+  };
+
+  window.copyMcpSnippet = function () {
+    const txt = document.getElementById('mcpCodeBox').textContent;
+    if (navigator.clipboard) navigator.clipboard.writeText(txt);
+    showToast(state.lang === 'zh' ? 'MCP 配置已复制到剪贴板' : 'MCP config copied');
+  };
+
+  window.exportLedger = function () {
+    if (isStaticDemo) {
+      const rows = [['Symbol', 'Qty', 'AvgCost', 'Price', 'ValueUSD', 'PnLUSD']]
+        .concat((state.dashboard?.positions || []).map(p => [p.symbol, p.qty, p.avg_cost, p.currentPrice, p.currentValUsd, p.pnlUsd]));
+      const blob = new Blob(['\uFEFF' + rows.map(r => r.join(',')).join('\r\n')], { type: 'text/csv;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'seat_zero_demo_ledger.csv';
+      a.click();
+      return showToast(state.lang === 'zh' ? '已导出演示版 CSV 账本' : 'Exported demo CSV ledger');
+    }
+    window.location.href = '/api/export';
+  };
+
+  async function loadDashboard(force = false) {
+    state.dashboard = await api(`/api/dashboard${force ? '?force=1' : ''}`);
+    renderAll();
+  }
+
+  document.querySelectorAll('#mainNav .nav-item').forEach(btn => {
+    btn.addEventListener('click', () => goPage(btn.dataset.page));
+  });
+  document.querySelectorAll('#langSwitch .seg-btn').forEach(btn => {
+    btn.addEventListener('click', () => { state.lang = btn.dataset.lang; renderAll(); });
+  });
+  document.querySelectorAll('#curSwitch .seg-btn').forEach(btn => {
+    btn.addEventListener('click', () => { state.cur = btn.dataset.cur; renderAll(); });
+  });
+  document.querySelectorAll('#posFilter .seg-btn').forEach(btn => {
+    btn.addEventListener('click', () => { state.posFilter = btn.dataset.filter; renderPositions(state.dashboard); });
+  });
+  document.getElementById('btnOpenTrade').addEventListener('click', () => openTradeModal());
+  document.getElementById('btnOpenDebate').addEventListener('click', () => openDebateModal());
+  document.getElementById('btnRefresh').addEventListener('click', async () => {
+    await loadDashboard(true);
+    showToast(state.lang === 'zh' ? '行情已刷新' : 'Quotes refreshed');
+  });
+
+  initStaticStore();
+  const qs = new URLSearchParams(location.search);
+  const initPage = qs.get('page');
+  const initOpen = qs.get('open');
+  loadDashboard(false).then(() => {
+    if (initPage && I18N.en.page_titles[initPage]) goPage(initPage);
+    if (initOpen === 'review' && state.dashboard?.committeeSessions?.[0]) {
+      openReviewModal(state.dashboard.committeeSessions[0].id);
+    } else if (initOpen === 'debate') {
+      openDebateModal();
+    } else if (initOpen === 'advisor' && state.dashboard?.advisors?.[1]) {
+      openAdvisorModal(state.dashboard.advisors[1].id);
+    } else if (initOpen === 'csv') {
+      openCsvImportModal();
+    }
+  }).catch(err => showToast(err.message));
+})();
+
+</script>
+</body>
+</html>

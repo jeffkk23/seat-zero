@@ -1,0 +1,36 @@
+{
+  "name": "seat-zero",
+  "version": "1.1.0",
+  "description": "Seat Zero: Local-first AI Investment Committee, Behavioral Guardrail MCP Server & Market-Graded Decision Cockpit. Zero required dependencies.",
+  "main": "server.js",
+  "bin": {
+    "seat-zero": "./server.js",
+    "seat-zero-mcp": "./mcp-server.js"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "demo": "node server.js --demo",
+    "mcp": "node mcp-server.js",
+    "build:docs": "node scripts/build_docs_demo.js",
+    "test": "node tests/test_core.js"
+  },
+  "keywords": [
+    "investing",
+    "portfolio",
+    "ai-agents",
+    "investment-committee",
+    "mcp",
+    "decision-journal",
+    "local-first",
+    "personal-finance",
+    "claude-code",
+    "behavioral-finance"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "optionalDependencies": {
+    "xlsx": "^0.18.5"
+  }
+}

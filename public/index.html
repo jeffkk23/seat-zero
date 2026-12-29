@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Seat Zero · Personal AI Investment Committee</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Demo Preset Switcher Banner (shown in Demo / Static Preview mode) -->
+  <div class="demo-banner hidden" id="demoBanner">
+    <div class="demo-banner-left">
+      <span class="demo-pill" id="demoPillText">INTERACTIVE DEMO</span>
+      <span id="demoBannerDesc">Zero-install preview with simulated portfolios. Switch personas to see Seat #0 in action:</span>
+    </div>
+    <div class="preset-tabs" id="presetTabs"></div>
+  </div>
+
+  <div class="layout">
+    <!-- Left Swiss Private-Bank Sidebar -->
+    <aside class="sidebar">
+      <div class="sb-brand">
+        <img src="favicon.svg" alt="Seat Zero" class="sb-logo" />
+        <div>
+          <div class="sb-wordmark">Seat Zero</div>
+          <div class="sb-sub">DECISION GOVERNANCE OS</div>
+        </div>
+      </div>
+
+      <nav class="sb-nav" id="mainNav">
+        <div class="nav-group-lbl" data-i18n="nav_group_portfolio">Portfolio &amp; Capital</div>
+        <button class="nav-item active" data-page="overview">
+          <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+          <span data-i18n="nav_overview">Overview</span>
+        </button>
+        <button class="nav-item" data-page="positions">
+          <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 17l6-6 4 4 8-8"/><path d="M17 7h4v4"/></svg>
+          <span data-i18n="nav_positions">Positions</span>
+          <span class="nav-badge" id="navCntPos">0</span>
+        </button>
+        <button class="nav-item" data-page="ammo">
+          <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+          <span data-i18n="nav_ammo">Cash &amp; Flows</span>
+          <span class="nav-badge" id="navCntAmmo">0</span>
+        </button>
+
+        <div class="nav-group-lbl" data-i18n="nav_group_committee">Committee &amp; Audit</div>
+        <button class="nav-item" data-page="debates">
+          <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8"/><path d="M8 13h5"/></svg>
+          <span data-i18n="nav_debates">Decisions &amp; Grading</span>
+          <span class="nav-badge" id="navCntDebates">0</span>
+        </button>
+        <button class="nav-item" data-page="advisors">
+          <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="3"/><path d="M5 20a7 7 0 0 1 14 0"/><circle cx="19" cy="9" r="2"/><circle cx="5" cy="9" r="2"/></svg>
+          <span data-i18n="nav_advisors">Advisor Cockpit</span>
+          <span class="nav-badge" id="navCntSeats">1+5</span>
+        </button>
+        <button class="nav-item" data-page="knowhow">
+          <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/><path d="M9 21h6"/></svg>
+          <span data-i18n="nav_knowhow">Know-How</span>
+          <span class="nav-badge" id="navCntKH">0</span>
+        </button>
+        <button class="nav-item" data-page="ledger">
+          <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8"/><path d="M8 17h5"/></svg>
+          <span data-i18n="nav_ledger">Ledger &amp; MCP</span>
+        </button>
+      </nav>
+
+      <div class="sb-footer">
+        <div class="live-status" id="quoteStatusPill">
+          <span class="status-dot"></span>
+          <span id="quoteStatusText">Ready</span>
+        </div>
+        <div class="fx-grid tabular">
+          <div class="fx-chip"><span class="fx-k">USD/CNY</span><strong class="fx-v" id="fxUsdVal">7.18</strong></div>
+          <div class="fx-chip"><span class="fx-k">USD/HKD</span><strong class="fx-v" id="fxHkdVal">7.78</strong></div>
+        </div>
+        <button class="sb-refresh-btn" id="btnRefresh" data-i18n="btn_refresh">Refresh Live Quotes</button>
+      </div>
+    </aside>
+
+    <!-- Main Stage -->
+    <main class="stage">
+      <header class="page-header">
+        <div>
+          <h1 id="pageTitle">Overview</h1>
+          <p id="pageDesc">Portfolio net worth, dry powder tiers, behavioral guardrails, and committee accuracy.</p>
+        </div>
+        <div class="header-actions">
+          <div class="seg-switch" id="langSwitch">
+            <button class="seg-btn active" data-lang="en">EN</button>
+            <button class="seg-btn" data-lang="zh">中文</button>
+          </div>
+          <div class="seg-switch" id="curSwitch">
+            <button class="seg-btn active" data-cur="USD">$ USD</button>
+            <button class="seg-btn" data-cur="CNY">¥ CNY</button>
+          </div>
+          <button class="btn btn-secondary" id="btnOpenTrade" data-i18n="btn_trade">+ Trade</button>
+          <button class="btn btn-primary" id="btnOpenDebate" data-i18n="btn_convene">+ Convene Committee</button>
+        </div>
+      </header>
+
+      <!-- PAGE 1: OVERVIEW -->
+      <section id="page-overview" class="page-section">
+        <div class="overview-grid">
+          <article class="card">
+            <div class="nw-top">
+              <div>
+                <div class="eyebrow" data-i18n="ov_total_lbl">Total Liquid Assets</div>
+                <div class="big-number tabular" id="ovTotalAll">--</div>
+                <div class="nw-sub tabular">
+                  <span id="ovInvestable">--</span>
+                  <span>·</span>
+                  <span id="ovDeltaPrev">--</span>
+                </div>
+              </div>
+              <div class="pnl-box">
+                <div class="eyebrow" data-i18n="ov_gain_lbl">Cash-Flow-Adjusted Gain</div>
+                <div class="pnl-val tabular" id="ovRealGain">--</div>
+                <div class="pnl-sub" id="ovRedPill" onclick="goPage('positions','red')">--</div>
+              </div>
+            </div>
+
+            <div class="meter-block">
+              <div class="meter-head">
+                <span><span data-i18n="ov_risk_ratio">Invested Risk Ratio</span> <strong class="tabular" id="ovRiskPct">--%</strong></span>
+                <span class="tabular" id="ovUnrealizedMini">--</span>
+              </div>
+              <div class="stack-bar" id="ovCapitalStack"></div>
+              <div class="stack-legend" id="ovCapitalLegend"></div>
+            </div>
+
+            <div class="kpi-strip-3">
+              <div class="kpi-mini">
+                <div class="kpi-mini-lbl" data-i18n="ov_instant_ammo">Instant Brokerage Ammo</div>
+                <div class="kpi-mini-val tabular" id="ovInstantAmmo">--</div>
+                <div class="kpi-mini-sub" data-i18n="ov_instant_sub">Ready to deploy</div>
+              </div>
+              <div class="kpi-mini">
+                <div class="kpi-mini-lbl" data-i18n="ov_bank_ammo">Bank &amp; T-Bill Reserve</div>
+                <div class="kpi-mini-val tabular" id="ovBankAmmo">--</div>
+                <div class="kpi-mini-sub" data-i18n="ov_bank_sub">Secondary liquidity</div>
+              </div>
+              <div class="kpi-mini">
+                <div class="kpi-mini-lbl" data-i18n="ov_living">Living Reserve</div>
+                <div class="kpi-mini-val tabular" id="ovLiving">--</div>
+                <div class="kpi-mini-sub" data-i18n="ov_living_sub">Ring-fenced safety net</div>
+              </div>
+            </div>
+          </article>
+
+          <article class="card" style="display:flex;flex-direction:column;justify-content:space-between;gap:14px;">
+            <div>
+              <div class="card-head" style="margin-bottom:10px;">
+                <span class="card-title" data-i18n="ov_ic_title">Seat #0 Accountability</span>
+                <button class="btn btn-secondary btn-sm" onclick="goPage('debates')" data-i18n="btn_view_all">View All →</button>
+              </div>
+              <div class="kpi-strip-3" style="grid-template-columns:1fr 1fr;margin-top:0;">
+                <div class="kpi-mini">
+                  <div class="kpi-mini-lbl" data-i18n="stat_winrate">Graded Win Rate</div>
+                  <div class="kpi-mini-val tabular pos-val" id="ovWinRate">--</div>
+                  <div class="kpi-mini-sub" id="ovGradedSub">--</div>
+                </div>
+                <div class="kpi-mini">
+                  <div class="kpi-mini-lbl" data-i18n="stat_best_seat">Top Advisor</div>
+                  <div class="kpi-mini-val" id="ovTopSeat" style="font-size:13px;line-height:1.3;">--</div>
+                  <div class="kpi-mini-sub" id="ovTopSeatSub">--</div>
+                </div>
+              </div>
+              <div id="ovLatestVerdict" style="margin-top:12px;"></div>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="btn btn-primary" style="flex:1;justify-content:center;" onclick="openDebateModal()" data-i18n="btn_convene_now">+ Run Committee Debate</button>
+              <button class="btn btn-secondary" onclick="goPage('advisors')" data-i18n="btn_edit_prompts">Customize Prompts</button>
+            </div>
+          </article>
+        </div>
+
+        <article class="card" style="margin-top:18px;">
+          <div class="card-head">
+            <span class="card-title" data-i18n="ov_top_pos">Top Active Positions</span>
+            <button class="btn btn-secondary btn-sm" onclick="goPage('positions')" data-i18n="btn_all_pos">Manage All Positions →</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th data-i18n="th_symbol">Symbol</th>
+                  <th data-i18n="th_desk">Desk</th>
+                  <th class="r" data-i18n="th_price">Price</th>
+                  <th class="r" data-i18n="th_value">Market Value</th>
+                  <th class="r" data-i18n="th_weight">Weight</th>
+                  <th class="r" data-i18n="th_pnl">Unrealized PnL</th>
+                  <th data-i18n="th_rule">Exit / Review Rule</th>
+                </tr>
+              </thead>
+              <tbody id="ovPosBody"></tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+
+      <!-- PAGE 2: DECISIONS & GRADING -->
+      <section id="page-debates" class="page-section hidden">
+        <div class="stats-4">
+          <div class="stat-card">
+            <div class="eyebrow" data-i18n="stat_total_debates">Total Sessions</div>
+            <div class="stat-num tabular" id="stTotalDebates">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="eyebrow" data-i18n="stat_winrate">Graded Win Rate</div>
+            <div class="stat-num tabular pos-val" id="stWinRate">--</div>
+          </div>
+          <div class="stat-card">
+            <div class="eyebrow" data-i18n="stat_pending">Pending Review</div>
+            <div class="stat-num tabular" id="stPending">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="eyebrow" data-i18n="stat_best_seat">Most Accurate Seat</div>
+            <div class="stat-num" id="stBestSeat" style="font-size:15px;margin-top:8px;">--</div>
+          </div>
+        </div>
+
+        <div class="card-head" style="margin-bottom:12px;">
+          <div>
+            <span class="card-title" data-i18n="debates_list_title">Committee Decision Audit Trail</span>
+            <span class="field-hint" style="margin-left:8px;" data-i18n="debates_list_hint">Click any row to inspect Seat #0 verdict, opposing advisors, and grade real-world outcome.</span>
+          </div>
+          <button class="btn btn-primary btn-sm" onclick="openDebateModal()" data-i18n="btn_convene">+ Convene Committee</button>
+        </div>
+        <div class="debate-list" id="debateList"></div>
+      </section>
+
+      <!-- PAGE 3: ADVISOR COCKPIT (CUSTOMIZABLE PROMPTS + SEAT #0 WIZARD) -->
+      <section id="page-advisors" class="page-section hidden">
+        <div class="seat0-hero" id="seat0Hero"></div>
+        <div class="card" style="margin-bottom:16px;">
+          <div class="card-head" style="margin-bottom:10px;">
+            <span class="card-title" data-i18n="matrix_title">Dynamic Authority Weighting Matrix (Never Average Conflicting Styles)</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th data-i18n="mx_species">Asset Species / Scenario</th>
+                  <th class="r">#1 Value</th>
+                  <th class="r">#2 Macro</th>
+                  <th class="r">#3 Momentum</th>
+                  <th class="r">#4 Odds</th>
+                  <th class="r">#5 Growth</th>
+                  <th data-i18n="mx_veto">Zero-Veto Guardrail</th>
+                </tr>
+              </thead>
+              <tbody id="matrixBody"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="advisors-grid" id="advisorsGrid"></div>
+      </section>
+
+      <!-- PAGE 4: POSITIONS -->
+      <section id="page-positions" class="page-section hidden">
+        <div class="card">
+          <div class="card-head">
+            <div class="seg-switch" id="posFilter">
+              <button class="seg-btn active" data-filter="all" data-i18n="flt_all">All</button>
+              <button class="seg-btn" data-filter="safety" data-i18n="flt_safety">Safety Core</button>
+              <button class="seg-btn" data-filter="growth" data-i18n="flt_growth">Growth / Tactical</button>
+              <button class="seg-btn" data-filter="red" data-i18n="flt_red">Deep Drawdown</button>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="btn btn-secondary btn-sm" onclick="openCsvImportModal()" data-i18n="btn_import_csv">Import CSV</button>
+              <button class="btn btn-primary btn-sm" onclick="openTradeModal()" data-i18n="btn_trade">+ Record Trade</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th data-i18n="th_symbol">Symbol</th>
+                  <th data-i18n="th_platform">Platform</th>
+                  <th data-i18n="th_desk">Desk</th>
+                  <th class="r" data-i18n="th_qty">Qty</th>
+                  <th class="r" data-i18n="th_avg">Avg Cost</th>
+                  <th class="r" data-i18n="th_price">Price</th>
+                  <th class="r" data-i18n="th_value">Value</th>
+                  <th class="r" data-i18n="th_pnl">PnL</th>
+                  <th data-i18n="th_actions">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="allPosBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAGE 5: CASH & FLOWS -->
+      <section id="page-ammo" class="page-section hidden">
+        <div class="overview-grid">
+          <article class="card">
+            <div class="card-head">
+              <span class="card-title" data-i18n="ammo_accounts">Cash &amp; Dry Powder Accounts</span>
+              <button class="btn btn-primary btn-sm" onclick="openCashFlowModal()" data-i18n="btn_cashflow">+ Deposit / Withdraw</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th data-i18n="th_platform">Platform</th>
+                    <th data-i18n="th_account">Account</th>
+                    <th data-i18n="th_tier">Liquidity Tier</th>
+                    <th class="r" data-i18n="th_balance">Balance</th>
+                    <th class="r" data-i18n="th_converted">Converted</th>
+                  </tr>
+                </thead>
+                <tbody id="cashBody"></tbody>
+              </table>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-head">
+              <span class="card-title" data-i18n="cf_title">External Cash Flows (TWR Separation)</span>
+            </div>
+            <p class="field-hint" style="margin-bottom:12px;" data-i18n="cf_desc">Deposits and withdrawals are tracked separately so adding salary savings never fakes an investment gain.</p>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th data-i18n="th_date">Date</th>
+                    <th data-i18n="th_type">Type</th>
+                    <th class="r" data-i18n="th_amount">Amount</th>
+                    <th data-i18n="th_note">Note</th>
+                  </tr>
+                </thead>
+                <tbody id="cfBody"></tbody>
+              </table>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- PAGE 6: PERSONAL KNOW-HOW -->
+      <section id="page-knowhow" class="page-section hidden">
+        <div class="card-head">
+          <div>
+            <span class="card-title" data-i18n="kh_title">Personal Know-How Compounding Library</span>
+            <p class="field-hint" data-i18n="kh_desc">Promote raw observations from Seed → Validated → Core Muscle Memory through real market battles.</p>
+          </div>
+          <button class="btn btn-primary btn-sm" onclick="openKnowHowModal()" data-i18n="btn_add_kh">+ Add Principle</button>
+        </div>
+        <div class="kh-grid" id="khGrid"></div>
+      </section>
+
+      <!-- PAGE 7: LEDGER & MCP -->
+      <section id="page-ledger" class="page-section hidden">
+        <div class="overview-grid">
+          <article class="card">
+            <div class="card-head">
+              <span class="card-title" data-i18n="mcp_title">$0 Extra API Cost · Connect Claude Code / Cursor / Codex</span>
+              <button class="btn btn-secondary btn-sm" onclick="copyMcpSnippet()" data-i18n="btn_copy">Copy Config</button>
+            </div>
+            <p class="field-hint" style="margin-bottom:10px;" data-i18n="mcp_desc">Point SEAT_ZERO_DATA_DIR to your private folder (never committed to Git). Your coding agent reads live holdings &amp; private prompts via stdio MCP and writes verdicts right back here.</p>
+            <div class="code-box" id="mcpCodeBox">{
+  "mcpServers": {
+    "seat-zero": {
+      "command": "node",
+      "args": ["/path/to/seat-zero/mcp-server.js"],
+      "env": {
+        "SEAT_ZERO_DATA_DIR": "/path/to/your-private-seat-zero-data"
+      }
+    }
+  }
+}</div>
+          </article>
+
+          <article class="card">
+            <div class="card-head">
+              <span class="card-title" data-i18n="export_title">Atomic Backups &amp; Export</span>
+              <button class="btn btn-primary btn-sm" onclick="exportLedger()" data-i18n="btn_export">Export Ledger (CSV / XLSX)</button>
+            </div>
+            <p class="field-hint" id="ledgerRuntimeInfo" style="margin-bottom:10px;"></p>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th data-i18n="th_backup">Snapshot File</th>
+                    <th class="r" data-i18n="th_size">Size</th>
+                  </tr>
+                </thead>
+                <tbody id="backupBody"></tbody>
+              </table>
+            </div>
+          </article>
+        </div>
+
+        <article class="card" style="margin-top:18px;">
+          <div class="card-head">
+            <span class="card-title" data-i18n="tx_title">Append-Only Trade Ledger</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th data-i18n="th_date">Time</th>
+                  <th data-i18n="th_action">Action</th>
+                  <th data-i18n="th_symbol">Symbol</th>
+                  <th class="r" data-i18n="th_qty">Qty</th>
+                  <th class="r" data-i18n="th_price">Price</th>
+                  <th class="r" data-i18n="th_realized">Realized PnL</th>
+                  <th data-i18n="th_note">Process / Note</th>
+                </tr>
+              </thead>
+              <tbody id="txBody"></tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+
+      <div class="disclaimer-bar" data-i18n="disclaimer">
+        Seat Zero is an open-source personal decision-governance framework (MIT). Not financial advice. Never connects to automated brokerage order execution — humans always own the final trade.
+      </div>
+    </main>
+  </div>
+
+  <!-- MODAL 1: CONVENE INVESTMENT COMMITTEE -->
+  <div class="modal-backdrop hidden" id="debateModal">
+    <div class="modal-box modal-wide">
+      <div class="modal-head">
+        <h3 data-i18n="md_debate_title">Convene Seat Zero Investment Committee</h3>
+        <button class="modal-close" onclick="closeModal('debateModal')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="fg-2">
+          <div class="field">
+            <label data-i18n="lbl_symbol">Ticker Symbol</label>
+            <input id="dbSymbol" placeholder="e.g. NVDA, MSFT, BTC" value="NVDA" />
+          </div>
+          <div class="field">
+            <label data-i18n="lbl_species">Asset Species (Sets Dynamic Weights)</label>
+            <select id="dbDeskType">
+              <option value="growth">High-Growth Tech / AI (Seat #1 0% Veto)</option>
+              <option value="safety">Safety / Core Anchor (Seat #3 0% Veto)</option>
+              <option value="momentum">Momentum Swing / Catalyst (Seats #1 &amp; #5 0% Veto)</option>
+              <option value="bagholder">Deep Drawdown Settlement (Empty-Hand Test)</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label data-i18n="lbl_topic">Decision Question</label>
+          <input id="dbTopic" placeholder="e.g. Sold early at $134, should I buy $20k back after rally?" />
+        </div>
+        <div class="field">
+          <label data-i18n="lbl_emotion">Honest Context &amp; Emotional Trigger (for Seat #0 Pre-Flight Check)</label>
+          <textarea id="dbBackground" placeholder="e.g. Feeling FOMO watching it bounce +7% above my exit price..."></textarea>
+        </div>
+
+        <details style="border:1px solid var(--border);border-radius:10px;padding:10px 14px;background:var(--surface-subtle);">
+          <summary style="cursor:pointer;font-weight:700;font-size:12.5px;" data-i18n="lbl_llm_opt">Optional: Connect Live OpenAI-Compatible Endpoint (Ollama / LM Studio / OpenAI / DeepSeek)</summary>
+          <div class="fg-2" style="margin-top:10px;">
+            <div class="field">
+              <label>Base URL (leave blank for instant built-in simulation)</label>
+              <input id="dbLlmUrl" placeholder="http://127.0.0.1:11434/v1 or https://api.openai.com/v1" />
+            </div>
+            <div class="field">
+              <label>Model Name</label>
+              <input id="dbLlmModel" placeholder="e.g. qwen2.5:32b, gpt-4o-mini" />
+            </div>
+          </div>
+          <div class="field" style="margin-top:8px;">
+            <label>API Key (optional for local Ollama / LM Studio; kept only in browser memory)</label>
+            <input id="dbLlmKey" type="password" placeholder="sk-..." />
+          </div>
+          <div style="display:flex;gap:16px;flex-wrap:wrap;margin-top:10px;">
+            <label class="inline-check">
+              <input type="checkbox" id="dbIsolatedMode" checked />
+              <span data-i18n="lbl_isolated_mode">True 2-Stage Isolated Debate (5 blind seats -> Seat #0 synthesis)</span>
+            </label>
+            <label class="inline-check">
+              <input type="checkbox" id="dbIncludeSec" />
+              <span data-i18n="lbl_include_sec">Attach SEC EDGAR XBRL Real FCF (US stocks)</span>
+            </label>
+          </div>
+        </details>
+
+        <div id="dbPreviewBox" class="hidden"></div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-secondary" onclick="closeModal('debateModal')" data-i18n="btn_cancel">Cancel</button>
+        <button class="btn btn-primary" id="btnRunDebate" onclick="submitDebateRun()" data-i18n="btn_run_save">Run Debate &amp; Log Decision</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: GRADE / REVIEW HISTORICAL DECISION (FIXED CSS!) -->
+  <div class="modal-backdrop hidden" id="reviewModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 data-i18n="md_review_title">Grade Historical Decision (Market Accountability)</h3>
+        <button class="modal-close" onclick="closeModal('reviewModal')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="revSessionId" />
+        <div id="revSessionSummary" style="background:var(--surface-subtle);border:1px solid var(--border);border-radius:9px;padding:10px 12px;font-size:12.5px;"></div>
+        <div class="fg-2">
+          <div class="field">
+            <label data-i18n="lbl_outcome">Grading Result</label>
+            <select id="revStatus">
+              <option value="right">Right · Process &amp; Call Validated</option>
+              <option value="wrong">Wrong · Market Proved Us Wrong</option>
+              <option value="neutral">Neutral / Mixed</option>
+              <option value="pending">Pending Review</option>
+            </select>
+          </div>
+          <div class="field">
+            <label data-i18n="lbl_price_after">Price / Move After Window</label>
+            <input id="revPriceAfter" placeholder="e.g. $126.40 (-11.3%)" />
+          </div>
+        </div>
+        <div class="field">
+          <label data-i18n="lbl_best_seats">Which Advisors Were Most Accurate?</label>
+          <div class="check-grid" id="revSeatChecks"></div>
+        </div>
+        <div class="field">
+          <label data-i18n="lbl_lesson">Post-Mortem Lesson</label>
+          <textarea id="revNote" placeholder="What did real market action teach us about our process and dynamic weights?"></textarea>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-secondary" onclick="closeModal('reviewModal')" data-i18n="btn_cancel">Cancel</button>
+        <button class="btn btn-primary" onclick="submitReview()" data-i18n="btn_save_grade">Save Grade</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: EDIT ADVISOR PROMPT (PRIVATE OVERLAY) -->
+  <div class="modal-backdrop hidden" id="advisorModal">
+    <div class="modal-box modal-wide">
+      <div class="modal-head">
+        <h3 id="advModalTitle">Customize Advisor Prompt</h3>
+        <button class="modal-close" onclick="closeModal('advisorModal')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="advId" />
+        <input type="hidden" id="advSeatNo" />
+        <div class="fg-2">
+          <div class="field">
+            <label>Name (中文)</label>
+            <input id="advNameZh" />
+          </div>
+          <div class="field">
+            <label>Name (English)</label>
+            <input id="advNameEn" />
+          </div>
+        </div>
+        <div class="fg-2">
+          <div class="field">
+            <label>Style Tag (中文)</label>
+            <input id="advStyleZh" />
+          </div>
+          <div class="field">
+            <label>Style Tag (English)</label>
+            <input id="advStyleEn" />
+          </div>
+        </div>
+        <div class="field">
+          <label data-i18n="lbl_prompt_md">System Prompt (Markdown — saved locally in private custom overlay, never touches Git defaults)</label>
+          <textarea id="advPrompt" class="mono"></textarea>
+        </div>
+      </div>
+      <div class="modal-foot" style="justify-content:space-between;">
+        <button class="btn btn-danger" id="btnResetAdv" onclick="resetCurrentAdvisor()" data-i18n="btn_reset_default">Reset to Public Default</button>
+        <div style="display:flex;gap:8px;">
+          <button class="btn btn-secondary" onclick="closeModal('advisorModal')" data-i18n="btn_cancel">Cancel</button>
+          <button class="btn btn-primary" onclick="saveAdvisorModal()" data-i18n="btn_save_prompt">Save Private Prompt</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 4: SEAT #0 FUTURE SELF WIZARD -->
+  <div class="modal-backdrop hidden" id="wizardModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 data-i18n="md_wiz_title">Customize Your Seat #0 (Future Self Generator)</h3>
+        <button class="modal-close" onclick="closeModal('wizardModal')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p class="field-hint" data-i18n="md_wiz_hint">Answer 4 honest questions about yourself. Seat Zero generates a tailored Seat #0 Commander prompt stored strictly on your local machine.</p>
+        <div class="field">
+          <label data-i18n="wiz_q1">1. Your Financial Cushion &amp; Role of This Portfolio</label>
+          <input id="wizCushion" placeholder="e.g. 12 months emergency cash outside; this portfolio is for 10-year compounding" />
+        </div>
+        <div class="field">
+          <label data-i18n="wiz_q2">2. Your Top 2 Behavioral Weaknesses in Investing</label>
+          <input id="wizBiases" placeholder="e.g. Chasing rallies after selling early; holding -50% losers hoping for breakeven" />
+        </div>
+        <div class="field">
+          <label data-i18n="wiz_q3">3. Career / Life Focus Boundary (Sleep Test)</label>
+          <input id="wizFocus" placeholder="e.g. Max 15 min/day on markets; cut any position that ruins weekday focus" />
+        </div>
+        <div class="field">
+          <label data-i18n="wiz_q4">4. Your Wake-Up Catchphrase (What Future You Says When You Get Emotional)</label>
+          <input id="wizPhrase" placeholder="e.g. Are you rushing again? Step back — Command handles this." />
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-secondary" onclick="closeModal('wizardModal')" data-i18n="btn_cancel">Cancel</button>
+        <button class="btn btn-primary" onclick="applySeat0Wizard()" data-i18n="btn_gen_seat0">Generate &amp; Save Seat #0</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 5: RECORD TRADE -->
+  <div class="modal-backdrop hidden" id="tradeModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 data-i18n="md_trade_title">Record Trade / Clean Settlement</h3>
+        <button class="modal-close" onclick="closeModal('tradeModal')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="fg-2">
+          <div class="field">
+            <label data-i18n="th_action">Action</label>
+            <select id="trAction">
+              <option value="buy">Buy / Add</option>
+              <option value="sell">Sell / Trim (Proportional PnL)</option>
+              <option value="settle">Full Settlement (Close 100%)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label data-i18n="lbl_symbol">Symbol</label>
+            <input id="trSymbol" placeholder="e.g. NVDA, BTC, VOO" />
+          </div>
+        </div>
+        <div class="fg-2">
+          <div class="field">
+            <label data-i18n="th_qty">Quantity</label>
+            <input id="trQty" type="number" step="any" placeholder="10" />
+          </div>
+          <div class="field">
+            <label data-i18n="th_price">Execution Price</label>
+            <input id="trPrice" type="number" step="any" placeholder="135.00" />
+          </div>
+        </div>
+        <div class="fg-2">
+          <div class="field">
+            <label>Currency</label>
+            <select id="trCurrency">
+              <option value="USD">USD</option>
+              <option value="CNY">CNY</option>
+              <option value="HKD">HKD</option>
+              <option value="EUR">EUR</option>
+            </select>
+          </div>
+          <div class="field">
+            <label data-i18n="th_desk">Desk</label>
+            <select id="trDesk">
+              <option value="growth">Growth / Tactical</option>
+              <option value="safety">Safety / Core</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label data-i18n="lbl_cash_acc">Linked Cash Account (optional)</label>
+          <select id="trCashAcc"></select>
+        </div>
+        <div class="field">
+          <label data-i18n="th_note">Thesis / Reflection</label>
+          <textarea id="trNote" placeholder="Why this entry/exit? What is the invalidation rule?"></textarea>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-secondary" onclick="closeModal('tradeModal')" data-i18n="btn_cancel">Cancel</button>
+        <button class="btn btn-primary" onclick="submitTrade()" data-i18n="btn_save_trade">Save Trade</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 6: RECORD CASH FLOW (DEPOSIT / WITHDRAW) -->
+  <div class="modal-backdrop hidden" id="cashFlowModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 data-i18n="md_cf_title">Record External Cash Flow</h3>
+        <button class="modal-close" onclick="closeModal('cashFlowModal')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="fg-2">
+          <div class="field">
+            <label data-i18n="th_type">Type</label>
+            <select id="cfType">
+              <option value="deposit">Deposit (Add Principal)</option>
+              <option value="withdraw">Withdraw (Remove Principal)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label data-i18n="th_amount">Amount</label>
+            <input id="cfAmount" type="number" step="any" placeholder="5000" />
+          </div>
+        </div>
+        <div class="field">
+          <label data-i18n="th_account">Target Cash Account</label>
+          <select id="cfAcc"></select>
+        </div>
+        <div class="field">
+          <label data-i18n="th_note">Note</label>
+          <input id="cfNote" placeholder="e.g. Monthly savings transfer" />
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-secondary" onclick="closeModal('cashFlowModal')" data-i18n="btn_cancel">Cancel</button>
+        <button class="btn btn-primary" onclick="submitCashFlow()" data-i18n="btn_save">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 7: ADD / EDIT KNOW-HOW -->
+  <div class="modal-backdrop hidden" id="khModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="khModalTitle" data-i18n="md_kh_title">Add Personal Know-How Principle</h3>
+        <button class="modal-close" onclick="closeModal('khModal')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="khEditId" />
+        <div class="fg-2">
+          <div class="field">
+            <label>Category</label>
+            <input id="khCat" value="Behavior & Sizing" />
+          </div>
+          <div class="field">
+            <label>Stage</label>
+            <select id="khStage">
+              <option value="seed">Seed (Hypothesis)</option>
+              <option value="validated">Validated (Proven in Market)</option>
+              <option value="core">Core Muscle Memory</option>
+              <option value="revised">Revised / Retired</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label>Plain-English Principle</label>
+          <input id="khTitle" placeholder="e.g. Cut any position that interrupts sleep" />
+        </div>
+        <div class="field">
+          <label>Why It Works / Battle Evidence</label>
+          <textarea id="khDetail" placeholder="Concrete context and past trade proof..."></textarea>
+        </div>
+        <div class="field">
+          <label>Battle Example (optional)</label>
+          <input id="khExamples" placeholder="e.g. 2026-12 NVDA trim" />
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-secondary" onclick="closeModal('khModal')" data-i18n="btn_cancel">Cancel</button>
+        <button class="btn btn-primary" onclick="submitKnowHow()" data-i18n="btn_save">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 8: CSV PORTFOLIO IMPORTER -->
+  <div class="modal-backdrop hidden" id="csvImportModal">
+    <div class="modal-box modal-wide">
+      <div class="modal-head">
+        <h3 data-i18n="md_csv_title">Import Positions via CSV (IBKR / Schwab / Generic)</h3>
+        <button class="modal-close" onclick="closeModal('csvImportModal')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p class="field-hint" data-i18n="md_csv_hint">Upload or paste a CSV containing at least Symbol and Qty (optional: AvgCost, Price, Currency, Platform, Desk, ExitRule). Works with US, HK (.HK), A-Share (.SS/.SZ), and Crypto tickers.</p>
+        <div class="fg-2">
+          <div class="field">
+            <label data-i18n="lbl_csv_file">Choose CSV File</label>
+            <input type="file" id="csvFileInput" accept=".csv,text/csv" onchange="handleCsvFilePick(this)" />
+          </div>
+          <div class="field">
+            <label data-i18n="lbl_csv_mode">Import Mode</label>
+            <select id="csvMode">
+              <option value="merge">Merge with existing positions</option>
+              <option value="replace">Replace current positions</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label data-i18n="lbl_csv_paste">Or Paste CSV Rows Directly</label>
+          <textarea id="csvRawText" class="mono" placeholder="Symbol,Name,Qty,AvgCost,Price,Currency,Platform,Desk&#10;VOO,Vanguard S&amp;P 500,50,470,546.2,USD,IBKR,safety"></textarea>
+        </div>
+      </div>
+      <div class="modal-foot" style="justify-content:space-between;">
+        <button class="btn btn-secondary" onclick="downloadCsvTemplate()" data-i18n="btn_csv_tpl">Download Sample CSV</button>
+        <div style="display:flex;gap:8px;">
+          <button class="btn btn-secondary" onclick="closeModal('csvImportModal')" data-i18n="btn_cancel">Cancel</button>
+          <button class="btn btn-primary" onclick="submitCsvImport()" data-i18n="btn_import_now">Import Positions</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 9: EDIT POSITION EXIT / REVIEW RULES -->
+  <div class="modal-backdrop hidden" id="posRuleModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="prModalTitle" data-i18n="md_rule_title">Edit Position Exit &amp; Review Rules</h3>
+        <button class="modal-close" onclick="closeModal('posRuleModal')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="prPosId" />
+        <div class="fg-2">
+          <div class="field">
+            <label data-i18n="th_desk">Desk</label>
+            <select id="prDesk">
+              <option value="safety">Safety / Core</option>
+              <option value="growth">Growth / Tactical</option>
+            </select>
+          </div>
+          <div class="field">
+            <label data-i18n="lbl_alert_status">Alert Status</label>
+            <select id="prAlert">
+              <option value="healthy">Healthy</option>
+              <option value="watch">Watch</option>
+              <option value="red">Red · Deep Drawdown Audit</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label data-i18n="th_rule">Exit / Invalidation Rule</label>
+          <input id="prStopLoss" placeholder="e.g. Watch 50-day SMA breakdown on volume" />
+        </div>
+        <div class="fg-2">
+          <div class="field">
+            <label data-i18n="lbl_take_profit">Take Profit / Trim Rule</label>
+            <input id="prTakeProfit" placeholder="e.g. Trim 25% if Forward P/E > 42x" />
+          </div>
+          <div class="field">
+            <label data-i18n="lbl_review_due">Next Review Date</label>
+            <input id="prReviewDue" type="date" />
+          </div>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-secondary" onclick="closeModal('posRuleModal')" data-i18n="btn_cancel">Cancel</button>
+        <button class="btn btn-primary" onclick="submitPositionRules()" data-i18n="btn_save">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast hidden" id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
