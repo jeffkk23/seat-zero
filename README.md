@@ -12,8 +12,8 @@ Zero dependencies. $0 extra API cost. Your private playbook never leaves your ma
 [English](README.md) · [简体中文](README.zh-CN.md) · Sibling projects: [Agent Ledger](https://github.com/jeffkk23/agent-ledger) · [Agent Office](https://github.com/jeffkk23/agent-office)
 
 [![Try Live Demo](https://img.shields.io/badge/Try_Live_Demo-No_Install-10b981?style=flat-square)](https://jeffkk23.github.io/seat-zero/)
+[![CI](https://github.com/jeffkk23/seat-zero/actions/workflows/ci.yml/badge.svg)](https://github.com/jeffkk23/seat-zero/actions/workflows/ci.yml)
 [![Zero Dependencies](https://img.shields.io/badge/Zero_Dependencies-Node.js_18+-0b1220?style=flat-square)](#quick-start)
-[![Tests](https://img.shields.io/badge/Tests-20%2F20_Passing-2563eb?style=flat-square)](#under-the-hood)
 [![License: MIT](https://img.shields.io/badge/License-MIT-334155?style=flat-square)](LICENSE)
 
 <br />

@@ -14,9 +14,9 @@ GitHub 上绝大多数 AI 炒股项目都在让 5 个 Agent 预测明天涨停�
 [English](README.md) · [简体中文](README.zh-CN.md) · 姊妹项目：[Agent Ledger](https://github.com/jeffkk23/agent-ledger) · [Agent Office](https://github.com/jeffkk23/agent-office)
 
 [![零安装在线预览](https://img.shields.io/badge/免安装在线试玩-立即体验_Live_Demo-10b981?style=flat-square)](https://jeffkk23.github.io/seat-zero/)
+[![CI](https://github.com/jeffkk23/seat-zero/actions/workflows/ci.yml/badge.svg)](https://github.com/jeffkk23/seat-zero/actions/workflows/ci.yml)
 [![零依赖](https://img.shields.io/badge/零硬依赖-仅需_Node.js_18%2B-0b1220?style=flat-square)](#10-秒快速上手)
 [![MCP 9 工具](https://img.shields.io/badge/MCP_直连-9_个完整闭环工具-1d4ed8?style=flat-square)](#零额外-api-费9-工具-mcp-直连)
-[![测试通过](https://img.shields.io/badge/自动化测试-20%2F20_全绿-059669?style=flat-square)](#架构与安全保障)
 [![License: MIT](https://img.shields.io/badge/开源协议-MIT-334155?style=flat-square)](LICENSE)
 
 <br />
