@@ -1,7 +1,7 @@
 {
   "name": "seat-zero",
-  "version": "1.1.0",
-  "description": "Seat Zero: Local-first AI Investment Committee, Behavioral Guardrail MCP Server & Market-Graded Decision Cockpit. Zero required dependencies.",
+  "version": "2.0.0",
+  "description": "Seat Zero V2.0: 4-Stage Isolated Swarm Investment Committee, Red-Team Auditor, Bayesian Advisor Scorecards & Behavioral Guardrail MCP Server. Zero required dependencies.",
   "main": "server.js",
   "bin": {
     "seat-zero": "./server.js",

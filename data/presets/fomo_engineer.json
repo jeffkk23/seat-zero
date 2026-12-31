@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.1",
+  "schema_version": "2.0",
   "preset_id": "fomo_engineer",
   "profile": {
     "title_zh": "硅谷工程师 · 卖飞 FOMO 追高党",
@@ -8,7 +8,7 @@
     "subtitle_en": "~$268K Liquid · Strong product sense, vulnerable to chasing rallies after selling early",
     "base_currency": "USD"
   },
-  "last_modified_iso": "2026-12-28T16:00:00Z",
+  "last_modified_iso": "2026-12-31T06:00:00Z",
   "fx_reference": {
     "USD_CNY": 7.18,
     "HKD_CNY": 0.922,
@@ -62,6 +62,7 @@
       "quote_symbol": "VOO",
       "name": "Vanguard S&P 500 ETF",
       "desk": "safety",
+      "decision_source": "committee",
       "qty": 75,
       "currency": "USD",
       "avg_cost": 468.0,
@@ -82,6 +83,7 @@
       "quote_symbol": "MSFT",
       "name": "Microsoft Corp.",
       "desk": "safety",
+      "decision_source": "committee",
       "qty": 70,
       "currency": "USD",
       "avg_cost": 388.5,
@@ -102,6 +104,7 @@
       "quote_symbol": "NVDA",
       "name": "NVIDIA Corp.",
       "desk": "growth",
+      "decision_source": "independent",
       "qty": 190,
       "currency": "USD",
       "avg_cost": 112.4,
@@ -122,6 +125,7 @@
       "quote_symbol": "BTC",
       "name": "Bitcoin",
       "desk": "safety",
+      "decision_source": "independent",
       "qty": 0.34,
       "currency": "USD",
       "avg_cost": 68500.0,
@@ -142,6 +146,7 @@
       "quote_symbol": "RIVN",
       "name": "Rivian Automotive",
       "desk": "growth",
+      "decision_source": "tip",
       "qty": 650,
       "currency": "USD",
       "avg_cost": 24.8,
@@ -191,6 +196,7 @@
       "currency": "USD",
       "amount": 8070,
       "realized_pnl": 1326,
+      "decision_source": "committee",
       "quadrant": "Good Process · Good Outcome",
       "note": "Trimmed 24% near resistance to respect sleep-test sizing limit.",
       "note_zh": "阻力位减仓 24%，守住单票睡眠红线。"
@@ -206,9 +212,138 @@
       "currency": "USD",
       "amount": 8240,
       "realized_pnl": 0,
+      "decision_source": "committee",
       "quadrant": "Good Process · Pending",
       "note": "Added on pullback to 50-day SMA after committee approval.",
       "note_zh": "投委会批准后，回踩 50 日均线分批加仓。"
+    },
+    {
+      "id": "tx_demo_103",
+      "time_iso": "2026-11-08T18:45:00Z",
+      "action": "sell",
+      "symbol": "AAPL",
+      "name": "Apple Inc.",
+      "qty": 45,
+      "price": 236.0,
+      "currency": "USD",
+      "amount": 10620,
+      "realized_pnl": 1080,
+      "decision_source": "committee",
+      "quadrant": "Good Process · Good Outcome",
+      "note": "Executed pre-planned committee trim into 34x forward P/E resistance.",
+      "note_zh": "按投委会预案在 34 倍远期 PE 压力区止盈落袋。"
+    },
+    {
+      "id": "tx_demo_104",
+      "time_iso": "2026-10-29T16:15:00Z",
+      "action": "sell",
+      "symbol": "META",
+      "name": "Meta Platforms Inc.",
+      "qty": 20,
+      "price": 598.0,
+      "currency": "USD",
+      "amount": 11960,
+      "realized_pnl": 1400,
+      "decision_source": "committee",
+      "quadrant": "Good Process · Good Outcome",
+      "note": "Locked +13.3% post-earnings gain from August committee contrarian entry.",
+      "note_zh": "8 月投委会逆势建仓后财报兑现，锁定 +13.3% 收益。"
+    },
+    {
+      "id": "tx_demo_105",
+      "time_iso": "2026-10-21T14:50:00Z",
+      "action": "settle",
+      "symbol": "COIN",
+      "name": "Coinbase Global",
+      "qty": 85,
+      "price": 198.0,
+      "currency": "USD",
+      "amount": 16830,
+      "realized_pnl": -7310,
+      "decision_source": "fomo_add",
+      "quadrant": "Bad Process · Bad Outcome",
+      "note": "Chased crypto breakout and doubled down emotionally against Red Team warning; closed -30%.",
+      "note_zh": "无视红队警告追高加密情绪并上头加倍补仓，最终 -30% 认亏清仓。"
+    },
+    {
+      "id": "tx_demo_106",
+      "time_iso": "2026-10-16T19:05:00Z",
+      "action": "sell",
+      "symbol": "QQQ",
+      "name": "Invesco QQQ Trust",
+      "qty": 30,
+      "price": 514.0,
+      "currency": "USD",
+      "amount": 15420,
+      "realized_pnl": 1050,
+      "decision_source": "committee",
+      "quadrant": "Good Process · Good Outcome",
+      "note": "Rebalanced tactical QQQ tranche to rebuild dry powder per Seat #2 macro note.",
+      "note_zh": "按 2 号宏观席建议适度减仓战术 QQQ，回补活子弹。"
+    },
+    {
+      "id": "tx_demo_107",
+      "time_iso": "2026-10-05T15:20:00Z",
+      "action": "settle",
+      "symbol": "SMCI",
+      "name": "Super Micro Computer",
+      "qty": 210,
+      "price": 33.2,
+      "currency": "USD",
+      "amount": 6972,
+      "realized_pnl": -5890,
+      "decision_source": "tip",
+      "quadrant": "Bad Process · Bad Outcome",
+      "note": "Bought off a group-chat 'insider server backlog' tip before running forensic audit.",
+      "note_zh": "未跑财务排雷便轻信群聊“服务器订单内幕”盲买，惨亏 -$5,890 止损。"
+    },
+    {
+      "id": "tx_demo_108",
+      "time_iso": "2026-09-25T17:10:00Z",
+      "action": "sell",
+      "symbol": "AMD",
+      "name": "Advanced Micro Devices",
+      "qty": 80,
+      "price": 168.5,
+      "currency": "USD",
+      "amount": 13480,
+      "realized_pnl": 1160,
+      "decision_source": "independent",
+      "quadrant": "Good Process · Good Outcome",
+      "note": "Independent MI300 supply-chain check; exited smoothly at +9.4% swing target.",
+      "note_zh": "独立调研 MI300 供应链后波段建仓，达 +9.4% 目标位顺利止盈。"
+    },
+    {
+      "id": "tx_demo_109",
+      "time_iso": "2026-09-10T16:00:00Z",
+      "action": "sell",
+      "symbol": "COST",
+      "name": "Costco Wholesale",
+      "qty": 12,
+      "price": 925.0,
+      "currency": "USD",
+      "amount": 11100,
+      "realized_pnl": 945,
+      "decision_source": "independent",
+      "quadrant": "Good Process · Good Outcome",
+      "note": "Solid membership-fee thesis harvest; disciplined partial exit at 52x P/E.",
+      "note_zh": "会员费提价逻辑兑现，在 52 倍市盈率纪律性兑现利润。"
+    },
+    {
+      "id": "tx_demo_110",
+      "time_iso": "2026-08-04T14:35:00Z",
+      "action": "buy",
+      "symbol": "RIVN",
+      "name": "Rivian Automotive",
+      "qty": 650,
+      "price": 24.8,
+      "currency": "USD",
+      "amount": 16120,
+      "realized_pnl": 0,
+      "decision_source": "tip",
+      "quadrant": "Bad Process · Bad Outcome",
+      "note": "Impulse entry on friend's EV hype pitch without running a committee check or stop-loss.",
+      "note_zh": "听朋友吹捧新能源车故事冲动全仓跟买，未过投委会也未设止损线。"
     }
   ],
   "know_how": [
@@ -247,6 +382,18 @@
       "detail_zh": "按纪律在 $134.5 减仓风控，哪怕五天后涨到 $145 依然是好决策；绝不报复性追高买回。",
       "examples": "NVDA post-trim FOMO defense",
       "examples_zh": "拦截 NVDA 卖飞追高冲动"
+    },
+    {
+      "id": "kh_004",
+      "date": "2026-12-20",
+      "category": "Attribution & Red Team",
+      "stage": "core",
+      "title": "Two undisciplined tips or FOMO adds can wipe out six disciplined wins",
+      "title_zh": "两次听消息或上头补仓，就能把六次严守纪律赚的钱全部吞光",
+      "detail": "Win rate without position sizing and Red Team verification is a mirage. Never bypass Seat R fact-checking on hot tips.",
+      "detail_zh": "没有仓位控制和红队打假的高胜率全是幻觉；任何热门消息单不许跳过红队审计。",
+      "examples": "COIN & SMCI attribution autopsy (-$13.2K wiped out +$6.96K gains)",
+      "examples_zh": "COIN 与 SMCI 归因解剖（两笔 -$13.2K 吞掉六笔 +$6.96K 盈利）"
     }
   ],
   "committee_sessions": [
@@ -261,8 +408,10 @@
       "topic": "Sold 60 shares at $134.50 — should I chase back in with $30k now?",
       "topic_zh": "$134.50 卖飞 60 股后涨到 $142.50，现在要不要拿 $3 万追回去？",
       "background": "Saw viral AI CapEx charts on X; felt painful FOMO watching price jump +6% above my trim price.",
+      "background_zh": "在社交平台刷到 AI 算力资本开支爆表图表，看到比自己卖出价又涨了 +6%，卖飞刺痛感极强。",
       "desk": "growth",
-      "debate_mode": "isolated_2stage",
+      "debate_mode": "swarm_4stage",
+      "rounds_executed": 1,
       "decision_type": "no_buy",
       "action": "PASS · Wait for pullback",
       "action_zh": "不买 · 等回调降温",
@@ -272,18 +421,89 @@
       "commander_reason_zh": "触发心理红灯 #1（卖飞 FOMO）。当前持仓已占作战盘 11%，等回踩 20 日均线（~$131）或财报落地再审。",
       "review_target_date": "2027-01-25",
       "opinions": [
-        { "seat_no": 1, "seat_id": "seat-01-deep-value", "role": "Seat #1 · Deep Value", "stance": "no_buy", "short": "Priced for perfection; zero margin of safety on a chasing entry (0% veto weight on growth, risk warning noted).", "short_zh": "估值已打满预期，追高毫无安全边际（成长股 0% 否决权，仅记财务估值风险提示）。" },
-        { "seat_no": 2, "seat_id": "seat-02-macro-cycle", "role": "Seat #2 · Macro & Cycle", "stance": "neutral", "short": "10Y yields sticky near 4.6%; macro tailwind is neutral, not a free-liquidity melt-up.", "short_zh": "10 年美债卡在 4.6% 附近，宏观并非无脑放水顺风，不宜情绪化加杠杆。" },
-        { "seat_no": 3, "seat_id": "seat-03-momentum-swing", "role": "Seat #3 · Momentum", "stance": "no_buy", "short": "Extended +11% above 20-EMA with fading volume — terrible R/R pivot. Wait for tight base.", "short_zh": "偏离 20 日均线 +11% 且量能衰减，当前盈亏比极差，等缩量整理平台。" },
-        { "seat_no": 4, "seat_id": "seat-04-asymmetric-odds", "role": "Seat #4 · Asymmetric Odds", "stance": "no_buy", "short": "Consensus is 95% bullish ahead of earnings; short-term payoff is skewed downward.", "short_zh": "财报前多头一致度超 95%，短期赔率向下倾斜，没必要赌拥挤交易。" },
-        { "seat_no": 5, "seat_id": "seat-05-tech-compounder", "role": "Seat #5 · Tech Compounder", "stance": "neutral", "short": "Multi-year moat intact, but you already own a solid core stake — no urgency to chase.", "short_zh": "多年算力护城河完好，但你已有扎实底仓，完全不需要在此刻追买。" }
+        {
+          "seat_no": 1,
+          "seat_id": "seat-01-deep-value",
+          "role": "Seat #1 · Deep Value",
+          "role_zh": "1 号席位 · 深度价值守门人",
+          "stance": "no_buy",
+          "short": "Priced for perfection at 38x peak-margin earnings; zero margin of safety on a chasing entry.",
+          "short_zh": "高景气峰顶利润对应 38x 估值已打满预期，情绪追高毫无安全边际。"
+        },
+        {
+          "seat_no": 2,
+          "seat_id": "seat-02-macro-cycle",
+          "role": "Seat #2 · Macro & Cycle",
+          "role_zh": "2 号席位 · 宏观周期舵手",
+          "stance": "neutral",
+          "short": "10Y yields sticky near 4.6%; macro tailwind is neutral, not a free-liquidity melt-up.",
+          "short_zh": "10 年美债卡在 4.6% 附近，宏观并非无脑放水顺风，不宜情绪化加杠杆。"
+        },
+        {
+          "seat_no": 3,
+          "seat_id": "seat-03-momentum-swing",
+          "role": "Seat #3 · Momentum",
+          "role_zh": "3 号席位 · 动量波段猎手",
+          "stance": "buy",
+          "short": "Breakout above $140 triggers systematic CTA inflows; chase $15K starter with tight $134 stop.",
+          "short_zh": "突破 $140 触发量化趋势资金流入，主张先追 $1.5 万并设 $134 紧止损。"
+        },
+        {
+          "seat_no": 4,
+          "seat_id": "seat-04-asymmetric-odds",
+          "role": "Seat #4 · Asymmetric Odds",
+          "role_zh": "4 号席位 · 赔率与事件博弈",
+          "stance": "no_buy",
+          "short": "Consensus is 95% bullish ahead of earnings; short-term payoff is skewed downward.",
+          "short_zh": "财报前多头一致度超 95%，短期赔率向下倾斜，没必要赌拥挤交易。"
+        },
+        {
+          "seat_no": 5,
+          "seat_id": "seat-05-tech-compounder",
+          "role": "Seat #5 · Tech Compounder",
+          "role_zh": "5 号席位 · 科技复利商业本质",
+          "stance": "neutral",
+          "short": "CUDA + Blackwell moat intact, but you already own a solid core stake — no urgency to chase.",
+          "short_zh": "CUDA 与 Blackwell 护城河完好，但你已有扎实底仓，完全不需要在此刻追买。"
+        }
       ],
+      "red_team": {
+        "seat_id": "seat-r-red-team",
+        "verdict": "caution",
+        "p0_count": 0,
+        "summary": "No P0 data fabrication found, but flagged Seat #3's hidden behavioral risk: adding $30K pushes NVDA to 23% of investable capital and breaches the 18% sleep-test limit.",
+        "summary_zh": "未发现 P0 级事实造假，但亮黄牌点破 3 号席隐蔽风险：追加 $3 万会让 NVDA 占比飙至作战盘 23%，直接踩穿 18% 睡眠红线。",
+        "findings": [
+          {
+            "severity": "P1",
+            "target_seat": "seat-03-momentum-swing",
+            "claim": "Adding a $15K–$30K breakout chase has clean risk control via a $134 stop.",
+            "claim_zh": "突破 $140 追买 $1.5 万–$3 万配合 $134 止损风险可控。",
+            "correction": "NVDA routinely gaps 6%–9% overnight on supply headlines, bypassing tight stops while violating post-sale FOMO and 18% concentration guardrails.",
+            "correction_zh": "NVDA 财报与供应链消息极易隔夜跳空 6%–9%，紧止损可能滑点失效，且同时触发卖飞 FOMO 与 18% 单票集中度双红灯。"
+          }
+        ],
+        "triggered_revision": false,
+        "revision_note": "Single round sufficient; Seat #3 already down-weighted to red tier from prior P0 penalties.",
+        "revision_note_zh": "单轮即收敛；3 号席因历史多次 P0 罚单已处于红牌降权状态，无需二轮辩论。"
+      },
+      "price_ladder": {
+        "buy_zone": "$124–$131 (retest of 20/50-day SMA with volume contraction) for max $10K tranche",
+        "buy_zone_zh": "$124–$131（缩量回踩 20/50 日均线区间），单批上限 $1 万",
+        "catalyst_trigger": "Hyperscaler FY27 CapEx guidance beats consensus AND gross margin holds >=72%",
+        "catalyst_trigger_zh": "四大云厂 FY27 资本开支指引超预期，且毛利率守住 >=72%",
+        "invalidation_stop": "Trim existing core by 30% if weekly closes below $114 on heavy distribution volume",
+        "invalidation_stop_zh": "若放量周线收破 $114，对现有底仓执行 30% 纪律减仓",
+        "cash_opportunity_cost": "Parking $30K in SPAXX earns ~4.5% risk-free (~$112/mo) while preserving crash optionality",
+        "cash_opportunity_cost_zh": "$3 万暂存 SPAXX 享 ~4.5% 无风险收益（约 $112/月），同时保留大跌抄底期权"
+      },
       "review": {
         "status": "pending",
         "reviewed_at": "",
         "price_after": "",
         "best_seats": [],
-        "note": ""
+        "note": "",
+        "note_zh": ""
       }
     },
     {
@@ -297,8 +517,10 @@
       "topic": "Add $8K to MSFT on post-earnings pullback to 50-day SMA?",
       "topic_zh": "MSFT 财报后回踩 50 日均线，要不要加仓 $8,000？",
       "background": "Azure grew 33% YoY while CapEx worried short-term traders, pulling stock down 7% from highs.",
+      "background_zh": "Azure 同比增速 33%，但资本开支扩张引发短线担忧，股价自高点回撤 7%。",
       "desk": "safety",
-      "debate_mode": "isolated_2stage",
+      "debate_mode": "swarm_4stage",
+      "rounds_executed": 1,
       "decision_type": "buy",
       "action": "BUY · $8,000 tranche",
       "action_zh": "买入 · $8,000 分批底仓",
@@ -308,19 +530,92 @@
       "commander_reason_zh": "1 号价值、2 号宏观与 5 号复利三席共振，双向门仓位轻松通过睡眠测试。",
       "review_target_date": "2026-12-20",
       "opinions": [
-        { "seat_no": 1, "seat_id": "seat-01-deep-value", "role": "Seat #1 · Deep Value", "stance": "buy", "short": "28x real FCF with fortress AAA balance sheet — acceptable safety cushion.", "short_zh": "28x 真实自由现金流叠加 AAA 级资产负债表，安全边际过关。" },
-        { "seat_no": 2, "seat_id": "seat-02-macro-cycle", "role": "Seat #2 · Macro & Cycle", "stance": "buy", "short": "Rate path favors long-duration cash-flow compounders.", "short_zh": "利率环境对高现金流科技压舱石相对友好。" },
-        { "seat_no": 3, "seat_id": "seat-03-momentum-swing", "role": "Seat #3 · Momentum", "stance": "neutral", "short": "Slow mover, but 50-SMA held on low selling volume.", "short_zh": "弹性一般，但缩量守住 50 日均线，结构干净。" },
-        { "seat_no": 4, "seat_id": "seat-04-asymmetric-odds", "role": "Seat #4 · Asymmetric Odds", "stance": "buy", "short": "Market overreacted to CapEx guidance; favorable 6-month odds.", "short_zh": "市场过度反应资本开支，未来半年赔率占优。" },
-        { "seat_no": 5, "seat_id": "seat-05-tech-compounder", "role": "Seat #5 · Tech Compounder", "stance": "buy", "short": "Enterprise AI distribution moat widening every quarter. Clear buy.", "short_zh": "企业级 AI 分发护城河逐季加宽，明确看多。" }
+        {
+          "seat_no": 1,
+          "seat_id": "seat-01-deep-value",
+          "role": "Seat #1 · Deep Value",
+          "role_zh": "1 号席位 · 深度价值守门人",
+          "stance": "buy",
+          "short": "28x real FCF with fortress AAA balance sheet — acceptable safety cushion.",
+          "short_zh": "28x 真实自由现金流叠加 AAA 级资产负债表，安全边际过关。"
+        },
+        {
+          "seat_no": 2,
+          "seat_id": "seat-02-macro-cycle",
+          "role": "Seat #2 · Macro & Cycle",
+          "role_zh": "2 号席位 · 宏观周期舵手",
+          "stance": "buy",
+          "short": "Rate path favors long-duration cash-flow compounders.",
+          "short_zh": "利率环境对高现金流科技压舱石相对友好。"
+        },
+        {
+          "seat_no": 3,
+          "seat_id": "seat-03-momentum-swing",
+          "role": "Seat #3 · Momentum",
+          "role_zh": "3 号席位 · 动量波段猎手",
+          "stance": "neutral",
+          "short": "Slow mover compared to semis, though 50-SMA held on low selling volume.",
+          "short_zh": "弹性不如芯片股，但缩量守住 50 日均线，结构还算干净。"
+        },
+        {
+          "seat_no": 4,
+          "seat_id": "seat-04-asymmetric-odds",
+          "role": "Seat #4 · Asymmetric Odds",
+          "role_zh": "4 号席位 · 赔率与事件博弈",
+          "stance": "buy",
+          "short": "Market overreacted to CapEx guidance; favorable 6-month odds.",
+          "short_zh": "市场过度反应资本开支，未来半年赔率占优。"
+        },
+        {
+          "seat_no": 5,
+          "seat_id": "seat-05-tech-compounder",
+          "role": "Seat #5 · Tech Compounder",
+          "role_zh": "5 号席位 · 科技复利商业本质",
+          "stance": "buy",
+          "short": "Enterprise AI distribution moat widening every quarter. Clear buy.",
+          "short_zh": "企业级 AI 分发护城河逐季加宽，明确看多。"
+        }
       ],
+      "red_team": {
+        "seat_id": "seat-r-red-team",
+        "verdict": "clean",
+        "p0_count": 0,
+        "summary": "Verified 10-Q figures: Azure 33% YoY constant-currency growth, $74B net cash/investments, and CapEx deprecation schedule accurately reflected. Green light.",
+        "summary_zh": "核验 10-Q 季报无误：Azure 固定汇率增速 33%、$740 亿现金储备与资本开支折旧口径均真实准确，审计放行。",
+        "findings": [],
+        "triggered_revision": false,
+        "revision_note": "Clean audit — no revision round needed.",
+        "revision_note_zh": "零硬伤放行，无需二轮纠偏。"
+      },
+      "price_ladder": {
+        "buy_zone": "$398–$415 (50-day SMA support band) — execute $8K tranche now",
+        "buy_zone_zh": "$398–$415（50 日均线支撑带）——当前执行 $8K 分批",
+        "catalyst_trigger": "Copilot enterprise seat renewal rate >80% and Azure AI contribution >=12 pts",
+        "catalyst_trigger_zh": "企业版 Copilot 续费率超 80% 且 Azure AI 增速贡献 >=12 个百分点",
+        "invalidation_stop": "Fundamental thesis review if Azure growth drops below 22% YoY for two quarters",
+        "invalidation_stop_zh": "若 Azure 连续两季同比增速跌破 22%，触发基本面重审止损",
+        "cash_opportunity_cost": "Beats 4.5% Treasury MMF with ~11%–13% expected annualized FCF compounding",
+        "cash_opportunity_cost_zh": "预期年化自由现金流复利 11%–13%，显著跑赢 4.5% 美债货基"
+      },
       "review": {
         "status": "right",
         "reviewed_at": "2026-12-20",
         "price_after": "$438.40 (+6.4%)",
-        "best_seats": ["seat-05-tech-compounder", "seat-01-deep-value"],
+        "best_seats": [
+          "seat-01-deep-value",
+          "seat-05-tech-compounder"
+        ],
         "note": "Clean +6.4% rebound within 30 days with zero stress. Dynamic weighting worked exactly as intended.",
-        "note_zh": "30 天稳步反弹 +6.4%，全程零焦虑，动态分权精准生效。"
+        "note_zh": "30 天稳步反弹 +6.4%，全程零焦虑，动态分权精准生效。",
+        "seat_grades": {
+          "seat-00-future-self": { "direction": 2, "lifesaver": 0, "fact_penalty": 0 },
+          "seat-01-deep-value": { "direction": 2, "lifesaver": 0, "fact_penalty": 0 },
+          "seat-02-macro-cycle": { "direction": 1, "lifesaver": 0, "fact_penalty": 0 },
+          "seat-03-momentum-swing": { "direction": 0, "lifesaver": 0, "fact_penalty": 0 },
+          "seat-04-asymmetric-odds": { "direction": 1, "lifesaver": 0, "fact_penalty": 0 },
+          "seat-05-tech-compounder": { "direction": 2, "lifesaver": 0, "fact_penalty": 0 },
+          "seat-r-red-team": { "direction": 1, "lifesaver": 0, "fact_penalty": 0 }
+        }
       }
     },
     {
@@ -334,30 +629,485 @@
       "topic": "Catch the -35% knife on AI server hype bounce?",
       "topic_zh": "SMCI 暴跌 -35% 后估值看着很便宜，要不要抄底博反弹？",
       "background": "Tempted by cheap headline P/E ratio after short-seller report triggered panic selling.",
+      "background_zh": "做空报告引发恐慌大跌后，账面市盈率跌到个位数，心痒想抄底搏一个超跌反弹。",
       "desk": "growth",
-      "debate_mode": "isolated_2stage",
+      "debate_mode": "swarm_4stage",
+      "rounds_executed": 2,
       "decision_type": "no_buy",
       "action": "PASS · Accounting red flag",
       "action_zh": "坚决不买 · 审计治理红灯",
       "verdict": "HARD PASS. Never gamble on companies with unresolved accounting/auditor governance risk just because the P/E looks optically cheap.",
       "verdict_zh": "结论：坚决不买。绝不因为账面市盈率看着便宜，就去赌存在审计与财务治理黑箱的公司。",
-      "commander_reason": "Seat #1 forensic audit flagged auditor risk and cash-conversion mismatch; Seat #3 confirmed broken chart below all moving averages.",
-      "commander_reason_zh": "1 号财务排雷直指审计与现金流背离，3 号确认放量破位全均线，严禁接飞刀。",
+      "commander_reason": "Red Team caught 2 P0 errors in Round 1 (unverified SEC clearance & negative cash conversion), forcing a targeted Round 2 revision. Seat #1 forensic veto upheld.",
+      "commander_reason_zh": "红队在第一轮揪出 2 项 P0 级事实硬伤（误判 SEC 审计结案与忽略负现金流）并触发定向二轮纠偏，维持 1 号财务排雷一票否决。",
       "review_target_date": "2026-11-30",
       "opinions": [
-        { "seat_no": 1, "seat_id": "seat-01-deep-value", "role": "Seat #1 · Deep Value", "stance": "no_buy", "short": "Accounting governance risk is uninvestable — cheap P/E is a classic value trap.", "short_zh": "财务审计风险属于不可投红线，低 PE 是典型价值陷阱。" },
-        { "seat_no": 2, "seat_id": "seat-02-macro-cycle", "role": "Seat #2 · Macro & Cycle", "stance": "neutral", "short": "Macro irrelevant when idiosyncratic fraud/audit risk dominates.", "short_zh": "个股治理危机主导定价，宏观逻辑失效。" },
-        { "seat_no": 3, "seat_id": "seat-03-momentum-swing", "role": "Seat #3 · Momentum", "stance": "no_buy", "short": "Violent distribution volume below 200-SMA — never catch falling knives.", "short_zh": "跌破 200 日线巨量派发，严禁徒手接飞刀。" },
-        { "seat_no": 4, "seat_id": "seat-04-asymmetric-odds", "role": "Seat #4 · Asymmetric Odds", "stance": "no_buy", "short": "Delisting/restatement left-tail risk destroys positive EV.", "short_zh": "重述财报与退市左尾风险彻底破坏正期望值。" },
-        { "seat_no": 5, "seat_id": "seat-05-tech-compounder", "role": "Seat #5 · Tech Compounder", "stance": "no_buy", "short": "Low-margin hardware assembly with weak moat and broken culture.", "short_zh": "低毛利硬件组装缺乏护城河，且治理文化受损。" }
+        {
+          "seat_no": 1,
+          "seat_id": "seat-01-deep-value",
+          "role": "Seat #1 · Deep Value",
+          "role_zh": "1 号席位 · 深度价值守门人",
+          "stance": "no_buy",
+          "short": "Accounting governance risk is uninvestable — cheap P/E built on delayed 10-K is a classic value trap.",
+          "short_zh": "财务审计风险属于不可投红线，建立在延期 10-K 上的低 PE 是典型价值陷阱。"
+        },
+        {
+          "seat_no": 2,
+          "seat_id": "seat-02-macro-cycle",
+          "role": "Seat #2 · Macro & Cycle",
+          "role_zh": "2 号席位 · 宏观周期舵手",
+          "stance": "neutral",
+          "short": "Macro irrelevant when idiosyncratic audit/compliance risk dominates credit lines.",
+          "short_zh": "个股合规危机主导授信定价，宏观顺风完全失效。"
+        },
+        {
+          "seat_no": 3,
+          "seat_id": "seat-03-momentum-swing",
+          "role": "Seat #3 · Momentum",
+          "role_zh": "3 号席位 · 动量波段猎手",
+          "stance": "buy",
+          "short": "RSI oversold at 22 after SEC noise cooled; high-beta snapback bounce to $62 looks juicy.",
+          "short_zh": "RSI 跌到 22 极度超卖，博弈利空出尽反弹至 $62 弹性极大。"
+        },
+        {
+          "seat_no": 4,
+          "seat_id": "seat-04-asymmetric-odds",
+          "role": "Seat #4 · Asymmetric Odds",
+          "role_zh": "4 号席位 · 赔率与事件博弈",
+          "stance": "buy",
+          "short": "10x forward earnings with strong liquid-cooling demand offers asymmetric upside.",
+          "short_zh": "10 倍远期盈利叠加液冷需求，赔率似乎具备非对称吸引力。"
+        },
+        {
+          "seat_no": 5,
+          "seat_id": "seat-05-tech-compounder",
+          "role": "Seat #5 · Tech Compounder",
+          "role_zh": "5 号席位 · 科技复利商业本质",
+          "stance": "no_buy",
+          "short": "Low-margin server assembly with weak moat and commoditized switching costs.",
+          "short_zh": "低毛利硬件组装缺乏护城河，大客户随时可切换至戴尔或鸿海。"
+        }
       ],
+      "red_team": {
+        "seat_id": "seat-r-red-team",
+        "verdict": "p0_caught",
+        "p0_count": 2,
+        "summary": "Caught 2 P0 factual errors: Seat #3 misstated SEC/10-K audit status as resolved, and Seat #4 ignored -$635M operating cash outflow & convertible dilution.",
+        "summary_zh": "揪出 2 项 P0 级事实硬伤：3 号把延期 10-K 误当成 SEC 审查结案；4 号漏算 -$6.35 亿经营现金流缺口与可转债稀释。",
+        "findings": [
+          {
+            "severity": "P0",
+            "target_seat": "seat-03-momentum-swing",
+            "claim": "SEC accounting noise has already cleared and headline risk is behind the stock.",
+            "claim_zh": "SEC 会计风波已经落地出清，消息面利空见底。",
+            "correction": "FY24 Form 10-K remains unfiled with Nasdaq delisting notice clock ticking and severe auditor resignation risk unresolved.",
+            "correction_zh": "FY24 10-K 年报仍未提交，纳斯达克退市警告倒计时仍在走，且外部审计师辞任风险悬而未决。"
+          },
+          {
+            "severity": "P0",
+            "target_seat": "seat-04-asymmetric-odds",
+            "claim": "10x headline earnings provides real cash-flow support at $48.",
+            "claim_zh": "10 倍账面市盈率在 $48 提供真实盈利支撑。",
+            "correction": "GAAP net income failed to convert to cash (-$635M OCF) while inventory surged and convertible notes add ~12% equity overhang.",
+            "correction_zh": "账面净利未转化为现金（经营现金流 -$6.35 亿），存货激增且可转债构成约 12% 潜在稀释压顶。"
+          }
+        ],
+        "triggered_revision": true,
+        "revision_note": "Round 2 revision forced Seat #3 and #4 to confront unfiled 10-K risk; committee converged on HARD PASS.",
+        "revision_note_zh": "触发第 2 轮定向纠偏后，3 号与 4 号被迫直面退市与负现金流铁证，投委会果断改为坚决不买。"
+      },
+      "price_ladder": {
+        "buy_zone": "UNINVESTABLE — No buy price until audited 10-K is filed cleanly",
+        "buy_zone_zh": "不可投红线——无审计 10-K 正式落地前，任何价格不买",
+        "catalyst_trigger": "Big-4 clean unqualified audit opinion + two quarters of positive FCF conversion",
+        "catalyst_trigger_zh": "四大出具无保留审计意见，且连续两季自由现金流转正",
+        "invalidation_stop": "Already invalidated by governance red flag — stay 100% cash",
+        "invalidation_stop_zh": "已触发公司治理否决线，保持 100% 空仓观望",
+        "cash_opportunity_cost": "Zero penalty for waiting; preserving $15K principal avoided -$5K+ immediate drawdown",
+        "cash_opportunity_cost_zh": "等待零成本；保住 $1.5 万本金直接躲过 -$5,000+ 惨痛回撤"
+      },
       "review": {
         "status": "right",
         "reviewed_at": "2026-11-30",
         "price_after": "$31.60 (-34.4%)",
-        "best_seats": ["seat-01-deep-value", "seat-03-momentum-swing"],
-        "note": "Saved $15K+ by listening to Seat #1 forensic warning instead of optical P/E.",
-        "note_zh": "听从 1 号财务排雷躲过二次腰斩（再跌 -34.4%），直接省下 $1.5 万+。"
+        "best_seats": [
+          "seat-01-deep-value",
+          "seat-r-red-team"
+        ],
+        "note": "Saved $15K+ by letting Seat R P0 audit + Seat #1 forensic warning override optical P/E.",
+        "note_zh": "靠红队 P0 打假与 1 号财务排雷躲过二次腰斩（再跌 -34.4%），直接省下 $1.5 万+。",
+        "seat_grades": {
+          "seat-00-future-self": { "direction": 2, "lifesaver": 1, "fact_penalty": 0 },
+          "seat-01-deep-value": { "direction": 2, "lifesaver": 1, "fact_penalty": 0 },
+          "seat-02-macro-cycle": { "direction": 1, "lifesaver": 0, "fact_penalty": 0 },
+          "seat-03-momentum-swing": { "direction": -2, "lifesaver": 0, "fact_penalty": -1 },
+          "seat-04-asymmetric-odds": { "direction": -1, "lifesaver": 0, "fact_penalty": -1 },
+          "seat-05-tech-compounder": { "direction": 1, "lifesaver": 0, "fact_penalty": 0 },
+          "seat-r-red-team": { "direction": 2, "lifesaver": 1, "fact_penalty": 0 }
+        }
+      }
+    },
+    {
+      "id": "ic_demo_004",
+      "date": "2026-09-18",
+      "time_iso": "2026-09-18T17:40:00Z",
+      "symbol": "COIN",
+      "entry_price_num": 278.0,
+      "entry_currency": "USD",
+      "price_at_decision": "$278.00",
+      "topic": "Crypto volume surging — chase COIN breakout at $278 with $20K?",
+      "topic_zh": "加密交易量井喷，要不要在 $278 追高加仓 $2 万 COIN？",
+      "background": "BTC surged +22% in three weeks; felt pressured to capture high-beta exchange equity upside.",
+      "background_zh": "BTC 三周大涨 +22%，想通过交易所高弹性股票博取更大收益。",
+      "desk": "growth",
+      "debate_mode": "swarm_4stage",
+      "rounds_executed": 2,
+      "decision_type": "buy",
+      "action": "BUY HALF · $10K momentum bet",
+      "action_zh": "买半仓 · $1 万波段试探",
+      "verdict": "BUY $10,000 starter (cut from $20K after Red Team flag). Seat #0 still overrode Seat #1's cycle-peak warning — logged transparently for calibration.",
+      "verdict_zh": "结论：降额买 $1 万试探（红队预警后从 $2 万砍半）。0 号仍部分忽视了 1 号关于周期顶的警告——忠实入账接受事后打分。",
+      "commander_reason": "Compromised between Seat #3/#4 bull momentum and Seat #1/Red Team cyclicality warnings; reduced size by 50% but still entered too late in the spike.",
+      "commander_reason_zh": "在 3/4 号动量看多与 1 号/红队周期见顶警告之间折中砍半仓位，但仍买在了情绪脉冲高位。",
+      "review_target_date": "2026-10-30",
+      "opinions": [
+        {
+          "seat_no": 1,
+          "seat_id": "seat-01-deep-value",
+          "role": "Seat #1 · Deep Value",
+          "role_zh": "1 号席位 · 深度价值守门人",
+          "stance": "no_buy",
+          "short": "Retail fee take-rate compresses every cycle; buying brokers at peak retail mania is historically brutal.",
+          "short_zh": "散户高手续费在每轮周期后都会收缩，在成交峰顶买券商股历来极其惨烈。"
+        },
+        {
+          "seat_no": 2,
+          "seat_id": "seat-02-macro-cycle",
+          "role": "Seat #2 · Macro & Cycle",
+          "role_zh": "2 号席位 · 宏观周期舵手",
+          "stance": "neutral",
+          "short": "Rate cuts help crypto sentiment, but USDC interest income falls directly as Fed funds rates decline.",
+          "short_zh": "降息虽利好情绪，但会直接侵蚀 Coinbase 吃息业务（USDC 利息）的毛利。"
+        },
+        {
+          "seat_no": 3,
+          "seat_id": "seat-03-momentum-swing",
+          "role": "Seat #3 · Momentum",
+          "role_zh": "3 号席位 · 动量波段猎手",
+          "stance": "buy",
+          "short": "Annualized 28-day fee run-rate implies $8B+ recurring ARR — clear high-beta breakout leader!",
+          "short_zh": "按近 28 天手续费年化测算锁定 ARR 超 $80 亿，绝对的高弹性领涨龙头！"
+        },
+        {
+          "seat_no": 4,
+          "seat_id": "seat-04-asymmetric-odds",
+          "role": "Seat #4 · Asymmetric Odds",
+          "role_zh": "4 号席位 · 赔率与事件博弈",
+          "stance": "buy",
+          "short": "ETF custody inflows plus retail FOMO could push stock to $340 before cooling.",
+          "short_zh": "ETF 托管增量叠加密集散户入场，短期仍有冲刺 $340 的情绪空间。"
+        },
+        {
+          "seat_no": 5,
+          "seat_id": "seat-05-tech-compounder",
+          "role": "Seat #5 · Tech Compounder",
+          "role_zh": "5 号席位 · 科技复利商业本质",
+          "stance": "neutral",
+          "short": "Base L2 ecosystem is promising, yet core P&L remains 65% tied to volatile spot trading cycles.",
+          "short_zh": "Base 链生态有看点，但核心利润仍 65% 绑定在剧烈波动的现货成交周期上。"
+        }
+      ],
+      "red_team": {
+        "seat_id": "seat-r-red-team",
+        "verdict": "p0_caught",
+        "p0_count": 1,
+        "summary": "Caught 1 P0 valuation error: Seat #3 mistook 28-day peak trading volume annualized for contractual recurring ARR, and missed upcoming 10b5-1 insider selling window.",
+        "summary_zh": "抓出 1 项 P0 级硬伤：3 号把 28 天牛市峰值成交额直接年化当成“锁定 ARR”，并漏看 30 天内高管 10b5-1 集中减持窗口。",
+        "findings": [
+          {
+            "severity": "P0",
+            "target_seat": "seat-03-momentum-swing",
+            "claim": "Recent 28-day trading fees annualize to $8B+ locked recurring ARR.",
+            "claim_zh": "近 28 天手续费年化可折算为 $80 亿+ 锁定常续 ARR。",
+            "correction": "Transaction fees are hyper-cyclical usage revenue (dropped >60% in prior cool-downs), NOT contractual SaaS ARR; plus scheduled executive 10b5-1 sales hit next month.",
+            "correction_zh": "交易手续费是强周期流量收入（历次退潮均腰斩超 60%），绝非锁定年约 ARR；且下月将迎高管 10b5-1 计划集中减持。"
+          }
+        ],
+        "triggered_revision": true,
+        "revision_note": "Round 2 cut proposed size from $20K to $10K, though Seat #0 still took the trade and later learned the hard way.",
+        "revision_note_zh": "二轮纠偏将预算从 $2 万砍半至 $1 万，但 0 号仍心存侥幸下了单，事后用真金白银交了学费。"
+      },
+      "price_ladder": {
+        "buy_zone": "$185–$210 (post-mania cool-off near 200-day SMA)",
+        "buy_zone_zh": "$185–$210（情绪退潮后回踩 200 日均线区）",
+        "catalyst_trigger": "Subscription & services revenue exceeds 55% of total revenue across a full trough quarter",
+        "catalyst_trigger_zh": "订阅与服务收入在成交淡季仍稳定占总营收 55% 以上",
+        "invalidation_stop": "Hard stop below $230 if retail spot volume contracts >35% MoM",
+        "invalidation_stop_zh": "若月度现货成交量萎缩超 35% 且跌破 $230 无条件止损",
+        "cash_opportunity_cost": "Already hold 0.34 BTC direct exposure — chasing COIN duplicates beta with added equity dilution risk",
+        "cash_opportunity_cost_zh": "账户已直接持有 0.34 BTC，追高 COIN 等于叠加股权稀释与双倍波动"
+      },
+      "review": {
+        "status": "wrong",
+        "reviewed_at": "2026-10-30",
+        "price_after": "$204.30 (-26.5%)",
+        "best_seats": [
+          "seat-01-deep-value",
+          "seat-r-red-team"
+        ],
+        "note": "Painful -26.5% lesson: Seat #1 and Red Team were dead right about 28-day annualized fee mirage. Downgraded Seat #3 weight immediately.",
+        "note_zh": "惨痛的 -26.5% 教训：1 号与红队对“28 天年化假 ARR”的预警字字应验，当场给 3 号记红牌降权。",
+        "seat_grades": {
+          "seat-00-future-self": { "direction": -1, "lifesaver": 0, "fact_penalty": 0 },
+          "seat-01-deep-value": { "direction": 2, "lifesaver": 1, "fact_penalty": 0 },
+          "seat-02-macro-cycle": { "direction": 1, "lifesaver": 0, "fact_penalty": 0 },
+          "seat-03-momentum-swing": { "direction": -2, "lifesaver": 0, "fact_penalty": -1 },
+          "seat-04-asymmetric-odds": { "direction": -1, "lifesaver": 0, "fact_penalty": 0 },
+          "seat-05-tech-compounder": { "direction": 0, "lifesaver": 0, "fact_penalty": 0 },
+          "seat-r-red-team": { "direction": 2, "lifesaver": 1, "fact_penalty": 0 }
+        }
+      }
+    },
+    {
+      "id": "ic_demo_005",
+      "date": "2026-08-22",
+      "time_iso": "2026-08-22T15:10:00Z",
+      "symbol": "META",
+      "entry_price_num": 528.0,
+      "entry_currency": "USD",
+      "price_at_decision": "$528.00",
+      "topic": "Buy META dip at $528 after Reality Labs CapEx sell-off?",
+      "topic_zh": "META 因 Reality Labs 亏损与 AI 支出回调至 $528，是否逆势买 $1 万？",
+      "background": "Stock pulled back 9% in two weeks on AI infrastructure spending fears despite accelerating ad pricing.",
+      "background_zh": "广告单价加速上涨，但市场担忧 AI 资本开支拉低短期利润，股价两周回撤 9%。",
+      "desk": "growth",
+      "debate_mode": "swarm_4stage",
+      "rounds_executed": 1,
+      "decision_type": "buy",
+      "action": "BUY · $10,560 contrarian entry",
+      "action_zh": "买入 · $10,560 逆势分批",
+      "verdict": "BUY 20 shares ($10.5K). Core Family-of-Apps operating margin >48% funds AI CapEx entirely from internal cash flow at 22x forward P/E.",
+      "verdict_zh": "结论：买 20 股（$1.05 万）。核心应用家族营业利润率超 48%，靠自有现金流覆盖 AI 投入，22x 远期估值具备极佳赔率。",
+      "commander_reason": "Seats #1, #4, and #5 converged against Seat #3's short-term chart pessimism. Clean two-way door sizing (4% of portfolio).",
+      "commander_reason_zh": "1 号、4 号、5 号三席共振压过 3 号短线破位悲观，4% 双向门仓位执行干脆。",
+      "review_target_date": "2026-10-29",
+      "opinions": [
+        {
+          "seat_no": 1,
+          "seat_id": "seat-01-deep-value",
+          "role": "Seat #1 · Deep Value",
+          "role_zh": "1 号席位 · 深度价值守门人",
+          "stance": "buy",
+          "short": "Ex-Reality Labs core ad business trades under 18x EBIT with $50B+ annual FCF.",
+          "short_zh": "剔除元宇宙亏损后，核心广告业务不足 18x EBIT，年自由现金流超 $500 亿。"
+        },
+        {
+          "seat_no": 2,
+          "seat_id": "seat-02-macro-cycle",
+          "role": "Seat #2 · Macro & Cycle",
+          "role_zh": "2 号席位 · 宏观周期舵手",
+          "stance": "buy",
+          "short": "Digital ad spend remains resilient and SMB direct-response budgets prioritize Meta ROAS.",
+          "short_zh": "数字广告大盘稳健，中小商家效果广告预算持续向高 ROAS 平台集中。"
+        },
+        {
+          "seat_no": 3,
+          "seat_id": "seat-03-momentum-swing",
+          "role": "Seat #3 · Momentum",
+          "role_zh": "3 号席位 · 动量波段猎手",
+          "stance": "no_buy",
+          "short": "Closed below 20-day EMA with weak breadth — avoid until it reclaims $555.",
+          "short_zh": "收破 20 日均线且量能偏弱，主张等放量重新站回 $555 再追。"
+        },
+        {
+          "seat_no": 4,
+          "seat_id": "seat-04-asymmetric-odds",
+          "role": "Seat #4 · Asymmetric Odds",
+          "role_zh": "4 号席位 · 赔率与事件博弈",
+          "stance": "buy",
+          "short": "CapEx panic creates classic mispricing ahead of holiday Q4 ad pricing season.",
+          "short_zh": "市场对资本开支的短期恐慌在 Q4 广告旺季前制造了罕见错杀赔率。"
+        },
+        {
+          "seat_no": 5,
+          "seat_id": "seat-05-tech-compounder",
+          "role": "Seat #5 · Tech Compounder",
+          "role_zh": "5 号席位 · 科技复利商业本质",
+          "stance": "buy",
+          "short": "AI recommendation engine already drives +7% engagement and ad conversion lift — real moat.",
+          "short_zh": "AI 推荐算法已直接拉动 +7% 时长与转化率，这是肉眼可见的复利护城河。"
+        }
+      ],
+      "red_team": {
+        "seat_id": "seat-r-red-team",
+        "verdict": "clean",
+        "p0_count": 0,
+        "summary": "Cross-checked Q2 10-Q: Family of Apps operating margin 49.8%, net cash $20.1B, Reality Labs loss accurately isolated. No P0 issues.",
+        "summary_zh": "交叉核验 Q2 10-Q：核心应用家族营业利润率 49.8%、净现金 $201 亿，元宇宙亏损拆分口径无误，审计放行。",
+        "findings": [],
+        "triggered_revision": false,
+        "revision_note": "Factually airtight — cleared in 1 round.",
+        "revision_note_zh": "数据严密无硬伤，单轮放行。"
+      },
+      "price_ladder": {
+        "buy_zone": "$505–$532 (post-CapEx pullback zone) — deploy $10.5K now",
+        "buy_zone_zh": "$505–$532（资本开支错杀区间）——当前建仓 $1.05 万",
+        "catalyst_trigger": "Ad impressions +8% YoY AND average price per ad +10% YoY in Q3 print",
+        "catalyst_trigger_zh": "Q3 财报展示广告曝光 +8% 且单价同比 +10% 以上",
+        "invalidation_stop": "Cut if core ad revenue growth slows below 10% YoY while CapEx keeps rising",
+        "invalidation_stop_zh": "若核心广告增速掉破 10% 同时资本开支失控，执行止损",
+        "cash_opportunity_cost": "4% portfolio deployment preserves $120K+ cash buffer while capturing ~15%–20% upside",
+        "cash_opportunity_cost_zh": "仅动用 4% 仓位即可博取 15%–20% 修复空间，同时保留 $12 万+ 现金安全垫"
+      },
+      "review": {
+        "status": "right",
+        "reviewed_at": "2026-10-29",
+        "price_after": "$598.00 (+13.3%)",
+        "best_seats": [
+          "seat-01-deep-value",
+          "seat-05-tech-compounder"
+        ],
+        "note": "Text-book contrarian win (+13.3% in 9 weeks). Seat #3's mechanical chart fear would have missed the entire move.",
+        "note_zh": "教科书级逆势胜仗（9 周稳赚 +13.3%），若听 3 号机械等站回 $555 会白白错过底部黄金区。",
+        "seat_grades": {
+          "seat-00-future-self": { "direction": 2, "lifesaver": 0, "fact_penalty": 0 },
+          "seat-01-deep-value": { "direction": 2, "lifesaver": 0, "fact_penalty": 0 },
+          "seat-02-macro-cycle": { "direction": 1, "lifesaver": 0, "fact_penalty": 0 },
+          "seat-03-momentum-swing": { "direction": -2, "lifesaver": 0, "fact_penalty": 0 },
+          "seat-04-asymmetric-odds": { "direction": 2, "lifesaver": 0, "fact_penalty": 0 },
+          "seat-05-tech-compounder": { "direction": 2, "lifesaver": 1, "fact_penalty": 0 },
+          "seat-r-red-team": { "direction": 1, "lifesaver": 0, "fact_penalty": 0 }
+        }
+      }
+    },
+    {
+      "id": "ic_demo_006",
+      "date": "2026-07-19",
+      "time_iso": "2026-07-19T18:30:00Z",
+      "symbol": "TSLA",
+      "entry_price_num": 258.0,
+      "entry_currency": "USD",
+      "price_at_decision": "$258.00",
+      "topic": "TSLA rallied +32% into Robotaxi showcase — chase $15K momentum?",
+      "topic_zh": "Robotaxi 发布会前夕 TSLA 单月飙涨 +32% 至 $258，要不要追进 $1.5 万？",
+      "background": "Social feeds flooded with autonomous fleet valuation models; tempted to ride event hype.",
+      "background_zh": "全网刷屏无人出租车万亿估值模型，心痒想乘发布会事件东风赚一波快钱。",
+      "desk": "growth",
+      "debate_mode": "swarm_4stage",
+      "rounds_executed": 2,
+      "decision_type": "no_buy",
+      "action": "PASS · Priced for event perfection",
+      "action_zh": "不买 · 发布会预期已透支",
+      "verdict": "PASS. Classic 'buy the rumor, sell the news' setup at 90x auto earnings. Red Team exposed diluted share-count omission and overstated regulatory readiness.",
+      "verdict_zh": "结论：不买。90 倍汽车利润估值下的典型“买预期卖事实”拥挤交易；红队揪出漏算期权稀释市值与夸大商用牌照进度。",
+      "commander_reason": "Red Team P0 caught $32B undercounted diluted market cap and unapproved L4 permits. Round 2 confirmed severe downside skew.",
+      "commander_reason_zh": "红队 P0 抓出少算 $320 亿全稀释市值及 L4 商用牌照未批的硬伤，二轮复审确认向下赔率极差。",
+      "review_target_date": "2026-08-18",
+      "opinions": [
+        {
+          "seat_no": 1,
+          "seat_id": "seat-01-deep-value",
+          "role": "Seat #1 · Deep Value",
+          "role_zh": "1 号席位 · 深度价值守门人",
+          "stance": "no_buy",
+          "short": "Auto gross margin ex-credits slipped to 14.6%; paying $850B+ for demo-stage autonomy has zero floor.",
+          "short_zh": "剔除碳积分后汽车毛利率降至 14.6%，花 $8500 亿+ 买演示阶段的自动驾驶毫无安全垫。"
+        },
+        {
+          "seat_no": 2,
+          "seat_id": "seat-02-macro-cycle",
+          "role": "Seat #2 · Macro & Cycle",
+          "role_zh": "2 号席位 · 宏观周期舵手",
+          "stance": "no_buy",
+          "short": "High auto financing rates still weigh on EV unit demand across US & Europe.",
+          "short_zh": "高车贷利率仍持续压制欧美电动车终端销量增速。"
+        },
+        {
+          "seat_no": 3,
+          "seat_id": "seat-03-momentum-swing",
+          "role": "Seat #3 · Momentum",
+          "role_zh": "3 号席位 · 动量波段猎手",
+          "stance": "buy",
+          "short": "Vertical breakout with call-option gamma squeeze and nationwide L4 rollout imminent — ride to $310.",
+          "short_zh": "垂直突破叠加看涨期权 Gamma 逼空，全美 L4 商用落地在即，看高至 $310。"
+        },
+        {
+          "seat_no": 4,
+          "seat_id": "seat-04-asymmetric-odds",
+          "role": "Seat #4 · Asymmetric Odds",
+          "role_zh": "4 号席位 · 赔率与事件博弈",
+          "stance": "buy",
+          "short": "Event volatility favors long-call narrative momentum if demo surprises.",
+          "short_zh": "若发布会演示超预期，叙事动量可能继续推升估值弹性。"
+        },
+        {
+          "seat_no": 5,
+          "seat_id": "seat-05-tech-compounder",
+          "role": "Seat #5 · Tech Compounder",
+          "role_zh": "5 号席位 · 科技复利商业本质",
+          "stance": "neutral",
+          "short": "Real-world driving data moat is unique, but commercial robotaxi unit economics remain unproven.",
+          "short_zh": "真实道路数据护城河独特，但无人车队商业化单位经济模型尚未验证。"
+        }
+      ],
+      "red_team": {
+        "seat_id": "seat-r-red-team",
+        "verdict": "p0_caught",
+        "p0_count": 2,
+        "summary": "Caught 2 P0 errors in Seat #3's thesis: omitted ~125M option/RSU shares (~$32B diluted market cap) and conflated L2 supervised FSD with approved nationwide L4 commercial permits.",
+        "summary_zh": "揪出 3 号席 2 项 P0 硬伤：漏算约 1.25 亿股期权/RSU（少算 ~$320 亿全稀释市值），且把 L2 辅助驾驶偷换为已获全美 L4 商用牌照。",
+        "findings": [
+          {
+            "severity": "P0",
+            "target_seat": "seat-03-momentum-swing",
+            "claim": "Valuation sits under $815B basic market cap with reasonable equity base.",
+            "claim_zh": "按基础股本算市值不足 $8150 亿，估值基准可控。",
+            "correction": "Fully diluted share count (~3.49B incl. executive options/RSUs) adds ~$32B to true enterprise cap — basic share count systematically understates valuation.",
+            "correction_zh": "计入高管期权与 RSU 后全稀释股本约 34.9 亿股，基础股本口径直接少算了 ~$320 亿真实市值。"
+          },
+          {
+            "severity": "P0",
+            "target_seat": "seat-03-momentum-swing",
+            "claim": "Nationwide unsupervised L4 commercial robotaxi rollout is imminent after the showcase.",
+            "claim_zh": "发布会后全美无监管 L4 商业车队落地在即。",
+            "correction": "Zero US states have granted unsupervised commercial L4 fleet permits to date; supervised L2 FSD software is not legally equivalent to commercial L4.",
+            "correction_zh": "截至目前尚无任何州批准无安全员 L4 商用车队牌照，L2 辅助驾驶与商业 L4 存在实质监管鸿沟。"
+          }
+        ],
+        "triggered_revision": true,
+        "revision_note": "Round 2 stripped out L4 hype assumptions; Seat #0 firmly rejected chasing the +32% rally.",
+        "revision_note_zh": "二轮纠偏剥离 L4 牌照幻觉后，0 号果断拦截追高 +32% 的冲动。"
+      },
+      "price_ladder": {
+        "buy_zone": "$175–$195 (post-event mean reversion near 200-day SMA)",
+        "buy_zone_zh": "$175–$195（事件退潮回归 200 日均线区）",
+        "catalyst_trigger": "Formal state-level unsupervised L4 commercial permit + auto ex-credit gross margin back >18%",
+        "catalyst_trigger_zh": "拿下正式州级无监管 L4 商用牌照，且剔除碳积分汽车毛利率重回 >18%",
+        "invalidation_stop": "No chase entry above $245 without confirmed earnings inflection",
+        "invalidation_stop_zh": "盈利未见拐点前，绝不在 $245 上方情绪追高",
+        "cash_opportunity_cost": "Keeping $15K dry powder enabled the August META +13.3% contrarian entry one month later",
+        "cash_opportunity_cost_zh": "忍住没花这 $1.5 万，正好为一个月后逆势抄底 META（+13.3%）留足弹药"
+      },
+      "review": {
+        "status": "right",
+        "reviewed_at": "2026-08-18",
+        "price_after": "$213.10 (-17.4%)",
+        "best_seats": [
+          "seat-01-deep-value",
+          "seat-r-red-team",
+          "seat-02-macro-cycle"
+        ],
+        "note": "Dodged a -17.4% post-event air pocket and saved cash for META. Red Team + Seat #1 earned gold-tier trust.",
+        "note_zh": "成功躲过发布会后 -17.4% 踩踏，并把子弹留给了 META；红队与 1 号奠定金牌席位信任。",
+        "seat_grades": {
+          "seat-00-future-self": { "direction": 2, "lifesaver": 1, "fact_penalty": 0 },
+          "seat-01-deep-value": { "direction": 2, "lifesaver": 1, "fact_penalty": 0 },
+          "seat-02-macro-cycle": { "direction": 1, "lifesaver": 0, "fact_penalty": 0 },
+          "seat-03-momentum-swing": { "direction": -2, "lifesaver": 0, "fact_penalty": -1 },
+          "seat-04-asymmetric-odds": { "direction": -1, "lifesaver": 0, "fact_penalty": 0 },
+          "seat-05-tech-compounder": { "direction": 1, "lifesaver": 0, "fact_penalty": 0 },
+          "seat-r-red-team": { "direction": 2, "lifesaver": 1, "fact_penalty": 0 }
+        }
       }
     }
   ],

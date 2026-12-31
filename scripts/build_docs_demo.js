@@ -2,9 +2,11 @@
 'use strict';
 
 // Builds 100% self-contained single-file interactive HTML Demo (no external CSS/JS needed)
+// Security invariant: ONLY reads store.listDefaultAdvisors() — NEVER reads custom/private overlays!
 const fs = require('fs');
 const path = require('path');
 const store = require('../lib/store');
+const scorecard = require('../lib/scorecard');
 const committee = require('../lib/committee_engine');
 
 const ROOT = path.resolve(__dirname, '..');
@@ -15,14 +17,25 @@ if (!fs.existsSync(DOCS_DIR)) fs.mkdirSync(DOCS_DIR, { recursive: true });
 // Security invariant: NEVER read custom/private advisor overlays when building public static docs/index.html
 const advisors = store.listDefaultAdvisors().map(a => ({ ...a, is_custom: false }));
 const presets = {};
+const scorecardsByPreset = {};
 for (const p of store.listPresets()) {
-  presets[p.id] = store.loadPreset(p.id);
+  const st = store.loadPreset(p.id);
+  presets[p.id] = st;
+  scorecardsByPreset[p.id] = scorecard.computeScorecards(st, advisors, committee.WEIGHT_MATRICES);
 }
 
+const defaultPresetKey = presets.fomo_engineer ? 'fomo_engineer' : Object.keys(presets)[0];
+const initialScorecards = defaultPresetKey
+  ? scorecardsByPreset[defaultPresetKey]
+  : scorecard.computeScorecards({}, advisors, committee.WEIGHT_MATRICES);
+
 const bundle = {
+  version: '2.0.0',
   built_at: new Date().toISOString(),
   advisors,
   presets,
+  scorecards: initialScorecards,
+  scorecardsByPreset,
   weightMatrices: committee.WEIGHT_MATRICES
 };
 

@@ -6,10 +6,13 @@ const fs = require('fs');
 const path = require('path');
 const store = require('./lib/store');
 const accounting = require('./lib/accounting');
+const scorecard = require('./lib/scorecard');
 const quotes = require('./lib/quotes');
 const exporter = require('./lib/exporter');
 const importer = require('./lib/importer');
 const committee = require('./lib/committee_engine');
+
+const APP_VERSION = '2.0.0';
 
 const MIME = {
   '.html': 'text/html; charset=utf-8',
@@ -57,15 +60,28 @@ function isLocalOriginAllowed(originHeader) {
 function parseJsonBody(req) {
   return new Promise((resolve, reject) => {
     let body = '';
+    let rejected = false;
     req.on('data', chunk => {
+      if (rejected) return;
       body += chunk.toString('utf8');
-      if (body.length > 4 * 1024 * 1024) reject(new Error('Request body too large'));
+      if (body.length > 4 * 1024 * 1024) {
+        rejected = true;
+        const err = new Error('Request body too large');
+        err.statusCode = 413;
+        req.destroy();
+        return reject(err);
+      }
     });
     req.on('end', () => {
+      if (rejected) return;
       try { resolve(body ? JSON.parse(body) : {}); }
       catch (_) { reject(new Error('Invalid JSON payload')); }
     });
-    req.on('error', reject);
+    req.on('error', err => {
+      if (rejected) return;
+      rejected = true;
+      reject(err);
+    });
   });
 }
 
@@ -75,6 +91,17 @@ function sendJson(res, status, payload) {
     'Cache-Control': 'no-store'
   });
   res.end(JSON.stringify(payload));
+}
+
+function normalizeSeatGrades(rawGrades) {
+  if (!rawGrades || typeof rawGrades !== 'object' || Array.isArray(rawGrades)) return null;
+  const out = {};
+  for (const [k, v] of Object.entries(rawGrades)) {
+    const canonical = accounting.normalizeSeatId(k);
+    if (!canonical) continue;
+    out[canonical] = scorecard.normalizeGradeEntry(v);
+  }
+  return Object.keys(out).length > 0 ? out : null;
 }
 
 function createAppServer(options = {}) {
@@ -141,6 +168,10 @@ function createAppServer(options = {}) {
     return Array.from(byId.values()).sort((a, b) => a.seat_no - b.seat_no);
   }
 
+  function computeCurrentScorecards(st) {
+    return scorecard.computeScorecards(st, getCurrentAdvisors(), committee.WEIGHT_MATRICES);
+  }
+
   async function ensureQuotes(force = false) {
     const now = Date.now();
     const ttl = force ? 3000 : 60000;
@@ -173,7 +204,7 @@ function createAppServer(options = {}) {
         return sendJson(res, 200, {
           ok: true,
           app: 'seat-zero',
-          version: '1.1.0',
+          version: APP_VERSION,
           demoMode,
           dataDir: demoMode ? 'memory (demo)' : paths.base,
           xlsxAvailable: exporter.xlsxAvailable,
@@ -185,18 +216,37 @@ function createAppServer(options = {}) {
         const force = urlObj.searchParams.get('force') === '1';
         const q = await ensureQuotes(force);
         const st = loadCurrentState();
-        const dash = accounting.computeDashboard(st, q);
-        dash.advisors = getCurrentAdvisors();
+        const advisors = getCurrentAdvisors();
+        const dash = accounting.computeDashboard(st, q, {
+          advisors,
+          weightMatrices: committee.WEIGHT_MATRICES
+        });
+        dash.advisors = advisors;
         dash.weightMatrices = committee.WEIGHT_MATRICES;
         dash.presets = store.listPresets();
         dash.backups = demoMode ? [] : store.listBackups(paths);
         dash.runtime = {
           demoMode,
-          version: '1.1.0',
+          version: APP_VERSION,
           dataDir: demoMode ? 'in-memory demo' : paths.base,
           xlsxAvailable: exporter.xlsxAvailable
         };
         return sendJson(res, 200, dash);
+      }
+
+      if (pathname === '/api/scorecards' && req.method === 'GET') {
+        const q = await ensureQuotes(false);
+        const st = loadCurrentState();
+        const advisors = getCurrentAdvisors();
+        const dash = accounting.computeDashboard(st, q, {
+          advisors,
+          weightMatrices: committee.WEIGHT_MATRICES
+        });
+        return sendJson(res, 200, {
+          ok: true,
+          scorecards: dash.scorecards,
+          postMortem: dash.postMortem
+        });
       }
 
       if (pathname === '/api/presets' && req.method === 'GET') {
@@ -205,42 +255,80 @@ function createAppServer(options = {}) {
 
       if (pathname === '/api/preset/load' && req.method === 'POST') {
         const body = await parseJsonBody(req);
-        activePreset = String(body.preset_id || 'fomo_engineer');
-        const loaded = store.loadPreset(activePreset);
-        saveCurrentState(loaded, `preset_${activePreset}`);
+        const nextPreset = String(body.preset_id || 'fomo_engineer');
+        await withStateWrite(`preset_${nextPreset}`, fresh => {
+          const loaded = store.loadPreset(nextPreset);
+          for (const key of Object.keys(fresh)) delete fresh[key];
+          Object.assign(fresh, loaded);
+          activePreset = nextPreset;
+        });
         quoteCache.fetchedAt = 0;
         return sendJson(res, 200, { ok: true, preset_id: activePreset });
       }
 
       if (pathname === '/api/advisors' && req.method === 'GET') {
+        const st = loadCurrentState();
+        const advisors = getCurrentAdvisors();
+        const scorecards = scorecard.computeScorecards(st, advisors, committee.WEIGHT_MATRICES);
         return sendJson(res, 200, {
-          advisors: getCurrentAdvisors(),
-          weightMatrices: committee.WEIGHT_MATRICES
+          advisors,
+          weightMatrices: committee.WEIGHT_MATRICES,
+          scorecards
         });
       }
 
       if (pathname === '/api/advisors' && req.method === 'POST') {
         const body = await parseJsonBody(req);
-        if (!body.id || !body.prompt) {
-          return sendJson(res, 400, { error: 'Advisor id and prompt are required' });
+        if (!String(body.prompt || '').trim()) {
+          return sendJson(res, 400, { error: 'Advisor prompt is required' });
         }
+
         if (demoMode) {
-          const saved = { ...body, is_custom: true };
+          const saved = store.prepareCustomAdvisorPayload(body, getCurrentAdvisors(), store.listDefaultAdvisors());
           memoryCustomAdvisors.set(saved.id, saved);
-          return sendJson(res, 200, { ok: true, advisor: saved });
+          return sendJson(res, 200, { ok: true, advisor: saved, advisors: getCurrentAdvisors() });
         }
+
         const saved = store.saveCustomAdvisor(paths, body);
-        return sendJson(res, 200, { ok: true, advisor: saved });
+        return sendJson(res, 200, { ok: true, advisor: saved, advisors: getCurrentAdvisors() });
+      }
+
+      if (
+        (pathname === '/api/advisors/delete' && req.method === 'POST') ||
+        (pathname.startsWith('/api/advisors/') && req.method === 'DELETE')
+      ) {
+        let rawId = '';
+        if (req.method === 'DELETE') {
+          rawId = decodeURIComponent(pathname.slice('/api/advisors/'.length));
+        } else {
+          const body = await parseJsonBody(req);
+          rawId = body.id;
+        }
+        const safeId = store.assertSafeAdvisorId(rawId);
+        if (demoMode) {
+          const defaults = store.listDefaultAdvisors();
+          if (defaults.some(d => d.id === safeId)) {
+            return sendJson(res, 400, { error: `Cannot delete built-in default advisor "${safeId}". Use reset instead.` });
+          }
+          if (!memoryCustomAdvisors.has(safeId)) {
+            return sendJson(res, 404, { error: `Custom advisor not found: ${safeId}` });
+          }
+          memoryCustomAdvisors.delete(safeId);
+          return sendJson(res, 200, { ok: true, deleted: true, id: safeId, advisors: getCurrentAdvisors() });
+        }
+        const out = store.deleteCustomAdvisor(paths, safeId);
+        return sendJson(res, 200, { ok: true, ...out, advisors: getCurrentAdvisors() });
       }
 
       if (pathname === '/api/advisors/reset' && req.method === 'POST') {
         const body = await parseJsonBody(req);
+        const safeId = store.assertSafeAdvisorId(body.id);
         if (demoMode) {
-          memoryCustomAdvisors.delete(body.id);
-          const restored = getCurrentAdvisors().find(a => a.id === body.id) || null;
+          memoryCustomAdvisors.delete(safeId);
+          const restored = getCurrentAdvisors().find(a => a.id === safeId) || null;
           return sendJson(res, 200, { ok: true, advisor: restored });
         }
-        const restored = store.resetAdvisorToDefault(paths, body.id);
+        const restored = store.resetAdvisorToDefault(paths, safeId);
         return sendJson(res, 200, { ok: true, advisor: restored });
       }
 
@@ -287,7 +375,7 @@ function createAppServer(options = {}) {
         return sendJson(res, 200, gr);
       }
 
-      // Run AI Investment Committee (all async I/O completes BEFORE serialized state write to prevent lost updates)
+      // Run AI Investment Committee (4-Stage Swarm Engine; async I/O completes BEFORE serialized state write)
       if (pathname === '/api/committee/run' && req.method === 'POST') {
         const body = await parseJsonBody(req);
         const symbol = String(body.symbol || '').trim().toUpperCase();
@@ -298,8 +386,11 @@ function createAppServer(options = {}) {
 
         const q = await ensureQuotes(false);
         const readSnap = loadCurrentState();
-        const dash = accounting.computeDashboard(readSnap, q);
         const advisors = getCurrentAdvisors();
+        const dash = accounting.computeDashboard(readSnap, q, {
+          advisors,
+          weightMatrices: committee.WEIGHT_MATRICES
+        });
         const existingPos = readSnap.positions.find(p => p.symbol.toUpperCase() === symbol) || null;
         const factPack = body.fact_pack || (offlineMode
           ? {
@@ -324,6 +415,7 @@ function createAppServer(options = {}) {
           factPack,
           dashboard: dash,
           advisors,
+          scorecards: dash.scorecards,
           guardrails,
           lang: body.lang === 'zh' ? 'zh' : 'en'
         };
@@ -352,11 +444,16 @@ function createAppServer(options = {}) {
             topic,
             background: body.background || '',
             desk: body.desk_type || 'growth',
-            debate_mode: result.mode || 'behavioral_preflight',
+            debate_mode: result.debate_mode || result.mode || 'swarm_4stage_preflight',
+            rounds_executed: result.rounds_executed || 1,
+            revision_rounds: result.revision_rounds || 0,
             decision_type: result.decision_type || 'neutral',
             action: result.action || 'WAIT',
             verdict: result.verdict || '',
             commander_reason: result.commander_reason || '',
+            red_team: result.red_team || null,
+            price_ladder: result.price_ladder || null,
+            effective_weights: result.effective_weights || null,
             review_target_date: new Date(Date.now() + 30 * 86400000).toISOString().slice(0, 10),
             opinions: result.opinions || [],
             review: { status: 'pending', reviewed_at: '', price_after: '', best_seats: [], note: '' }
@@ -366,7 +463,17 @@ function createAppServer(options = {}) {
           });
         }
 
-        return sendJson(res, 200, { ok: true, result, session: savedSession, fact_pack: factPack, guardrails });
+        const latestScorecards = computeCurrentScorecards(loadCurrentState());
+        return sendJson(res, 200, {
+          ok: true,
+          result,
+          session: savedSession,
+          red_team: result.red_team || null,
+          price_ladder: result.price_ladder || null,
+          scorecards: latestScorecards,
+          fact_pack: factPack,
+          guardrails
+        });
       }
 
       if (pathname === '/api/committee' && req.method === 'POST') {
@@ -396,10 +503,13 @@ function createAppServer(options = {}) {
           background: String(body.background || '').trim(),
           desk: body.desk || 'growth',
           debate_mode: body.debate_mode || 'mcp_agent',
+          rounds_executed: Number(body.rounds_executed) || 1,
           decision_type: dType,
           action: actionStr || dType.toUpperCase(),
           verdict: String(body.verdict || '').trim(),
           commander_reason: String(body.commander_reason || body.verdict || '').trim(),
+          red_team: body.red_team || null,
+          price_ladder: body.price_ladder || null,
           review_target_date: body.review_target_date || new Date(Date.now() + 30 * 86400000).toISOString().slice(0, 10),
           opinions: Array.isArray(body.opinions) ? body.opinions : [],
           review: { status: 'pending', reviewed_at: '', price_after: '', best_seats: [], note: '' }
@@ -423,6 +533,7 @@ function createAppServer(options = {}) {
           const canonicalSeats = Array.isArray(body.best_seats)
             ? [...new Set(body.best_seats.map(accounting.normalizeSeatId).filter(Boolean))]
             : [];
+          const normalizedGrades = normalizeSeatGrades(body.seat_grades);
           item.review = {
             status,
             reviewed_at: status === 'pending' ? '' : new Date().toISOString().slice(0, 10),
@@ -430,9 +541,19 @@ function createAppServer(options = {}) {
             best_seats: canonicalSeats,
             note: String(body.note || '').trim()
           };
+          if (normalizedGrades) {
+            item.review.seat_grades = normalizedGrades;
+          }
           return item;
         });
-        return sendJson(res, 200, { ok: true, session });
+        const latestScorecards = computeCurrentScorecards(loadCurrentState());
+        return sendJson(res, 200, {
+          ok: true,
+          session,
+          red_team: session.red_team || null,
+          price_ladder: session.price_ladder || null,
+          scorecards: latestScorecards
+        });
       }
 
       if (pathname === '/api/trade' && req.method === 'POST') {
@@ -479,54 +600,65 @@ function createAppServer(options = {}) {
 
       if (pathname === '/api/position/rules' && req.method === 'POST') {
         const body = await parseJsonBody(req);
-        const st = loadCurrentState();
-        const pos = st.positions.find(p => p.id === body.id);
-        if (!pos) return sendJson(res, 404, { error: 'Position not found' });
-        if (body.desk) pos.desk = body.desk;
-        if (body.stop_loss !== undefined) pos.stop_loss = body.stop_loss || null;
-        if (body.take_profit !== undefined) pos.take_profit = body.take_profit || null;
-        if (body.review_due !== undefined) pos.review_due = body.review_due || null;
-        if (body.alert_status) pos.alert_status = body.alert_status;
-        saveCurrentState(st, 'position_rules');
+        const pos = await withStateWrite('position_rules', fresh => {
+          const target = (fresh.positions || []).find(p => p.id === body.id);
+          if (!target) {
+            const err = new Error('Position not found');
+            err.statusCode = 404;
+            throw err;
+          }
+          if (body.desk) target.desk = body.desk;
+          if (body.stop_loss !== undefined) target.stop_loss = body.stop_loss || null;
+          if (body.take_profit !== undefined) target.take_profit = body.take_profit || null;
+          if (body.review_due !== undefined) target.review_due = body.review_due || null;
+          if (body.alert_status) target.alert_status = body.alert_status;
+          if (body.decision_source) target.decision_source = accounting.normalizeDecisionSource(body.decision_source);
+          return target;
+        });
         return sendJson(res, 200, { ok: true, position: pos });
       }
 
       if (pathname === '/api/knowhow' && req.method === 'POST') {
         const body = await parseJsonBody(req);
-        const st = loadCurrentState();
-        st.know_how = st.know_how || [];
-        if (body.id) {
-          const item = st.know_how.find(x => x.id === body.id);
-          if (!item) return sendJson(res, 404, { error: 'Know-how entry not found' });
-          if (body.category) item.category = body.category;
-          if (body.stage) item.stage = body.stage;
-          if (body.title !== undefined) item.title = String(body.title).trim();
-          if (body.detail !== undefined) item.detail = String(body.detail).trim();
-          if (body.examples !== undefined) item.examples = String(body.examples).trim();
-          saveCurrentState(st, 'knowhow_edit');
-          return sendJson(res, 200, { ok: true, item });
+        if (!body.id && !String(body.title || '').trim()) {
+          return sendJson(res, 400, { error: 'Title is required' });
         }
-        const title = String(body.title || '').trim();
-        if (!title) return sendJson(res, 400, { error: 'Title is required' });
-        const item = {
-          id: 'kh_' + Date.now(),
-          date: new Date().toISOString().slice(0, 10),
-          category: body.category || 'Behavior & Sizing',
-          stage: body.stage || 'seed',
-          title,
-          detail: String(body.detail || '').trim(),
-          examples: String(body.examples || '').trim()
-        };
-        st.know_how = [item, ...st.know_how];
-        saveCurrentState(st, 'knowhow_add');
+        const item = await withStateWrite(body.id ? 'knowhow_edit' : 'knowhow_add', fresh => {
+          fresh.know_how = fresh.know_how || [];
+          if (body.id) {
+            const existing = fresh.know_how.find(x => x.id === body.id);
+            if (!existing) {
+              const err = new Error('Know-how entry not found');
+              err.statusCode = 404;
+              throw err;
+            }
+            if (body.category) existing.category = body.category;
+            if (body.stage) existing.stage = body.stage;
+            if (body.title !== undefined) existing.title = String(body.title).trim();
+            if (body.detail !== undefined) existing.detail = String(body.detail).trim();
+            if (body.examples !== undefined) existing.examples = String(body.examples).trim();
+            return existing;
+          }
+          const created = {
+            id: 'kh_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
+            date: new Date().toISOString().slice(0, 10),
+            category: body.category || 'Behavior & Sizing',
+            stage: body.stage || 'seed',
+            title: String(body.title || '').trim(),
+            detail: String(body.detail || '').trim(),
+            examples: String(body.examples || '').trim()
+          };
+          fresh.know_how = [created, ...fresh.know_how];
+          return created;
+        });
         return sendJson(res, 200, { ok: true, item });
       }
 
       if (pathname === '/api/knowhow/delete' && req.method === 'POST') {
         const body = await parseJsonBody(req);
-        const st = loadCurrentState();
-        st.know_how = (st.know_how || []).filter(x => x.id !== body.id);
-        saveCurrentState(st, 'knowhow_del');
+        await withStateWrite('knowhow_del', fresh => {
+          fresh.know_how = (fresh.know_how || []).filter(x => x.id !== body.id);
+        });
         return sendJson(res, 200, { ok: true });
       }
 
@@ -534,7 +666,10 @@ function createAppServer(options = {}) {
         const format = urlObj.searchParams.get('format') || 'auto';
         const q = await ensureQuotes(false);
         const st = loadCurrentState();
-        const dash = accounting.computeDashboard(st, q);
+        const dash = accounting.computeDashboard(st, q, {
+          advisors: getCurrentAdvisors(),
+          weightMatrices: committee.WEIGHT_MATRICES
+        });
         const out = exporter.exportLedgerBundle(paths.exportsDir, dash, format);
         const buf = fs.readFileSync(out.path);
         res.writeHead(200, {
@@ -576,11 +711,11 @@ if (require.main === module) {
   const server = createAppServer(opts);
   server.listen(opts.port, opts.host, () => {
     const url = `http://${opts.host}:${opts.port}`;
-    console.log(`\n  Seat Zero v1.1.0 running at ${url}`);
+    console.log(`\n  Seat Zero v${APP_VERSION} running at ${url}`);
     console.log(`  Mode: ${opts.demo ? 'In-Memory Demo' : 'Local-First Private Ledger'}`);
     if (!opts.demo) console.log(`  Data Dir: ${store.resolveDataDir(opts.dataDir)}`);
     console.log('  Press Ctrl+C to stop.\n');
   });
 }
 
-module.exports = { createAppServer, parseArgs, isLocalOriginAllowed };
+module.exports = { createAppServer, parseArgs, isLocalOriginAllowed, APP_VERSION };

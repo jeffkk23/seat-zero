@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Seat Zero · Personal AI Investment Committee</title>
+  <title>Seat Zero · Personal AI Investment Committee V2.0</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="styles.css" />
 </head>
@@ -11,8 +11,8 @@
   <!-- Demo Preset Switcher Banner (shown in Demo / Static Preview mode) -->
   <div class="demo-banner hidden" id="demoBanner">
     <div class="demo-banner-left">
-      <span class="demo-pill" id="demoPillText">INTERACTIVE DEMO</span>
-      <span id="demoBannerDesc">Zero-install preview with simulated portfolios. Switch personas to see Seat #0 in action:</span>
+      <span class="demo-pill" id="demoPillText">INTERACTIVE DEMO · V2.0</span>
+      <span id="demoBannerDesc">Zero-install preview · Switch personas:</span>
     </div>
     <div class="preset-tabs" id="presetTabs"></div>
   </div>
@@ -24,7 +24,7 @@
         <img src="favicon.svg" alt="Seat Zero" class="sb-logo" />
         <div>
           <div class="sb-wordmark">Seat Zero</div>
-          <div class="sb-sub">DECISION GOVERNANCE OS</div>
+          <div class="sb-sub">SWARM GOVERNANCE · V2.0</div>
         </div>
       </div>
 
@@ -45,16 +45,21 @@
           <span class="nav-badge" id="navCntAmmo">0</span>
         </button>
 
-        <div class="nav-group-lbl" data-i18n="nav_group_committee">Committee &amp; Audit</div>
+        <div class="nav-group-lbl" data-i18n="nav_group_committee">Swarm &amp; Governance</div>
+        <button class="nav-item" data-page="swarm">
+          <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="5" r="2.2"/><circle cx="5" cy="18" r="2.2"/><circle cx="19" cy="18" r="2.2"/><path d="M12 7.2v4.3M12 11.5l-5.3 4.8M12 11.5l5.3 4.8"/></svg>
+          <span data-i18n="nav_swarm">Swarm Arena</span>
+          <span class="nav-badge nav-badge-new" id="navCntSwarm">NEW</span>
+        </button>
         <button class="nav-item" data-page="debates">
           <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8"/><path d="M8 13h5"/></svg>
-          <span data-i18n="nav_debates">Decisions &amp; Grading</span>
+          <span data-i18n="nav_debates">Decisions &amp; Post-Mortem</span>
           <span class="nav-badge" id="navCntDebates">0</span>
         </button>
         <button class="nav-item" data-page="advisors">
           <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="3"/><path d="M5 20a7 7 0 0 1 14 0"/><circle cx="19" cy="9" r="2"/><circle cx="5" cy="9" r="2"/></svg>
-          <span data-i18n="nav_advisors">Advisor Cockpit</span>
-          <span class="nav-badge" id="navCntSeats">1+5</span>
+          <span data-i18n="nav_advisors">Scorecards &amp; Seats</span>
+          <span class="nav-badge" id="navCntSeats">1+5+R</span>
         </button>
         <button class="nav-item" data-page="knowhow">
           <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/><path d="M9 21h6"/></svg>
@@ -85,7 +90,7 @@
       <header class="page-header">
         <div>
           <h1 id="pageTitle">Overview</h1>
-          <p id="pageDesc">Portfolio net worth, dry powder tiers, behavioral guardrails, and committee accuracy.</p>
+          <p id="pageDesc">Portfolio net worth, dry powder tiers, behavioral guardrails, and swarm governance accuracy.</p>
         </div>
         <div class="header-actions">
           <div class="seg-switch" id="langSwitch">
@@ -97,12 +102,15 @@
             <button class="seg-btn" data-cur="CNY">¥ CNY</button>
           </div>
           <button class="btn btn-secondary" id="btnOpenTrade" data-i18n="btn_trade">+ Trade</button>
-          <button class="btn btn-primary" id="btnOpenDebate" data-i18n="btn_convene">+ Convene Committee</button>
+          <button class="btn btn-primary" id="btnOpenDebate" data-i18n="btn_convene">+ Run 4-Stage Swarm</button>
         </div>
       </header>
 
       <!-- PAGE 1: OVERVIEW -->
       <section id="page-overview" class="page-section">
+        <!-- V2.0 Swarm Status & Post-Mortem Entry Banner -->
+        <div class="v2-entry-strip" id="ovSwarmBanner"></div>
+
         <div class="overview-grid">
           <article class="card">
             <div class="nw-top">
@@ -163,7 +171,7 @@
                   <div class="kpi-mini-sub" id="ovGradedSub">--</div>
                 </div>
                 <div class="kpi-mini">
-                  <div class="kpi-mini-lbl" data-i18n="stat_best_seat">Top Advisor</div>
+                  <div class="kpi-mini-lbl" data-i18n="stat_best_seat">MVP Scorecard Seat</div>
                   <div class="kpi-mini-val" id="ovTopSeat" style="font-size:13px;line-height:1.3;">--</div>
                   <div class="kpi-mini-sub" id="ovTopSeatSub">--</div>
                 </div>
@@ -171,8 +179,8 @@
               <div id="ovLatestVerdict" style="margin-top:12px;"></div>
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
-              <button class="btn btn-primary" style="flex:1;justify-content:center;" onclick="openDebateModal()" data-i18n="btn_convene_now">+ Run Committee Debate</button>
-              <button class="btn btn-secondary" onclick="goPage('advisors')" data-i18n="btn_edit_prompts">Customize Prompts</button>
+              <button class="btn btn-primary" style="flex:1;justify-content:center;" onclick="goPage('swarm')" data-i18n="btn_open_arena">Open Swarm Arena</button>
+              <button class="btn btn-secondary" onclick="goPage('advisors')" data-i18n="btn_view_scorecards">Scorecards</button>
             </div>
           </article>
         </div>
@@ -201,7 +209,40 @@
         </article>
       </section>
 
-      <!-- PAGE 2: DECISIONS & GRADING -->
+      <!-- PAGE 2 (NEW V2.0): SWARM ARENA (4-STAGE ISOLATED MULTI-AGENT PIPELINE) -->
+      <section id="page-swarm" class="page-section hidden">
+        <div class="card swarm-toolbar">
+          <div class="swarm-toolbar-left">
+            <div class="field" style="min-width:290px;flex:1;">
+              <label data-i18n="swarm_select_lbl">Select 4-Stage Swarm Case</label>
+              <select id="swarmSessionSelect" onchange="selectSwarmSession(this.value)"></select>
+            </div>
+          </div>
+          <div class="swarm-toolbar-actions">
+            <button class="btn btn-featured-p0 hidden" id="btnFeaturedP0" onclick="jumpToFeaturedP0()" data-i18n="btn_featured_p0">🔥 Featured P0 Catch</button>
+            <button class="btn btn-accent" id="btnSwarmReplay" onclick="startSwarmReplay()" data-i18n="btn_swarm_replay">Step-by-Step Swarm Replay</button>
+            <button class="btn btn-secondary" id="btnSwarmShowAll" onclick="showAllSwarmPhases()" data-i18n="btn_swarm_show_all">Show All Phases</button>
+            <button class="btn btn-primary" id="btnSwarmNew" onclick="openDebateModal()" data-i18n="btn_swarm_new">+ Run New 4-Stage Swarm</button>
+          </div>
+        </div>
+
+        <!-- 4-Stage Pipeline Progress Bar -->
+        <div class="swarm-pipeline" id="swarmPipelineBar"></div>
+
+        <!-- Phase 0: Neutral Fact Base & Effective Weights -->
+        <article class="card swarm-phase-card" id="swarmPhase0"></article>
+
+        <!-- Phase 1: Isolated Blind Opinions Grid -->
+        <article class="card swarm-phase-card" id="swarmPhase1"></article>
+
+        <!-- Phase 2: Seat R Independent Red-Team Audit -->
+        <article class="card swarm-phase-card swarm-redteam-card" id="swarmPhase2"></article>
+
+        <!-- Phase 3: Seat #0 3-Sentence Verdict + Anti-Paralysis Price Ladder -->
+        <article class="card swarm-phase-card" id="swarmPhase3"></article>
+      </section>
+
+      <!-- PAGE 3: DECISIONS & POST-MORTEM -->
       <section id="page-debates" class="page-section hidden">
         <div class="stats-4">
           <div class="stat-card">
@@ -217,49 +258,67 @@
             <div class="stat-num tabular" id="stPending">0</div>
           </div>
           <div class="stat-card">
-            <div class="eyebrow" data-i18n="stat_best_seat">Most Accurate Seat</div>
+            <div class="eyebrow" data-i18n="stat_best_seat">MVP Scorecard Seat</div>
             <div class="stat-num" id="stBestSeat" style="font-size:15px;margin-top:8px;">--</div>
+          </div>
+        </div>
+
+        <!-- V2.0 Decision Source Post-Mortem Card -->
+        <article class="card pm-card" id="postMortemCard"></article>
+
+        <div class="card-head" style="margin-bottom:12px;">
+          <div>
+            <span class="card-title" data-i18n="debates_list_title">Committee Decision Audit Trail</span>
+            <span class="field-hint" style="margin-left:8px;" data-i18n="debates_list_hint">Click any row to inspect Seat #0 verdict, Seat R red-team findings, price ladder, and run 4D seat grading.</span>
+          </div>
+          <button class="btn btn-primary btn-sm" onclick="openDebateModal()" data-i18n="btn_convene">+ Run 4-Stage Swarm</button>
+        </div>
+        <div class="debate-list" id="debateList"></div>
+      </section>
+
+      <!-- PAGE 4: SCORECARDS & SEATS (BASEBALL SCORECARDS + CUSTOM RECRUITMENT) -->
+      <section id="page-advisors" class="page-section hidden">
+        <div class="seat0-hero" id="seat0Hero"></div>
+
+        <!-- V2.0 Advisor Baseball Scorecards Leaderboard -->
+        <article class="card" id="scorecardSection" style="margin-bottom:18px;">
+          <div class="card-head" style="margin-bottom:12px;flex-wrap:wrap;">
+            <div>
+              <span class="card-title" data-i18n="sc_title">Advisor Baseball Scorecards</span>
+              <span class="field-hint" style="margin-left:8px;" data-i18n="sc_desc">Bayesian shrinkage multipliers (0.50x–1.50x). Probation seats lock at 1.00x until 5 graded sessions.</span>
+            </div>
+            <button class="btn btn-primary btn-sm" onclick="openRecruitModal()" data-i18n="btn_recruit">+ Recruit Custom Seat</button>
+          </div>
+          <div class="scorecard-grid" id="scorecardsGrid"></div>
+        </article>
+
+        <!-- Dynamic Authority Weighting Matrix (Base -> Effective) -->
+        <div class="card" style="margin-bottom:18px;">
+          <div class="card-head" style="margin-bottom:10px;flex-wrap:wrap;">
+            <div>
+              <span class="card-title" data-i18n="matrix_title">Dynamic Authority Weighting Matrix (Base → Effective Weight)</span>
+              <span class="field-hint" style="margin-left:8px;" data-i18n="matrix_sub">Effective Weight = Normalize(Base Weight × Baseball Scorecard Multiplier). Zero-veto guardrails stay 0%.</span>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table id="matrixTable">
+              <thead id="matrixHead"></thead>
+              <tbody id="matrixBody"></tbody>
+            </table>
           </div>
         </div>
 
         <div class="card-head" style="margin-bottom:12px;">
           <div>
-            <span class="card-title" data-i18n="debates_list_title">Committee Decision Audit Trail</span>
-            <span class="field-hint" style="margin-left:8px;" data-i18n="debates_list_hint">Click any row to inspect Seat #0 verdict, opposing advisors, and grade real-world outcome.</span>
+            <span class="card-title" data-i18n="seats_roster_title">Active Committee Roster &amp; Private Prompt Overlays</span>
+            <span class="field-hint" style="margin-left:8px;" data-i18n="seats_roster_hint">Includes specialist seats (#1–#N) and independent Seat R Red-Team auditor.</span>
           </div>
-          <button class="btn btn-primary btn-sm" onclick="openDebateModal()" data-i18n="btn_convene">+ Convene Committee</button>
-        </div>
-        <div class="debate-list" id="debateList"></div>
-      </section>
-
-      <!-- PAGE 3: ADVISOR COCKPIT (CUSTOMIZABLE PROMPTS + SEAT #0 WIZARD) -->
-      <section id="page-advisors" class="page-section hidden">
-        <div class="seat0-hero" id="seat0Hero"></div>
-        <div class="card" style="margin-bottom:16px;">
-          <div class="card-head" style="margin-bottom:10px;">
-            <span class="card-title" data-i18n="matrix_title">Dynamic Authority Weighting Matrix (Never Average Conflicting Styles)</span>
-          </div>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th data-i18n="mx_species">Asset Species / Scenario</th>
-                  <th class="r">#1 Value</th>
-                  <th class="r">#2 Macro</th>
-                  <th class="r">#3 Momentum</th>
-                  <th class="r">#4 Odds</th>
-                  <th class="r">#5 Growth</th>
-                  <th data-i18n="mx_veto">Zero-Veto Guardrail</th>
-                </tr>
-              </thead>
-              <tbody id="matrixBody"></tbody>
-            </table>
-          </div>
+          <button class="btn btn-secondary btn-sm" onclick="openRecruitModal()" data-i18n="btn_recruit">+ Recruit Custom Seat</button>
         </div>
         <div class="advisors-grid" id="advisorsGrid"></div>
       </section>
 
-      <!-- PAGE 4: POSITIONS -->
+      <!-- PAGE 5: POSITIONS -->
       <section id="page-positions" class="page-section hidden">
         <div class="card">
           <div class="card-head">
@@ -295,7 +354,7 @@
         </div>
       </section>
 
-      <!-- PAGE 5: CASH & FLOWS -->
+      <!-- PAGE 6: CASH & FLOWS -->
       <section id="page-ammo" class="page-section hidden">
         <div class="overview-grid">
           <article class="card">
@@ -341,7 +400,7 @@
         </div>
       </section>
 
-      <!-- PAGE 6: PERSONAL KNOW-HOW -->
+      <!-- PAGE 7: PERSONAL KNOW-HOW -->
       <section id="page-knowhow" class="page-section hidden">
         <div class="card-head">
           <div>
@@ -353,7 +412,7 @@
         <div class="kh-grid" id="khGrid"></div>
       </section>
 
-      <!-- PAGE 7: LEDGER & MCP -->
+      <!-- PAGE 8: LEDGER & MCP -->
       <section id="page-ledger" class="page-section hidden">
         <div class="overview-grid">
           <article class="card">
@@ -406,6 +465,7 @@
                   <th data-i18n="th_date">Time</th>
                   <th data-i18n="th_action">Action</th>
                   <th data-i18n="th_symbol">Symbol</th>
+                  <th data-i18n="th_source">Source</th>
                   <th class="r" data-i18n="th_qty">Qty</th>
                   <th class="r" data-i18n="th_price">Price</th>
                   <th class="r" data-i18n="th_realized">Realized PnL</th>
@@ -424,14 +484,24 @@
     </main>
   </div>
 
-  <!-- MODAL 1: CONVENE INVESTMENT COMMITTEE -->
+  <!-- MODAL 1: CONVENE 4-STAGE ISOLATED SWARM -->
   <div class="modal-backdrop hidden" id="debateModal">
     <div class="modal-box modal-wide">
       <div class="modal-head">
-        <h3 data-i18n="md_debate_title">Convene Seat Zero Investment Committee</h3>
+        <h3 data-i18n="md_debate_title">Run 4-Stage Isolated Swarm Committee</h3>
         <button class="modal-close" onclick="closeModal('debateModal')">&times;</button>
       </div>
       <div class="modal-body">
+        <div class="swarm-modal-flow">
+          <span class="flow-chip"><strong>P0</strong> <span data-i18n="flow_p0">Fact Base &amp; Effective Weights</span></span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-chip"><strong>P1</strong> <span data-i18n="flow_p1">N Blind Seats</span></span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-chip flow-chip-red"><strong>P2</strong> <span data-i18n="flow_p2">Seat R Red-Team</span></span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-chip flow-chip-dark"><strong>P3</strong> <span data-i18n="flow_p3">Seat #0 + Ladder</span></span>
+        </div>
+
         <div class="fg-2">
           <div class="field">
             <label data-i18n="lbl_symbol">Ticker Symbol</label>
@@ -440,10 +510,10 @@
           <div class="field">
             <label data-i18n="lbl_species">Asset Species (Sets Dynamic Weights)</label>
             <select id="dbDeskType">
-              <option value="growth">High-Growth Tech / AI (Seat #1 0% Veto)</option>
-              <option value="safety">Safety / Core Anchor (Seat #3 0% Veto)</option>
-              <option value="momentum">Momentum Swing / Catalyst (Seats #1 &amp; #5 0% Veto)</option>
-              <option value="bagholder">Deep Drawdown Settlement (Empty-Hand Test)</option>
+              <option value="growth" data-i18n="opt_desk_growth">High-Growth Tech / AI (Seat #1 0% Veto)</option>
+              <option value="safety" data-i18n="opt_desk_safety">Safety / Core Anchor (Seat #3 0% Veto)</option>
+              <option value="momentum" data-i18n="opt_desk_momentum">Momentum Swing / Catalyst (Seats #1 &amp; #5 0% Veto)</option>
+              <option value="bagholder" data-i18n="opt_desk_bagholder">Deep Drawdown Settlement (Empty-Hand Test)</option>
             </select>
           </div>
         </div>
@@ -456,27 +526,34 @@
           <textarea id="dbBackground" placeholder="e.g. Feeling FOMO watching it bounce +7% above my exit price..."></textarea>
         </div>
 
+        <div style="display:flex;gap:16px;flex-wrap:wrap;">
+          <label class="inline-check">
+            <input type="checkbox" id="dbEnableRedTeam" checked />
+            <span data-i18n="lbl_enable_redteam">Enable Seat R Independent Red-Team Audit (capped at 2 rounds)</span>
+          </label>
+          <label class="inline-check">
+            <input type="checkbox" id="dbIsolatedMode" checked />
+            <span data-i18n="lbl_isolated_mode">4-Stage Isolated Swarm (Blind seats → Red-Team → Seat #0 + Price Ladder)</span>
+          </label>
+        </div>
+
         <details style="border:1px solid var(--border);border-radius:10px;padding:10px 14px;background:var(--surface-subtle);">
           <summary style="cursor:pointer;font-weight:700;font-size:12.5px;" data-i18n="lbl_llm_opt">Optional: Connect Live OpenAI-Compatible Endpoint (Ollama / LM Studio / OpenAI / DeepSeek)</summary>
           <div class="fg-2" style="margin-top:10px;">
             <div class="field">
-              <label>Base URL (leave blank for instant built-in simulation)</label>
+              <label data-i18n="lbl_llm_url">Base URL (leave blank for instant 4-stage swarm simulation)</label>
               <input id="dbLlmUrl" placeholder="http://127.0.0.1:11434/v1 or https://api.openai.com/v1" />
             </div>
             <div class="field">
-              <label>Model Name</label>
+              <label data-i18n="lbl_llm_model">Model Name</label>
               <input id="dbLlmModel" placeholder="e.g. qwen2.5:32b, gpt-4o-mini" />
             </div>
           </div>
           <div class="field" style="margin-top:8px;">
-            <label>API Key (optional for local Ollama / LM Studio; kept only in browser memory)</label>
+            <label data-i18n="lbl_llm_key">API Key (optional for local Ollama / LM Studio; kept only in browser memory)</label>
             <input id="dbLlmKey" type="password" placeholder="sk-..." />
           </div>
           <div style="display:flex;gap:16px;flex-wrap:wrap;margin-top:10px;">
-            <label class="inline-check">
-              <input type="checkbox" id="dbIsolatedMode" checked />
-              <span data-i18n="lbl_isolated_mode">True 2-Stage Isolated Debate (5 blind seats -> Seat #0 synthesis)</span>
-            </label>
             <label class="inline-check">
               <input type="checkbox" id="dbIncludeSec" />
               <span data-i18n="lbl_include_sec">Attach SEC EDGAR XBRL Real FCF (US stocks)</span>
@@ -488,29 +565,31 @@
       </div>
       <div class="modal-foot">
         <button class="btn btn-secondary" onclick="closeModal('debateModal')" data-i18n="btn_cancel">Cancel</button>
-        <button class="btn btn-primary" id="btnRunDebate" onclick="submitDebateRun()" data-i18n="btn_run_save">Run Debate &amp; Log Decision</button>
+        <button class="btn btn-primary" id="btnRunDebate" onclick="submitDebateRun()" data-i18n="btn_run_save">Run 4-Stage Swarm &amp; Open Arena</button>
       </div>
     </div>
   </div>
 
-  <!-- MODAL 2: GRADE / REVIEW HISTORICAL DECISION (FIXED CSS!) -->
+  <!-- MODAL 2: GRADE / REVIEW HISTORICAL DECISION (V2.0 4D SCORECARD GRADING) -->
   <div class="modal-backdrop hidden" id="reviewModal">
-    <div class="modal-box">
+    <div class="modal-box modal-wide">
       <div class="modal-head">
-        <h3 data-i18n="md_review_title">Grade Historical Decision (Market Accountability)</h3>
+        <h3 data-i18n="md_review_title">Grade Decision &amp; Update Advisor Scorecards</h3>
         <button class="modal-close" onclick="closeModal('reviewModal')">&times;</button>
       </div>
       <div class="modal-body">
         <input type="hidden" id="revSessionId" />
-        <div id="revSessionSummary" style="background:var(--surface-subtle);border:1px solid var(--border);border-radius:9px;padding:10px 12px;font-size:12.5px;"></div>
+        <div id="revSessionSummary" class="rev-summary-box"></div>
+        <div id="revSwarmContext" class="rev-swarm-context hidden"></div>
+
         <div class="fg-2">
           <div class="field">
             <label data-i18n="lbl_outcome">Grading Result</label>
             <select id="revStatus">
-              <option value="right">Right · Process &amp; Call Validated</option>
-              <option value="wrong">Wrong · Market Proved Us Wrong</option>
-              <option value="neutral">Neutral / Mixed</option>
-              <option value="pending">Pending Review</option>
+              <option value="right" data-i18n="opt_grade_right">Right · Process &amp; Call Validated</option>
+              <option value="wrong" data-i18n="opt_grade_wrong">Wrong · Market Proved Us Wrong</option>
+              <option value="neutral" data-i18n="opt_grade_neutral">Neutral / Mixed</option>
+              <option value="pending" data-i18n="opt_grade_pending">Pending Review</option>
             </select>
           </div>
           <div class="field">
@@ -518,10 +597,20 @@
             <input id="revPriceAfter" placeholder="e.g. $126.40 (-11.3%)" />
           </div>
         </div>
+
+        <!-- V2.0 4-Dimensional Seat Scoring Panel -->
         <div class="field">
-          <label data-i18n="lbl_best_seats">Which Advisors Were Most Accurate?</label>
+          <label data-i18n="lbl_4d_scoring">4D Advisor Scorecard Grading (Updates Multipliers Immediately)</label>
+          <p class="field-hint" data-i18n="lbl_4d_hint">Score each seat on Direction (-2 to +2), Lifesaver Medal (+1 for blocking a major trap), and Fact Penalty (-1 for hallucinated / wrong claims).</p>
+          <div class="four-dim-grid" id="revFourDimGrid"></div>
+        </div>
+
+        <!-- Keep legacy check-grid hidden or synced for backward compatibility -->
+        <div class="field hidden" id="revLegacyWrap">
+          <label data-i18n="lbl_best_seats">Most Accurate Advisors</label>
           <div class="check-grid" id="revSeatChecks"></div>
         </div>
+
         <div class="field">
           <label data-i18n="lbl_lesson">Post-Mortem Lesson</label>
           <textarea id="revNote" placeholder="What did real market action teach us about our process and dynamic weights?"></textarea>
@@ -529,7 +618,7 @@
       </div>
       <div class="modal-foot">
         <button class="btn btn-secondary" onclick="closeModal('reviewModal')" data-i18n="btn_cancel">Cancel</button>
-        <button class="btn btn-primary" onclick="submitReview()" data-i18n="btn_save_grade">Save Grade</button>
+        <button class="btn btn-primary" onclick="submitReview()" data-i18n="btn_save_grade">Save Grade &amp; Recalculate Multipliers</button>
       </div>
     </div>
   </div>
@@ -546,21 +635,21 @@
         <input type="hidden" id="advSeatNo" />
         <div class="fg-2">
           <div class="field">
-            <label>Name (中文)</label>
+            <label data-i18n="lbl_name_zh">Name (Chinese)</label>
             <input id="advNameZh" />
           </div>
           <div class="field">
-            <label>Name (English)</label>
+            <label data-i18n="lbl_name_en">Name (English)</label>
             <input id="advNameEn" />
           </div>
         </div>
         <div class="fg-2">
           <div class="field">
-            <label>Style Tag (中文)</label>
+            <label data-i18n="lbl_style_zh">Style Tag (Chinese)</label>
             <input id="advStyleZh" />
           </div>
           <div class="field">
-            <label>Style Tag (English)</label>
+            <label data-i18n="lbl_style_en">Style Tag (English)</label>
             <input id="advStyleEn" />
           </div>
         </div>
@@ -624,9 +713,9 @@
           <div class="field">
             <label data-i18n="th_action">Action</label>
             <select id="trAction">
-              <option value="buy">Buy / Add</option>
-              <option value="sell">Sell / Trim (Proportional PnL)</option>
-              <option value="settle">Full Settlement (Close 100%)</option>
+              <option value="buy" data-i18n="opt_tr_buy">Buy / Add</option>
+              <option value="sell" data-i18n="opt_tr_sell">Sell / Trim (Proportional PnL)</option>
+              <option value="settle" data-i18n="opt_tr_settle">Full Settlement (Close 100%)</option>
             </select>
           </div>
           <div class="field">
@@ -646,7 +735,7 @@
         </div>
         <div class="fg-2">
           <div class="field">
-            <label>Currency</label>
+            <label data-i18n="lbl_currency">Currency</label>
             <select id="trCurrency">
               <option value="USD">USD</option>
               <option value="CNY">CNY</option>
@@ -657,14 +746,25 @@
           <div class="field">
             <label data-i18n="th_desk">Desk</label>
             <select id="trDesk">
-              <option value="growth">Growth / Tactical</option>
-              <option value="safety">Safety / Core</option>
+              <option value="growth" data-i18n="opt_tr_growth">Growth / Tactical</option>
+              <option value="safety" data-i18n="opt_tr_safety">Safety / Core</option>
             </select>
           </div>
         </div>
-        <div class="field">
-          <label data-i18n="lbl_cash_acc">Linked Cash Account (optional)</label>
-          <select id="trCashAcc"></select>
+        <div class="fg-2">
+          <div class="field">
+            <label data-i18n="lbl_decision_source">Decision Source (Post-Mortem Tracking)</label>
+            <select id="trSource">
+              <option value="committee" data-i18n="src_committee">Committee Approved</option>
+              <option value="independent" data-i18n="src_independent">Independent Research</option>
+              <option value="tip" data-i18n="src_tip">Tip / Social / Friend</option>
+              <option value="fomo_add" data-i18n="src_fomo_add">FOMO Chase / Blind Add</option>
+            </select>
+          </div>
+          <div class="field">
+            <label data-i18n="lbl_cash_acc">Linked Cash Account (optional)</label>
+            <select id="trCashAcc"></select>
+          </div>
         </div>
         <div class="field">
           <label data-i18n="th_note">Thesis / Reflection</label>
@@ -690,8 +790,8 @@
           <div class="field">
             <label data-i18n="th_type">Type</label>
             <select id="cfType">
-              <option value="deposit">Deposit (Add Principal)</option>
-              <option value="withdraw">Withdraw (Remove Principal)</option>
+              <option value="deposit" data-i18n="opt_cf_dep">Deposit (Add Principal)</option>
+              <option value="withdraw" data-i18n="opt_cf_wd">Withdraw (Remove Principal)</option>
             </select>
           </div>
           <div class="field">
@@ -726,29 +826,29 @@
         <input type="hidden" id="khEditId" />
         <div class="fg-2">
           <div class="field">
-            <label>Category</label>
+            <label data-i18n="lbl_kh_cat">Category</label>
             <input id="khCat" value="Behavior & Sizing" />
           </div>
           <div class="field">
-            <label>Stage</label>
+            <label data-i18n="lbl_kh_stage">Stage</label>
             <select id="khStage">
-              <option value="seed">Seed (Hypothesis)</option>
-              <option value="validated">Validated (Proven in Market)</option>
-              <option value="core">Core Muscle Memory</option>
-              <option value="revised">Revised / Retired</option>
+              <option value="seed" data-i18n="opt_kh_seed">Seed (Hypothesis)</option>
+              <option value="validated" data-i18n="opt_kh_val">Validated (Proven in Market)</option>
+              <option value="core" data-i18n="opt_kh_core">Core Muscle Memory</option>
+              <option value="revised" data-i18n="opt_kh_rev">Revised / Retired</option>
             </select>
           </div>
         </div>
         <div class="field">
-          <label>Plain-English Principle</label>
+          <label data-i18n="lbl_kh_title">Plain-English Principle</label>
           <input id="khTitle" placeholder="e.g. Cut any position that interrupts sleep" />
         </div>
         <div class="field">
-          <label>Why It Works / Battle Evidence</label>
+          <label data-i18n="lbl_kh_detail">Why It Works / Battle Evidence</label>
           <textarea id="khDetail" placeholder="Concrete context and past trade proof..."></textarea>
         </div>
         <div class="field">
-          <label>Battle Example (optional)</label>
+          <label data-i18n="lbl_kh_ex">Battle Example (optional)</label>
           <input id="khExamples" placeholder="e.g. 2026-12 NVDA trim" />
         </div>
       </div>
@@ -776,8 +876,8 @@
           <div class="field">
             <label data-i18n="lbl_csv_mode">Import Mode</label>
             <select id="csvMode">
-              <option value="merge">Merge with existing positions</option>
-              <option value="replace">Replace current positions</option>
+              <option value="merge" data-i18n="opt_csv_merge">Merge with existing positions</option>
+              <option value="replace" data-i18n="opt_csv_replace">Replace current positions</option>
             </select>
           </div>
         </div>
@@ -809,16 +909,16 @@
           <div class="field">
             <label data-i18n="th_desk">Desk</label>
             <select id="prDesk">
-              <option value="safety">Safety / Core</option>
-              <option value="growth">Growth / Tactical</option>
+              <option value="safety" data-i18n="opt_tr_safety">Safety / Core</option>
+              <option value="growth" data-i18n="opt_tr_growth">Growth / Tactical</option>
             </select>
           </div>
           <div class="field">
             <label data-i18n="lbl_alert_status">Alert Status</label>
             <select id="prAlert">
-              <option value="healthy">Healthy</option>
-              <option value="watch">Watch</option>
-              <option value="red">Red · Deep Drawdown Audit</option>
+              <option value="healthy" data-i18n="opt_al_healthy">Healthy</option>
+              <option value="watch" data-i18n="opt_al_watch">Watch</option>
+              <option value="red" data-i18n="opt_al_red">Red · Deep Drawdown Audit</option>
             </select>
           </div>
         </div>
@@ -840,6 +940,83 @@
       <div class="modal-foot">
         <button class="btn btn-secondary" onclick="closeModal('posRuleModal')" data-i18n="btn_cancel">Cancel</button>
         <button class="btn btn-primary" onclick="submitPositionRules()" data-i18n="btn_save">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 10 (NEW V2.0): RECRUIT CUSTOM ADVISOR SEAT (#N) -->
+  <div class="modal-backdrop hidden" id="recruitModal">
+    <div class="modal-box modal-wide">
+      <div class="modal-head">
+        <h3 id="recruitModalTitle" data-i18n="md_recruit_title">Recruit Custom Advisor Seat</h3>
+        <button class="modal-close" onclick="closeModal('recruitModal')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p class="field-hint" data-i18n="md_recruit_hint">Expand your committee beyond 5 specialists. New seats enter Probation (0/5 · 1.00x locked) until proven across 5 graded market sessions.</p>
+        <div class="fg-2">
+          <div class="field">
+            <label data-i18n="lbl_name_en">Seat Name (English)</label>
+            <input id="recNameEn" placeholder="e.g. Seat #6 · Quantitative Risk &amp; Options" />
+          </div>
+          <div class="field">
+            <label data-i18n="lbl_name_zh">Seat Name (Chinese)</label>
+            <input id="recNameZh" placeholder="例如：6号 · 量化衍生品与尾部对冲" />
+          </div>
+        </div>
+        <div class="fg-2">
+          <div class="field">
+            <label data-i18n="lbl_style_en">Style / Mandate (English)</label>
+            <input id="recStyleEn" placeholder="e.g. Volatility Surface &amp; Tail-Risk Hedging" />
+          </div>
+          <div class="field">
+            <label data-i18n="lbl_style_zh">Style / Mandate (Chinese)</label>
+            <input id="recStyleZh" placeholder="例如：隐含波动率曲面与尾部风控对冲" />
+          </div>
+        </div>
+        <div class="fg-2">
+          <div class="field">
+            <label data-i18n="lbl_rec_badge">Short Badge Tag (EN / ZH)</label>
+            <input id="recBadge" placeholder="e.g. Quant / 量化对冲" />
+          </div>
+          <div class="field">
+            <label data-i18n="lbl_rec_color">Accent Color</label>
+            <div class="color-swatch-row" id="recColorRow">
+              <input type="color" id="recColor" value="#0f766e" style="width:48px;height:36px;padding:2px;cursor:pointer;" />
+              <span class="field-hint" data-i18n="lbl_rec_color_hint">Used for seat badge &amp; scorecard accent bar</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label data-i18n="lbl_rec_weights">Base Track Weights (%) Across 4 Asset Species</label>
+          <div class="fg-4">
+            <div class="field">
+              <label data-i18n="lbl_w_safety">Safety</label>
+              <input id="recWSafety" type="number" min="0" max="100" value="10" />
+            </div>
+            <div class="field">
+              <label data-i18n="lbl_w_growth">Growth</label>
+              <input id="recWGrowth" type="number" min="0" max="100" value="15" />
+            </div>
+            <div class="field">
+              <label data-i18n="lbl_w_momentum">Momentum</label>
+              <input id="recWMomentum" type="number" min="0" max="100" value="20" />
+            </div>
+            <div class="field">
+              <label data-i18n="lbl_w_bagholder">Drawdown</label>
+              <input id="recWBagholder" type="number" min="0" max="100" value="15" />
+            </div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label data-i18n="lbl_prompt_md">System Prompt (Markdown)</label>
+          <textarea id="recPrompt" class="mono" style="min-height:150px;" placeholder="# Seat #6 · Custom Specialist&#10;&#10;## Core Mandate&#10;Evaluate skew, implied volatility, and downside tail hedging before approving any position increase."></textarea>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-secondary" onclick="closeModal('recruitModal')" data-i18n="btn_cancel">Cancel</button>
+        <button class="btn btn-primary" onclick="submitRecruitAdvisor()" data-i18n="btn_confirm_recruit">Recruit Seat (Start Probation 0/5)</button>
       </div>
     </div>
   </div>

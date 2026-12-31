@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.1",
+  "schema_version": "2.0",
   "preset_id": "cash_hoarder",
   "profile": {
     "title_zh": "现金过剩保守派 · 踏空焦虑",
@@ -8,33 +8,253 @@
     "subtitle_en": "~$420K Liquid · 73% stuck in cash waiting for a crash that never hits the exact limit order",
     "base_currency": "USD"
   },
-  "last_modified_iso": "2026-12-28T16:00:00Z",
-  "fx_reference": { "USD_CNY": 7.18, "HKD_CNY": 0.922, "USD_HKD": 7.78, "EUR_USD": 1.05 },
+  "last_modified_iso": "2026-12-31T06:00:00Z",
+  "fx_reference": {
+    "USD_CNY": 7.18,
+    "HKD_CNY": 0.922,
+    "USD_HKD": 7.78,
+    "EUR_USD": 1.05
+  },
   "cash_accounts": [
-    { "id": "cash_schwab", "platform": "Charles Schwab", "name": "Brokerage Cash", "name_zh": "嘉信证券活子弹", "liquidity_tier": "instant_ammo", "currency": "USD", "amount": 125000 },
-    { "id": "cash_tbill", "platform": "TreasuryDirect", "name": "3-Month T-Bills Ladder", "name_zh": "3个月美债阶梯储备", "liquidity_tier": "bank_ammo", "currency": "USD", "amount": 145000 },
-    { "id": "cash_living", "platform": "Bank of America", "name": "Living Reserve", "name_zh": "生活备用金", "liquidity_tier": "living_reserve", "currency": "USD", "amount": 36000 }
+    {
+      "id": "cash_schwab",
+      "platform": "Charles Schwab",
+      "name": "Brokerage Cash",
+      "name_zh": "嘉信证券活子弹",
+      "liquidity_tier": "instant_ammo",
+      "currency": "USD",
+      "amount": 125000
+    },
+    {
+      "id": "cash_tbill",
+      "platform": "TreasuryDirect",
+      "name": "3-Month T-Bills Ladder",
+      "name_zh": "3个月美债阶梯储备",
+      "liquidity_tier": "bank_ammo",
+      "currency": "USD",
+      "amount": 145000
+    },
+    {
+      "id": "cash_living",
+      "platform": "Bank of America",
+      "name": "Living Reserve",
+      "name_zh": "生活备用金",
+      "liquidity_tier": "living_reserve",
+      "currency": "USD",
+      "amount": 36000
+    }
   ],
   "positions": [
-    { "id": "pos_voo_c", "platform": "Charles Schwab", "asset_class": "us_stock", "symbol": "VOO", "quote_symbol": "VOO", "name": "Vanguard S&P 500 ETF", "desk": "safety", "qty": 120, "currency": "USD", "avg_cost": 495.0, "snapshot_price": 546.2, "snapshot_value": 65544.0, "snapshot_pnl": 6144.0, "stop_loss": "Core holding", "stop_loss_zh": "核心压舱宽基，逢大跌加仓", "take_profit": "Hold", "review_due": "2027-06-30", "alert_status": "healthy" },
-    { "id": "pos_brk", "platform": "Charles Schwab", "asset_class": "us_stock", "symbol": "BRK.B", "quote_symbol": "BRK.B", "name": "Berkshire Hathaway B", "desk": "safety", "qty": 105, "currency": "USD", "avg_cost": 418.0, "snapshot_price": 462.5, "snapshot_value": 48562.5, "snapshot_pnl": 4672.5, "stop_loss": "Fortress balance sheet", "stop_loss_zh": "堡垒级资产负债表，长期复利", "take_profit": "Hold", "review_due": "2027-06-30", "alert_status": "healthy" }
+    {
+      "id": "pos_voo_c",
+      "platform": "Charles Schwab",
+      "asset_class": "us_stock",
+      "symbol": "VOO",
+      "quote_symbol": "VOO",
+      "name": "Vanguard S&P 500 ETF",
+      "desk": "safety",
+      "decision_source": "committee",
+      "qty": 120,
+      "currency": "USD",
+      "avg_cost": 495.0,
+      "snapshot_price": 546.2,
+      "snapshot_value": 65544.0,
+      "snapshot_pnl": 6144.0,
+      "stop_loss": "Core holding",
+      "stop_loss_zh": "核心压舱宽基，逢大跌加仓",
+      "take_profit": "Hold",
+      "review_due": "2027-06-30",
+      "alert_status": "healthy"
+    },
+    {
+      "id": "pos_brk",
+      "platform": "Charles Schwab",
+      "asset_class": "us_stock",
+      "symbol": "BRK.B",
+      "quote_symbol": "BRK.B",
+      "name": "Berkshire Hathaway B",
+      "desk": "safety",
+      "decision_source": "committee",
+      "qty": 105,
+      "currency": "USD",
+      "avg_cost": 418.0,
+      "snapshot_price": 462.5,
+      "snapshot_value": 48562.5,
+      "snapshot_pnl": 4672.5,
+      "stop_loss": "Fortress balance sheet",
+      "stop_loss_zh": "堡垒级资产负债表，长期复利",
+      "take_profit": "Hold",
+      "review_due": "2027-06-30",
+      "alert_status": "healthy"
+    }
   ],
   "cash_flows": [
-    { "id": "cf_ch_1", "date": "2026-01-01", "type": "deposit", "is_initial": true, "currency": "USD", "amount": 405000, "amount_usd": 405000, "note": "Starting capital", "note_zh": "期初投入本金" }
+    {
+      "id": "cf_ch_1",
+      "date": "2026-01-01",
+      "type": "deposit",
+      "is_initial": true,
+      "currency": "USD",
+      "amount": 405000,
+      "amount_usd": 405000,
+      "note": "Starting capital",
+      "note_zh": "期初投入本金"
+    }
   ],
-  "transactions": [],
+  "transactions": [
+    {
+      "id": "tx_ch_101",
+      "time_iso": "2026-11-26T16:10:00Z",
+      "action": "sell",
+      "symbol": "MSFT",
+      "name": "Microsoft Corp.",
+      "qty": 40,
+      "price": 446.0,
+      "currency": "USD",
+      "amount": 17840,
+      "realized_pnl": 1680,
+      "decision_source": "committee",
+      "quadrant": "Good Process · Good Outcome",
+      "note": "Harvested +10.4% committee starter tranche cleanly on pre-set valuation band.",
+      "note_zh": "投委会观察底仓涨 +10.4% 后按预案顺利止盈落袋。"
+    },
+    {
+      "id": "tx_ch_102",
+      "time_iso": "2026-11-05T15:00:00Z",
+      "action": "buy",
+      "symbol": "BRK.B",
+      "name": "Berkshire Hathaway B",
+      "qty": 105,
+      "price": 418.0,
+      "currency": "USD",
+      "amount": 43890,
+      "realized_pnl": 0,
+      "decision_source": "committee",
+      "quadrant": "Good Process · Good Outcome",
+      "note": "Broke cash paralysis with committee-approved fortress equity anchor.",
+      "note_zh": "采纳投委会建议打破现金瘫痪，建仓堡垒型压舱石。"
+    },
+    {
+      "id": "tx_ch_103",
+      "time_iso": "2026-10-18T17:20:00Z",
+      "action": "sell",
+      "symbol": "AAPL",
+      "name": "Apple Inc.",
+      "qty": 50,
+      "price": 234.0,
+      "currency": "USD",
+      "amount": 11700,
+      "realized_pnl": 1450,
+      "decision_source": "committee",
+      "quadrant": "Good Process · Good Outcome",
+      "note": "Took steady +14% gain from disciplined two-way-door starter tranche.",
+      "note_zh": "双向门底仓稳赚 +14% 纪律落袋。"
+    },
+    {
+      "id": "tx_ch_104",
+      "time_iso": "2026-10-02T14:40:00Z",
+      "action": "sell",
+      "symbol": "COST",
+      "name": "Costco Wholesale",
+      "qty": 16,
+      "price": 910.0,
+      "currency": "USD",
+      "amount": 14560,
+      "realized_pnl": 1120,
+      "decision_source": "committee",
+      "quadrant": "Good Process · Good Outcome",
+      "note": "Exited small starter at +8.4% after Red Team capped over-extrapolated valuation.",
+      "note_zh": "红队压低过度乐观增速后仅做小仓位波段，达 +8.4% 见好就收。"
+    },
+    {
+      "id": "tx_ch_105",
+      "time_iso": "2026-09-20T15:15:00Z",
+      "action": "buy",
+      "symbol": "VOO",
+      "name": "Vanguard S&P 500 ETF",
+      "qty": 60,
+      "price": 498.0,
+      "currency": "USD",
+      "amount": 29880,
+      "realized_pnl": 0,
+      "decision_source": "committee",
+      "quadrant": "Good Process · Good Outcome",
+      "note": "Deployed $30K after Red Team debunked outdated 2000-era S&P P/E benchmark.",
+      "note_zh": "红队纠正 2000 年旧口径估值偏见后，果断落地 $3 万宽基建仓。"
+    },
+    {
+      "id": "tx_ch_106",
+      "time_iso": "2026-08-29T18:05:00Z",
+      "action": "sell",
+      "symbol": "JPM",
+      "name": "JPMorgan Chase & Co.",
+      "qty": 50,
+      "price": 221.8,
+      "currency": "USD",
+      "amount": 11090,
+      "realized_pnl": 890,
+      "decision_source": "independent",
+      "quadrant": "Good Process · Good Outcome",
+      "note": "Closed profitable bank swing early out of macro recession nerves.",
+      "note_zh": "独立建仓银行股小赚 +8.7%，因担心宏观衰退提前落袋。"
+    },
+    {
+      "id": "tx_ch_107",
+      "time_iso": "2026-08-06T14:05:00Z",
+      "action": "settle",
+      "symbol": "NVDA",
+      "name": "NVIDIA Corp.",
+      "qty": 100,
+      "price": 121.1,
+      "currency": "USD",
+      "amount": 12110,
+      "realized_pnl": -1490,
+      "decision_source": "fomo_add",
+      "quadrant": "Bad Process · Bad Outcome",
+      "note": "Months of cash-hoarding FOMO snapped into one late top-chase right before yen-carry flash drop.",
+      "note_zh": "长期踏空憋不住情绪爆发，追高买在山顶撞上日元套息闪崩止损 -$1,490。"
+    },
+    {
+      "id": "tx_ch_108",
+      "time_iso": "2026-07-09T15:30:00Z",
+      "action": "sell",
+      "symbol": "VOO",
+      "name": "Vanguard S&P 500 ETF",
+      "qty": 20,
+      "price": 512.0,
+      "currency": "USD",
+      "amount": 10240,
+      "realized_pnl": 640,
+      "decision_source": "independent",
+      "quadrant": "Good Process · Good Outcome",
+      "note": "Nervously trimmed $10K on minor 1.5% headline dip before learning two-way-door sizing.",
+      "note_zh": "学懂双向门仓位前，遇 1.5% 噪音回调就紧张落袋 $640。"
+    }
+  ],
   "know_how": [
     {
       "id": "kh_ch_1",
       "date": "2026-12-01",
       "category": "Deployment",
-      "stage": "validated",
+      "stage": "core",
       "title": "Treat 2%–3% starter positions as reversible two-way doors",
       "title_zh": "把 2%–3% 的观察底仓当成可逆双向门，别花三周纠结完美买点",
       "detail": "Spending 3 weeks debating a $10K entry on a $420K portfolio is defensive micro-optimization. Put skin in the game to build real market feel.",
       "detail_zh": "$42 万盘子花三周纠结 $1 万底仓是典型防御性空转；先下小仓建立真实盘感。",
       "examples": "2026 Q4 deployment plan",
       "examples_zh": "2026 Q4 建仓复盘"
+    },
+    {
+      "id": "kh_ch_2",
+      "date": "2026-10-15",
+      "category": "Opportunity Cost",
+      "stage": "validated",
+      "title": "Chronic cash-hoarding often ends in a single panic FOMO chase at the worst top",
+      "title_zh": "长期死握现金不敢买，最后往往在最差的山顶情绪崩溃一把追高",
+      "detail": "Waiting for an imaginary -25% crash builds unbearable FOMO tension until you snap and chase a vertical breakout.",
+      "detail_zh": "苦等幻想中的 -25% 大崩盘会持续累积踏空焦虑，最终一朝失守冲进垂直暴涨的接盘坑。",
+      "examples": "August NVDA -$1,490 chase lesson",
+      "examples_zh": "8 月 NVDA -$1,490 情绪追高教训"
     }
   ],
   "committee_sessions": [
@@ -49,24 +269,685 @@
       "topic": "Deploy $15K (3.8% of investable cash) into GOOGL starter tranche?",
       "topic_zh": "动用 $1.5 万（作战盘 3.8%）建仓 GOOGL 观察底仓吗？",
       "background": "Hesitating for 2 months waiting for $165 while sitting on $270K investable cash.",
+      "background_zh": "手握 $27 万作战现金却苦等 $165 两个月，眼看股价一路走高陷入分析瘫痪。",
       "desk": "safety",
-      "debate_mode": "isolated_2stage",
+      "debate_mode": "swarm_4stage",
+      "rounds_executed": 1,
       "decision_type": "buy",
       "action": "BUY · $15,000 starter",
       "action_zh": "买入 · $15,000 观察底仓",
       "verdict": "BUY $15,000 today. At 21x earnings with $70B+ FCF, waiting for a fantasy 15% crash while 73% in cash is paralysis disguised as prudence.",
       "verdict_zh": "结论：今天买 $1.5 万。21 倍市盈率叠加 $700 亿+ 自由现金流，握着 73% 现金苦等幻想中的大崩盘不是稳健，是决策瘫痪。",
-      "commander_reason": "Two-way door test passed: even a 25% drawdown is only -0.9% of total portfolio. Seat #1 and #5 both greenlit valuation and moat.",
-      "commander_reason_zh": "双向门测算通过：就算跌 25% 也只影响总资产 -0.9%；1 号价值与 5 号复利双双亮绿灯。",
+      "commander_reason": "Two-way door test passed: even a 25% drawdown is only -0.9% of total portfolio. Seats #1, #2, #4, and #5 approved; Seat #3 suggested two split limit orders.",
+      "commander_reason_zh": "双向门测算通过：就算跌 25% 也只影响总资产 -0.9%；1/2/4/5 四席放行，3 号建议分两笔挂单平滑成本。",
       "review_target_date": "2027-03-22",
       "opinions": [
-        { "seat_no": 1, "seat_id": "seat-01-deep-value", "role": "Seat #1 · Deep Value", "stance": "buy", "short": "Reasonable 21x P/E with net cash fortress; solid downside cushion.", "short_zh": "21x 市盈率＋巨额净现金堡垒，下行安全垫充足。" },
-        { "seat_no": 2, "seat_id": "seat-02-macro-cycle", "role": "Seat #2 · Macro & Cycle", "stance": "buy", "short": "Too much uninvested cash carries real inflation and opportunity cost.", "short_zh": "73% 现金空转面临真实通胀与踏空机会成本。" },
-        { "seat_no": 3, "seat_id": "seat-03-momentum-swing", "role": "Seat #3 · Momentum", "stance": "buy", "short": "Clean breakout above 6-month consolidation base.", "short_zh": "突破半年整理箱体，量价结构干净。" },
-        { "seat_no": 4, "seat_id": "seat-04-asymmetric-odds", "role": "Seat #4 · Asymmetric Odds", "stance": "buy", "short": "Antitrust fear already heavily priced in; Cloud + AI upside underappreciated.", "short_zh": "反垄断利空已充分定价，云与 AI 期权被低估。" },
-        { "seat_no": 5, "seat_id": "seat-05-tech-compounder", "role": "Seat #5 · Tech Compounder", "stance": "buy", "short": "Top-tier AI infrastructure + distribution compounder at market multiple.", "short_zh": "顶级 AI 算力与分发复利机器，估值仅随大盘。" }
+        {
+          "seat_no": 1,
+          "seat_id": "seat-01-deep-value",
+          "role": "Seat #1 · Deep Value",
+          "role_zh": "1 号席位 · 深度价值守门人",
+          "stance": "buy",
+          "short": "Reasonable 21x P/E with $85B net cash fortress; rare quality margin of safety.",
+          "short_zh": "21x 市盈率＋$850 亿净现金堡垒，当前市场罕见的优质安全垫。"
+        },
+        {
+          "seat_no": 2,
+          "seat_id": "seat-02-macro-cycle",
+          "role": "Seat #2 · Macro & Cycle",
+          "role_zh": "2 号席位 · 宏观周期舵手",
+          "stance": "buy",
+          "short": "73% uninvested cash faces real purchasing-power erosion as T-bill yields gradually step down.",
+          "short_zh": "73% 现金空转在美债利率下行期面临真实购买力与踏空机会成本。"
+        },
+        {
+          "seat_no": 3,
+          "seat_id": "seat-03-momentum-swing",
+          "role": "Seat #3 · Momentum",
+          "role_zh": "3 号席位 · 动量波段猎手",
+          "stance": "neutral",
+          "short": "Breakout above $190 had modest volume — buy $8K now and place $7K limit near $182 retest.",
+          "short_zh": "突破 $190 放量温和，建议先买 $8K、剩 $7K 挂 $182 回踩单。"
+        },
+        {
+          "seat_no": 4,
+          "seat_id": "seat-04-asymmetric-odds",
+          "role": "Seat #4 · Asymmetric Odds",
+          "role_zh": "4 号席位 · 赔率与事件博弈",
+          "stance": "buy",
+          "short": "DOJ antitrust fear already heavily discounted; Cloud + Waymo optionality comes nearly free.",
+          "short_zh": "司法部反垄断利空已充分折价，云业务与 Waymo 期权几乎白送。"
+        },
+        {
+          "seat_no": 5,
+          "seat_id": "seat-05-tech-compounder",
+          "role": "Seat #5 · Tech Compounder",
+          "role_zh": "5 号席位 · 科技复利商业本质",
+          "stance": "buy",
+          "short": "Custom TPU silicon + global Search/YouTube distribution is a generational AI compounder.",
+          "short_zh": "自研 TPU 算力叠加搜索与 YouTube 全球分发，是十年级 AI 复利机器。"
+        }
       ],
-      "review": { "status": "pending", "reviewed_at": "", "price_after": "", "best_seats": [], "note": "" }
+      "red_team": {
+        "seat_id": "seat-r-red-team",
+        "verdict": "clean",
+        "p0_count": 0,
+        "summary": "Verified 21.4x NTM P/E, $85B net cash, and Cloud operating margin inflection (17%). Confirmed 3.8% sizing poses zero tail-risk to the portfolio.",
+        "summary_zh": "核验 21.4x 远期 PE、$850 亿净现金与云营业利润率拐点（17%）均准确，3.8% 仓位零尾部风险，审计放行。",
+        "findings": [],
+        "triggered_revision": false,
+        "revision_note": "Factually clean — approved in 1 round to end 2-month paralysis.",
+        "revision_note_zh": "事实无硬伤，单轮放行以终结长达两个月的观望瘫痪。"
+      },
+      "price_ladder": {
+        "buy_zone": "$182–$195 — execute $15K starter tranche now; add second $15K if DOJ headlines push to $168",
+        "buy_zone_zh": "$182–$195——立即落地 $1.5 万底仓；若反垄断消息砸到 $168 再补第二笔 $1.5 万",
+        "catalyst_trigger": "Google Cloud sustains >=30% YoY growth while Search ad queries stay positive",
+        "catalyst_trigger_zh": "谷歌云保持 >=30% 同比增速且搜索广告量维持正增长",
+        "invalidation_stop": "Thesis review if Search revenue contracts >5% YoY due to AI chatbot substitution",
+        "invalidation_stop_zh": "若 AI 对话替代导致搜索营收同比下滑超 5%，启动基本面止损重审",
+        "cash_opportunity_cost": "Leaving $270K in 4.3% T-bills forfeits ~5%–7% annual equity risk premium over a 5-year horizon",
+        "cash_opportunity_cost_zh": "$27 万趴在 4.3% 短债上，拉长 5 年将每年白白损失 ~5%–7% 股权风险溢价"
+      },
+      "review": {
+        "status": "pending",
+        "reviewed_at": "",
+        "price_after": "",
+        "best_seats": [],
+        "note": "",
+        "note_zh": ""
+      }
+    },
+    {
+      "id": "ic_ch_002",
+      "date": "2026-11-05",
+      "time_iso": "2026-11-05T14:50:00Z",
+      "symbol": "BRK.B",
+      "entry_price_num": 418.0,
+      "entry_currency": "USD",
+      "price_at_decision": "$418.00",
+      "topic": "Deploy $44K (11% of investable cash) into BRK.B as conservative equity anchor?",
+      "topic_zh": "动用 $4.4 万（作战盘 11%）建仓 BRK.B 作为保守派压舱石吗？",
+      "background": "Wanted equity exposure that still lets me sleep through recessions without checking tickers.",
+      "background_zh": "想提升股票仓位对抗现金贬值，但要求即使遇到衰退也能安稳入睡。",
+      "desk": "safety",
+      "debate_mode": "swarm_4stage",
+      "rounds_executed": 1,
+      "decision_type": "buy",
+      "action": "BUY · $43,890 anchor",
+      "action_zh": "买入 · $43,890 压舱核心",
+      "verdict": "BUY $43.9K BRK.B. Built-in $300B+ Treasury fortress + insurance float lets you earn equity compounding with T-bill peace of mind.",
+      "verdict_zh": "结论：买 $4.39 万 BRK.B。自带 $3000 亿+ 美债护城河与保险浮存金，让你用美债级心理安稳度拿到股票级复利。",
+      "commander_reason": "Perfect psychological fit for a cash hoarder: Seat #2, #5, and Red Team unanimously endorsed the low-beta compounding upgrade.",
+      "commander_reason_zh": "与现金保守派心理完美契合：2 号、5 号与红队一致背书低波复利升级。",
+      "review_target_date": "2026-12-20",
+      "opinions": [
+        {
+          "seat_no": 1,
+          "seat_id": "seat-01-deep-value",
+          "role": "Seat #1 · Deep Value",
+          "role_zh": "1 号席位 · 深度价值守门人",
+          "stance": "neutral",
+          "short": "1.55x book value is slightly above historical buyback threshold — wait for 1.35x P/B.",
+          "short_zh": "1.55x 市净率略高于历史回购区，偏向苦等 1.35x P/B 再买。"
+        },
+        {
+          "seat_no": 2,
+          "seat_id": "seat-02-macro-cycle",
+          "role": "Seat #2 · Macro & Cycle",
+          "role_zh": "2 号席位 · 宏观周期舵手",
+          "stance": "buy",
+          "short": "All-weather macro asset: benefits from high short rates via $300B T-bills and buys distress in crashes.",
+          "short_zh": "全天候宏观神兵：高利率吃 $3000 亿美债息，大崩盘还能替你抄底。"
+        },
+        {
+          "seat_no": 3,
+          "seat_id": "seat-03-momentum-swing",
+          "role": "Seat #3 · Momentum",
+          "role_zh": "3 号席位 · 动量波段猎手",
+          "stance": "neutral",
+          "short": "Low beta won't double quickly, but clean 50-day SMA pullback offers low-volatility entry.",
+          "short_zh": "弹性低难翻倍，但回踩 50 日均线波动极低，结构很稳。"
+        },
+        {
+          "seat_no": 4,
+          "seat_id": "seat-04-asymmetric-odds",
+          "role": "Seat #4 · Asymmetric Odds",
+          "role_zh": "4 号席位 · 赔率与事件博弈",
+          "stance": "buy",
+          "short": "Downside capped by massive cash cushion; asymmetric sleep-adjusted Sharpe ratio.",
+          "short_zh": "巨额现金封死深跌下限，睡眠调整后夏普比率极佳。"
+        },
+        {
+          "seat_no": 5,
+          "seat_id": "seat-05-tech-compounder",
+          "role": "Seat #5 · Tech Compounder",
+          "role_zh": "5 号席位 · 科技复利商业本质",
+          "stance": "buy",
+          "short": "Decentralized operating subsidiaries + rail/energy monopolies compound steadily for decades.",
+          "short_zh": "铁路、能源与保险垄断现金流机器，适合保守派终生底仓。"
+        }
+      ],
+      "red_team": {
+        "seat_id": "seat-r-red-team",
+        "verdict": "clean",
+        "p0_count": 0,
+        "summary": "Confirmed $305B+ cash/T-bill balance and operating earnings run-rate ($44B/yr). Noted Seat #1's 1.35x P/B target hasn't printed in 2 years, risking endless waiting.",
+        "summary_zh": "核验 $3050 亿+ 现金/美债储备与 $440 亿年营业利润无误；提醒 1 号所等 1.35x PB 已两年未现，死等等于继续踏空。",
+        "findings": [],
+        "triggered_revision": false,
+        "revision_note": "Clean audit — approved immediately.",
+        "revision_note_zh": "核验通过，立即批准执行。"
+      },
+      "price_ladder": {
+        "buy_zone": "$405–$425 — deploy $44K now as permanent anchor",
+        "buy_zone_zh": "$405–$425——当前建仓 $4.4 万作为永久压舱石",
+        "catalyst_trigger": "Add another $25K automatically if broad market dips >10%",
+        "catalyst_trigger_zh": "若大盘整体回撤超 10%，自动追加 $2.5 万",
+        "invalidation_stop": "Core fortress holding — review only on structural underwriting deterioration",
+        "invalidation_stop_zh": "堡垒核心仓不设机械止损，仅在承保纪律恶化时重审",
+        "cash_opportunity_cost": "Instantly upgrades idle cash into ~10% expected compounding with minimal drawdown anxiety",
+        "cash_opportunity_cost_zh": "把闲置现金升级为 ~10% 预期年化复利，且几乎不增加回撤焦虑"
+      },
+      "review": {
+        "status": "right",
+        "reviewed_at": "2026-12-20",
+        "price_after": "$462.50 (+10.6%)",
+        "best_seats": [
+          "seat-02-macro-cycle",
+          "seat-05-tech-compounder",
+          "seat-r-red-team"
+        ],
+        "note": "+10.6% in 6 weeks with zero sleepless nights. Seat #1's 1.35x P/B wish would have left $44K stuck in cash.",
+        "note_zh": "6 周稳赚 +10.6% 且全程安眠；若听 1 号死等 1.35x PB，这 $4.4 万又会踏空。",
+        "seat_grades": {
+          "seat-00-future-self": { "direction": 2, "lifesaver": 0, "fact_penalty": 0 },
+          "seat-01-deep-value": { "direction": -1, "lifesaver": 0, "fact_penalty": 0 },
+          "seat-02-macro-cycle": { "direction": 2, "lifesaver": 0, "fact_penalty": 0 },
+          "seat-03-momentum-swing": { "direction": 0, "lifesaver": 0, "fact_penalty": 0 },
+          "seat-04-asymmetric-odds": { "direction": 1, "lifesaver": 0, "fact_penalty": 0 },
+          "seat-05-tech-compounder": { "direction": 2, "lifesaver": 1, "fact_penalty": 0 },
+          "seat-r-red-team": { "direction": 2, "lifesaver": 0, "fact_penalty": 0 }
+        }
+      }
+    },
+    {
+      "id": "ic_ch_003",
+      "date": "2026-09-20",
+      "time_iso": "2026-09-20T15:00:00Z",
+      "symbol": "VOO",
+      "entry_price_num": 498.0,
+      "entry_currency": "USD",
+      "price_at_decision": "$498.00",
+      "topic": "S&P 500 at all-time highs after Fed cut — deploy $30K into VOO or wait for a crash?",
+      "topic_zh": "美联储降息后标普创新高，动用 $3 万买 VOO 还是继续等大崩盘？",
+      "background": "Read bearish macro newsletters claiming 21x S&P P/E guarantees a lost decade.",
+      "background_zh": "看多了看空宏观看法，担心标普 21x PE 会迎来失落十年而不敢买宽基。",
+      "desk": "safety",
+      "debate_mode": "swarm_4stage",
+      "rounds_executed": 2,
+      "decision_type": "buy",
+      "action": "BUY · $30,000 index tranche",
+      "action_zh": "买入 · $30,000 宽基分批",
+      "verdict": "BUY $30K VOO now. Red Team debunked Seat #1's apples-to-oranges 1990s P/E comparison — modern S&P net margins are nearly double due to asset-light software/cloud share.",
+      "verdict_zh": "结论：现在买 $3 万 VOO。红队推翻 1 号拿 1990 年代重资产工业股 PE 硬套当代标普的口径错误——如今标普净利率接近翻倍。",
+      "commander_reason": "Red Team P0 corrected historical P/E regime bias that was fueling chronic cash paralysis. Approved $30K (7.5% of portfolio).",
+      "commander_reason_zh": "红队 P0 纠正了引发长期踏空瘫痪的历史估值锚偏差，果断批出 $3 万（总盘 7.5%）建仓。",
+      "review_target_date": "2026-12-18",
+      "opinions": [
+        {
+          "seat_no": 1,
+          "seat_id": "seat-01-deep-value",
+          "role": "Seat #1 · Deep Value",
+          "role_zh": "1 号席位 · 深度价值守门人",
+          "stance": "no_buy",
+          "short": "S&P 500 at 21.5x vs 15x 50-year mean is dangerously expensive — wait for a -20% crash.",
+          "short_zh": "标普 21.5x 远高于 50 年均值 15x，危险高估，主张死等 -20% 崩盘。"
+        },
+        {
+          "seat_no": 2,
+          "seat_id": "seat-02-macro-cycle",
+          "role": "Seat #2 · Macro & Cycle",
+          "role_zh": "2 号席位 · 宏观周期舵手",
+          "stance": "buy",
+          "short": "Non-recession Fed rate cuts historically deliver +12% to +16% 12-month S&P gains.",
+          "short_zh": "非衰退式美联储降息后 12 个月标普历史均值涨 +12% 至 +16%，不可空仓对抗。"
+        },
+        {
+          "seat_no": 3,
+          "seat_id": "seat-03-momentum-swing",
+          "role": "Seat #3 · Momentum",
+          "role_zh": "3 号席位 · 动量波段猎手",
+          "stance": "buy",
+          "short": "All-time highs with broadening advance-decline line are statistically bullish, not bearish.",
+          "short_zh": "广度扩张下的历史新高在统计上属于顺势多头，绝非见顶信号。"
+        },
+        {
+          "seat_no": 4,
+          "seat_id": "seat-04-asymmetric-odds",
+          "role": "Seat #4 · Asymmetric Odds",
+          "role_zh": "4 号席位 · 赔率与事件博弈",
+          "stance": "buy",
+          "short": "Even with $30K deployed, you remain >70% cash — waiting costs far more than entering.",
+          "short_zh": "就算买完 $3 万你依然超 70% 是现金，死等的踏空代价远高于小仓入场。"
+        },
+        {
+          "seat_no": 5,
+          "seat_id": "seat-05-tech-compounder",
+          "role": "Seat #5 · Tech Compounder",
+          "role_zh": "5 号席位 · 科技复利商业本质",
+          "stance": "buy",
+          "short": "Index composition shifted from heavy industrials to 32% high-ROIC software/semis — structurally earns higher multiple.",
+          "short_zh": "标普成分已从重工业升级为 32% 高 ROIC 科技与软件，结构性配得上更高估值中枢。"
+        }
+      ],
+      "red_team": {
+        "seat_id": "seat-r-red-team",
+        "verdict": "p0_caught",
+        "p0_count": 1,
+        "summary": "Caught 1 P0 benchmark fallacy: Seat #1 compared today's 12.2% net-margin, 32% tech-weight S&P 500 against 1970–2000 industrial-heavy 6.5% net-margin averages.",
+        "summary_zh": "抓出 1 项 P0 估值锚谬误：1 号拿 1970–2000 年净利率仅 6.5% 的工业重资产标普均值，硬套今天净利率 12.2%、科技占 32% 的新标普。",
+        "findings": [
+          {
+            "severity": "P0",
+            "target_seat": "seat-01-deep-value",
+            "claim": "S&P 500 must revert to its 50-year 15x P/E mean before it is safe to buy.",
+            "claim_zh": "标普必须跌回 50 年均值 15 倍市盈率才具备安全买点。",
+            "correction": "S&P 500 ROE (~21% vs 13% historical) and net profit margins (12.2% vs 6.5%) structurally shifted with asset-light tech; waiting for 15x guarantees multi-year cash drag.",
+            "correction_zh": "轻资产科技占比抬升使标普 ROE（21% vs 历史 13%）与净利率（12.2% vs 6.5%）发生结构跃迁，死等 15x 只会导致连年踏空。"
+          }
+        ],
+        "triggered_revision": true,
+        "revision_note": "Round 2 reframed valuation on FCF yield + ROE basis; committee voted 4-1 to deploy $30K immediately.",
+        "revision_note_zh": "二轮改按自由现金流收益率与 ROE 重估后，投委会 4:1 拍板立即建仓 $3 万。"
+      },
+      "price_ladder": {
+        "buy_zone": "$485–$505 — execute $30K tranche now; automate $10K/mo DCA",
+        "buy_zone_zh": "$485–$505——当前买 $3 万，后续开启每月 $1 万定投",
+        "catalyst_trigger": "Accelerate to $25K tranches on any -10% index correction",
+        "catalyst_trigger_zh": "大盘每出现 -10% 回调即加码至 $2.5 万/批",
+        "invalidation_stop": "No stop-loss on core S&P 500 index",
+        "invalidation_stop_zh": "核心标普宽基永不设止损",
+        "cash_opportunity_cost": "Skipping $30K entry forfeited ~$2,900 over 90 days vs T-bills",
+        "cash_opportunity_cost_zh": "若再错过这笔 $3 万建仓，仅 90 天便跑输近 $2,900"
+      },
+      "review": {
+        "status": "right",
+        "reviewed_at": "2026-12-18",
+        "price_after": "$546.20 (+9.7%)",
+        "best_seats": [
+          "seat-r-red-team",
+          "seat-05-tech-compounder",
+          "seat-02-macro-cycle"
+        ],
+        "note": "Up +9.7% in 3 months! Red Team's P0 benchmark correction cured months of crash-waiting paralysis.",
+        "note_zh": "3 个月稳涨 +9.7%！红队 P0 纠正了旧估值锚谬误，直接治好了持续数月的等崩盘瘫痪。",
+        "seat_grades": {
+          "seat-00-future-self": { "direction": 2, "lifesaver": 1, "fact_penalty": 0 },
+          "seat-01-deep-value": { "direction": -2, "lifesaver": 0, "fact_penalty": -1 },
+          "seat-02-macro-cycle": { "direction": 2, "lifesaver": 1, "fact_penalty": 0 },
+          "seat-03-momentum-swing": { "direction": 1, "lifesaver": 0, "fact_penalty": 0 },
+          "seat-04-asymmetric-odds": { "direction": 1, "lifesaver": 0, "fact_penalty": 0 },
+          "seat-05-tech-compounder": { "direction": 2, "lifesaver": 1, "fact_penalty": 0 },
+          "seat-r-red-team": { "direction": 2, "lifesaver": 1, "fact_penalty": 0 }
+        }
+      }
+    },
+    {
+      "id": "ic_ch_004",
+      "date": "2026-08-18",
+      "time_iso": "2026-08-18T16:00:00Z",
+      "symbol": "COST",
+      "entry_price_num": 840.0,
+      "entry_currency": "USD",
+      "price_at_decision": "$840.00",
+      "topic": "Buy $30K Costco at 48x P/E for ultimate defensive quality?",
+      "topic_zh": "48 倍市盈率的 Costco 值不值得花 $3 万重仓买极致确定性？",
+      "background": "Loved Costco's membership renewal model, tempted to overweight defensive consumer staples.",
+      "background_zh": "极度喜欢 Costco 的会员续费模式，想在 48x 高估值下重仓求稳。",
+      "desk": "safety",
+      "debate_mode": "swarm_4stage",
+      "rounds_executed": 2,
+      "decision_type": "buy",
+      "action": "BUY SMALL · $13.4K capped starter",
+      "action_zh": "小仓试探 · 限额 $1.34 万",
+      "verdict": "CUT SIZE IN HALF to $13.4K with a strict $910 harvest band. World-class business, but Red Team caught over-extrapolated membership-fee EPS growth.",
+      "verdict_zh": "结论：预算砍半至 $1.34 万并锁死 $910 止盈带。公司顶级，但红队抓出把一次性会员提价增速线性外推 5 年的估值硬伤。",
+      "commander_reason": "Red Team P0 curbed Seat #4's 16% EPS growth extrapolation down to realistic 10%–11%, shrinking budget from $30K to $13.4K.",
+      "commander_reason_zh": "红队 P0 将 4 号过度乐观的 16% EPS 外推压回真实的 10%–11%，预算从 $3 万收紧至 $1.34 万。",
+      "review_target_date": "2026-10-05",
+      "opinions": [
+        {
+          "seat_no": 1,
+          "seat_id": "seat-01-deep-value",
+          "role": "Seat #1 · Deep Value",
+          "role_zh": "1 号席位 · 深度价值守门人",
+          "stance": "no_buy",
+          "short": "48x P/E on a 9%–10% grower leaves zero multiple cushion if sentiment cools.",
+          "short_zh": "9%–10% 增速给到 48x 市盈率，一旦风格切换估值杀伤力极大。"
+        },
+        {
+          "seat_no": 2,
+          "seat_id": "seat-02-macro-cycle",
+          "role": "Seat #2 · Macro & Cycle",
+          "role_zh": "2 号席位 · 宏观周期舵手",
+          "stance": "buy",
+          "short": "Value-seeking shoppers trade down to Costco in any macro slowdown — great defensive hedge.",
+          "short_zh": "经济放缓时消费者反向涌向高性价比仓储会员店，防御对冲属性极强。"
+        },
+        {
+          "seat_no": 3,
+          "seat_id": "seat-03-momentum-swing",
+          "role": "Seat #3 · Momentum",
+          "role_zh": "3 号席位 · 动量波段猎手",
+          "stance": "buy",
+          "short": "Textbook ascending channel above 20-EMA; ride trend into membership fee catalyst.",
+          "short_zh": "沿 20 日均线教科书级慢牛通道，借会员提价催化顺势拿波段。"
+        },
+        {
+          "seat_no": 4,
+          "seat_id": "seat-04-asymmetric-odds",
+          "role": "Seat #4 · Asymmetric Odds",
+          "role_zh": "4 号席位 · 赔率与事件博弈",
+          "stance": "buy",
+          "short": "Fee hike boosts EPS at 16%+ CAGR for the next five years — easily justifies 50x.",
+          "short_zh": "会员费提价将推动未来五年 EPS 维持 16%+ 复合增速，撑得起 50x 估值。"
+        },
+        {
+          "seat_no": 5,
+          "seat_id": "seat-05-tech-compounder",
+          "role": "Seat #5 · Tech Compounder",
+          "role_zh": "5 号席位 · 科技复利商业本质",
+          "stance": "neutral",
+          "short": "93% renewal rate is an elite moat, yet sizing should stay modest at 48x P/E.",
+          "short_zh": "93% 会员续费率堪称顶级护城河，但 48x 估值下只宜轻仓不宜重压。"
+        }
+      ],
+      "red_team": {
+        "seat_id": "seat-r-red-team",
+        "verdict": "p0_caught",
+        "p0_count": 1,
+        "summary": "Caught 1 P0 modeling error: Seat #4 linearly extrapolated a once-every-7-years membership fee hike into permanent 16% 5-year EPS compounding.",
+        "summary_zh": "揪出 1 项 P0 建模硬伤：4 号把平均七年才涨一次的会员提价红利，线性外推成未来五年永久 16% 的 EPS 增速。",
+        "findings": [
+          {
+            "severity": "P0",
+            "target_seat": "seat-04-asymmetric-odds",
+            "claim": "Membership fee increase drives 16%+ annual EPS compounding over the next 5 years.",
+            "claim_zh": "会员费提价将在未来 5 年持续驱动 16%+ 年化 EPS 复利。",
+            "correction": "Fee hikes occur roughly once every 6–7 years and phase in over 18 months via deferred revenue; normalized long-term EPS CAGR is ~10%–11%.",
+            "correction_zh": "会员费平均 6–7 年才调价一次，且递延收入 18 个月内摊销完毕，长期常态 EPS 复合增速仅约 10%–11%。"
+          }
+        ],
+        "triggered_revision": true,
+        "revision_note": "Round 2 cut allocation from $30K to $13.4K and added a disciplined $910 harvest band.",
+        "revision_note_zh": "二轮将建仓额从 $3 万减至 $1.34 万，并预先写死 $910 止盈区间。"
+      },
+      "price_ladder": {
+        "buy_zone": "$825–$845 — capped $13.4K defensive starter only",
+        "buy_zone_zh": "$825–$845——严格限额 $1.34 万防御观察仓",
+        "catalyst_trigger": "Harvest full tranche into $905–$920 if multiple stretches above 52x",
+        "catalyst_trigger_zh": "估值拉升破 52x 到达 $905–$920 区间果断兑现止盈",
+        "invalidation_stop": "Cut if North America renewal rate drops below 91%",
+        "invalidation_stop_zh": "若北美会员续费率跌破 91% 触发止损",
+        "cash_opportunity_cost": "Small 3% starter delivered +8.4% in 6 weeks without exposing portfolio to multiple compression",
+        "cash_opportunity_cost_zh": "3% 轻仓 6 周稳拿 +8.4%，又完美规避了重仓杀估值风险"
+      },
+      "review": {
+        "status": "right",
+        "reviewed_at": "2026-10-05",
+        "price_after": "$910.00 (+8.4%)",
+        "best_seats": [
+          "seat-r-red-team",
+          "seat-05-tech-compounder",
+          "seat-02-macro-cycle"
+        ],
+        "note": "Executed exact $910 harvest for +8.4% profit ($1,120). Sizing discipline + Red Team math check worked like clockwork.",
+        "note_zh": "精准在 $910 止盈兑现 +8.4%（+$1,120），红队算账与仓位上限配合天衣无缝。",
+        "seat_grades": {
+          "seat-00-future-self": { "direction": 2, "lifesaver": 0, "fact_penalty": 0 },
+          "seat-01-deep-value": { "direction": 0, "lifesaver": 0, "fact_penalty": 0 },
+          "seat-02-macro-cycle": { "direction": 1, "lifesaver": 0, "fact_penalty": 0 },
+          "seat-03-momentum-swing": { "direction": 1, "lifesaver": 0, "fact_penalty": 0 },
+          "seat-04-asymmetric-odds": { "direction": -1, "lifesaver": 0, "fact_penalty": -1 },
+          "seat-05-tech-compounder": { "direction": 2, "lifesaver": 0, "fact_penalty": 0 },
+          "seat-r-red-team": { "direction": 2, "lifesaver": 1, "fact_penalty": 0 }
+        }
+      }
+    },
+    {
+      "id": "ic_ch_005",
+      "date": "2026-07-28",
+      "time_iso": "2026-07-28T17:10:00Z",
+      "symbol": "NVDA",
+      "entry_price_num": 136.0,
+      "entry_currency": "USD",
+      "price_at_decision": "$136.00",
+      "topic": "Tired of missing AI rally in cash — chase 100 shares NVDA at $136 now?",
+      "topic_zh": "握着现金踏空 AI 牛市太难受，要不要现在 $136 一把追进 100 股 NVDA？",
+      "background": "Watched AI stocks double while sitting 80% in T-bills; FOMO tension finally snapped.",
+      "background_zh": "80% 现金眼睁睁看着 AI 翻倍，踏空焦虑彻底破防想追一把热点。",
+      "desk": "growth",
+      "debate_mode": "swarm_4stage",
+      "rounds_executed": 1,
+      "decision_type": "buy",
+      "action": "BUY · $13,600 FOMO snap",
+      "action_zh": "买入 · $13,600 踏空破防单",
+      "verdict": "USER OVERRODE CAUTION. Chased extended high-beta semis right before August volatility spike — logged honestly for behavioral audit.",
+      "verdict_zh": "结论：用户踏空破防推翻冷静建议追高买入——如实归档，警示“保守派憋太久反而容易追高”。",
+      "commander_reason": "Red Team and Seat #2 flagged fragile yen-carry macro positioning and extended semiconductor breadth; user acted on Seat #3 FOMO.",
+      "commander_reason_zh": "红队与 2 号提示日元套息平仓与芯片过热风险，用户仍按 3 号情绪追高入场。",
+      "review_target_date": "2026-08-15",
+      "opinions": [
+        {
+          "seat_no": 1,
+          "seat_id": "seat-01-deep-value",
+          "role": "Seat #1 · Deep Value",
+          "role_zh": "1 号席位 · 深度价值守门人",
+          "stance": "no_buy",
+          "short": "Zero valuation cushion for a conservative cash-heavy investor's first high-beta trade.",
+          "short_zh": "保守派第一笔高波动单选在估值高位毫无安全垫，坚决反对。"
+        },
+        {
+          "seat_no": 2,
+          "seat_id": "seat-02-macro-cycle",
+          "role": "Seat #2 · Macro & Cycle",
+          "role_zh": "2 号席位 · 宏观周期舵手",
+          "stance": "no_buy",
+          "short": "BOJ rate hike risk threatens crowded yen-carry tech leverage — wait for volatility flush.",
+          "short_zh": "日本央行加息风险威胁拥挤的日元套息科技仓位，等波动出清再买。"
+        },
+        {
+          "seat_no": 3,
+          "seat_id": "seat-03-momentum-swing",
+          "role": "Seat #3 · Momentum",
+          "role_zh": "3 号席位 · 动量波段猎手",
+          "stance": "buy",
+          "short": "Strongest leader of the decade — jump on now or watch it run to $160 without you!",
+          "short_zh": "十年最强主升浪龙头，现在不上车就只能看着它直奔 $160！"
+        },
+        {
+          "seat_no": 4,
+          "seat_id": "seat-04-asymmetric-odds",
+          "role": "Seat #4 · Asymmetric Odds",
+          "role_zh": "4 号席位 · 赔率与事件博弈",
+          "stance": "neutral",
+          "short": "Positioning is crowded; start with a broad ETF before jumping straight to 50-vol semis.",
+          "short_zh": "筹码过于拥挤，保守派应先买宽基过渡，切忌一步跨入 50% 年化波动芯片股。"
+        },
+        {
+          "seat_no": 5,
+          "seat_id": "seat-05-tech-compounder",
+          "role": "Seat #5 · Tech Compounder",
+          "role_zh": "5 号席位 · 科技复利商业本质",
+          "stance": "neutral",
+          "short": "Great franchise, terrible psychological match if you panic-sell on a normal -12% swing.",
+          "short_zh": "公司极强，但如果你扛不住正常 -12% 波动就会割在地板，心理完全不匹配。"
+        }
+      ],
+      "red_team": {
+        "seat_id": "seat-r-red-team",
+        "verdict": "caution",
+        "p0_count": 0,
+        "summary": "Flagged classic 'cash-hoarder FOMO snap': skipping boring index deployment for 6 months only to chase a 50%-volatility semiconductor stock right before macro event risk.",
+        "summary_zh": "亮黄牌警告典型“保守派踏空破防”：半年不敢买稳健宽基，却在宏观风险前夕一把冲进 50% 高波动芯片股。",
+        "findings": [
+          {
+            "severity": "P1",
+            "target_seat": "seat-03-momentum-swing",
+            "claim": "Buy now at $136 or permanently miss $160.",
+            "claim_zh": "现在不买 $136 就会永久错过 $160。",
+            "correction": "Conservative investors historically panic-sell high-beta stocks on routine 10%–15% drawdowns; build core VOO/BRK.B exposure first.",
+            "correction_zh": "保守派极易在高波动个股常规 10%–15% 回撤时恐慌割肉，应先从 VOO/BRK.B 建立稳健底仓。"
+          }
+        ],
+        "triggered_revision": false,
+        "revision_note": "Warning issued before user manual execution.",
+        "revision_note_zh": "下单前已预警，留档用于后续教训复盘。"
+      },
+      "price_ladder": {
+        "buy_zone": "$105–$118 (post-volatility flush near 100-day SMA)",
+        "buy_zone_zh": "$105–$118（波动出清回踩 100 日均线区）",
+        "catalyst_trigger": "Establish >=25% core index allocation first before taking single-stock semi volatility",
+        "catalyst_trigger_zh": "先建立 >=25% 宽基压舱石，再考虑单票芯片波动",
+        "invalidation_stop": "Cut if position causes sleep loss",
+        "invalidation_stop_zh": "一旦影响睡眠即刻止损",
+        "cash_opportunity_cost": "Proved that disciplined VOO deployment beats impulsive FOMO chasing",
+        "cash_opportunity_cost_zh": "惨痛证明规律定投宽基完胜憋不住后的情绪追高"
+      },
+      "review": {
+        "status": "wrong",
+        "reviewed_at": "2026-08-15",
+        "price_after": "$121.10 (-11.0%)",
+        "best_seats": [
+          "seat-02-macro-cycle",
+          "seat-r-red-team",
+          "seat-05-tech-compounder"
+        ],
+        "note": "Panic-sold during August yen-carry drop (-$1,490). Best $1.5K tuition ever — switched to structured VOO/BRK.B deployment afterward.",
+        "note_zh": "8 月日元套息闪崩直接心态崩盘止损 -$1,490；但这笔学费极值，此后彻底转向稳健宽基与压舱石建仓。",
+        "seat_grades": {
+          "seat-00-future-self": { "direction": -1, "lifesaver": 0, "fact_penalty": 0 },
+          "seat-01-deep-value": { "direction": 1, "lifesaver": 0, "fact_penalty": 0 },
+          "seat-02-macro-cycle": { "direction": 2, "lifesaver": 1, "fact_penalty": 0 },
+          "seat-03-momentum-swing": { "direction": -2, "lifesaver": 0, "fact_penalty": -1 },
+          "seat-04-asymmetric-odds": { "direction": 0, "lifesaver": 0, "fact_penalty": 0 },
+          "seat-05-tech-compounder": { "direction": 1, "lifesaver": 1, "fact_penalty": 0 },
+          "seat-r-red-team": { "direction": 2, "lifesaver": 1, "fact_penalty": 0 }
+        }
+      }
+    },
+    {
+      "id": "ic_ch_006",
+      "date": "2026-06-15",
+      "time_iso": "2026-06-15T14:30:00Z",
+      "symbol": "MSFT",
+      "entry_price_num": 404.0,
+      "entry_currency": "USD",
+      "price_at_decision": "$404.00",
+      "topic": "First step out of cash: deploy $16K into MSFT on June pullback?",
+      "topic_zh": "走出纯现金第一步：6 月小回撤买 $1.6 万 MSFT 观察仓吗？",
+      "background": "Over 85% in cash; needed a fortress AAA-rated starter position to build investing muscle.",
+      "background_zh": "现金占比超 85%，需要一只 AAA 级现金奶牛迈出建仓第一步。",
+      "desk": "safety",
+      "debate_mode": "swarm_4stage",
+      "rounds_executed": 1,
+      "decision_type": "buy",
+      "action": "BUY · $16,160 starter",
+      "action_zh": "买入 · $16,160 破冰底仓",
+      "verdict": "BUY 40 shares ($16.1K). AAA balance sheet + sticky enterprise software subscriptions make this the safest possible two-way door out of cash.",
+      "verdict_zh": "结论：买 40 股（$1.61 万）。AAA 资产负债表叠加企业软件刚需订阅，是现金保守派最稳妥的破冰双向门。",
+      "commander_reason": "Seats #2, #4, and #5 aligned cleanly; Seat #1 hesitated on multiple, Seat #3 stayed neutral.",
+      "commander_reason_zh": "2 号、4 号、5 号三席共振放行，用 4% 双向门打破纯现金僵局。",
+      "review_target_date": "2026-11-26",
+      "opinions": [
+        {
+          "seat_no": 1,
+          "seat_id": "seat-01-deep-value",
+          "role": "Seat #1 · Deep Value",
+          "role_zh": "1 号席位 · 深度价值守门人",
+          "stance": "neutral",
+          "short": "Quality is AAA, though 30x P/E offers modest margin of safety — keep starter small.",
+          "short_zh": "质地顶级，但 30x 市盈率折价有限，仅允许小仓破冰。"
+        },
+        {
+          "seat_no": 2,
+          "seat_id": "seat-02-macro-cycle",
+          "role": "Seat #2 · Macro & Cycle",
+          "role_zh": "2 号席位 · 宏观周期舵手",
+          "stance": "buy",
+          "short": "Enterprise IT cloud budgets remain resilient; superior long-term yield vs rolling 3-month bills.",
+          "short_zh": "企业云预算韧性极强，长期回报远胜滚动 3 个月短债。"
+        },
+        {
+          "seat_no": 3,
+          "seat_id": "seat-03-momentum-swing",
+          "role": "Seat #3 · Momentum",
+          "role_zh": "3 号席位 · 动量波段猎手",
+          "stance": "no_buy",
+          "short": "Consolidating sideways with sluggish relative strength — wait for breakout above $430.",
+          "short_zh": "横盘整理相对强度偏弱，主张等放量突破 $430 再追。"
+        },
+        {
+          "seat_no": 4,
+          "seat_id": "seat-04-asymmetric-odds",
+          "role": "Seat #4 · Asymmetric Odds",
+          "role_zh": "4 号席位 · 赔率与事件博弈",
+          "stance": "buy",
+          "short": "4% position size means worst-case loss is negligible while breaking psychological inertia.",
+          "short_zh": "4% 仓位就算极端回撤也伤不到筋骨，打破心理僵局的赔率极值。"
+        },
+        {
+          "seat_no": 5,
+          "seat_id": "seat-05-tech-compounder",
+          "role": "Seat #5 · Tech Compounder",
+          "role_zh": "5 号席位 · 科技复利商业本质",
+          "stance": "buy",
+          "short": "M365 + Azure enterprise lock-in is one of the widest moats in public markets.",
+          "short_zh": "M365 与 Azure 企业级锁定是公开市场最宽护城河之一。"
+        }
+      ],
+      "red_team": {
+        "seat_id": "seat-r-red-team",
+        "verdict": "clean",
+        "p0_count": 0,
+        "summary": "Verified AAA credit rating, $70B+ annual FCF, and 4% reversible position sizing. Green light.",
+        "summary_zh": "核验 AAA 信用评级、$700 亿+ 年自由现金流及 4% 可逆仓位均合规，审计放行。",
+        "findings": [],
+        "triggered_revision": false,
+        "revision_note": "Clean 1-round green light.",
+        "revision_note_zh": "零硬伤单轮放行。"
+      },
+      "price_ladder": {
+        "buy_zone": "$395–$410 — deploy $16K starter immediately",
+        "buy_zone_zh": "$395–$410——立即建仓 $1.6 万破冰底仓",
+        "catalyst_trigger": "Harvest or scale based on Q3 Azure AI revenue acceleration",
+        "catalyst_trigger_zh": "视 Q3 Azure AI 增速兑现决定止盈或加码",
+        "invalidation_stop": "Review if cloud operating margin compresses >300 bps",
+        "invalidation_stop_zh": "若云业务营业利润率收缩超 300 基点则重审",
+        "cash_opportunity_cost": "Proved entering quality on calm pullbacks beats waiting forever in T-bills",
+        "cash_opportunity_cost_zh": "亲身验证在温和回撤买入优质复利股，完胜永远趴在短债里空转"
+      },
+      "review": {
+        "status": "right",
+        "reviewed_at": "2026-11-26",
+        "price_after": "$446.00 (+10.4%)",
+        "best_seats": [
+          "seat-05-tech-compounder",
+          "seat-02-macro-cycle"
+        ],
+        "note": "Clean +10.4% (+$1,680) harvest. Seat #3's 'wait for $430 breakout' would have missed two-thirds of the move.",
+        "note_zh": "稳赚 +10.4%（+$1,680）落袋，若听 3 号等突破 $430 会错失三分之二涨幅。",
+        "seat_grades": {
+          "seat-00-future-self": { "direction": 2, "lifesaver": 0, "fact_penalty": 0 },
+          "seat-01-deep-value": { "direction": 0, "lifesaver": 0, "fact_penalty": 0 },
+          "seat-02-macro-cycle": { "direction": 2, "lifesaver": 0, "fact_penalty": 0 },
+          "seat-03-momentum-swing": { "direction": -2, "lifesaver": 0, "fact_penalty": 0 },
+          "seat-04-asymmetric-odds": { "direction": 1, "lifesaver": 0, "fact_penalty": 0 },
+          "seat-05-tech-compounder": { "direction": 2, "lifesaver": 1, "fact_penalty": 0 },
+          "seat-r-red-team": { "direction": 1, "lifesaver": 0, "fact_penalty": 0 }
+        }
+      }
     }
   ],
   "daily_nav_history": [
